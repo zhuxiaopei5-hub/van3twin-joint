@@ -1,0 +1,28 @@
+# Local configuration and generated dependency links
+/paths_local.py
+.env
+.env.*
+/include/
+/libs/
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+# Executables and build manifests
+/joint
+/enhanced
+/pinned
+/build.json
+/enhanced.json
+/pinned.json
+*.log
+# Large generated traces, only at the repository root
+/runs/
+/extra/
+/ablation/
+/host_sanity/
+/precheck/
+/package_test/
+*.zst
+core
+core.*

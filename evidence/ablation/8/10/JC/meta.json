@@ -1,0 +1,18 @@
+{
+  "args": [
+    "./pinned",
+    "--input=./input",
+    "--output=./ablation/8/10/JC",
+    "--totalFrames=65536",
+    "--run=10",
+    "--extraLossDb=8",
+    "--adaptive=1",
+    "--policy=predict",
+    "--probeMode=1",
+    "--rescue=2"
+  ],
+  "elapsed": 8.22844934463501,
+  "binary": "5b183f4a948d2b714052170262bc571702bc2fbc6b9ae420dcf2d994ffda4fe1",
+  "packets": "b330b0bb16499029271a7df9f510a642ad19981c036c19645b2ca9ac85c6f8a2",
+  "archive": null
+}

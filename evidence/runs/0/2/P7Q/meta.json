@@ -1,0 +1,17 @@
+{
+  "args": [
+    "./joint",
+    "--input=./input",
+    "--output=./runs/0/2/P7Q",
+    "--totalFrames=65536",
+    "--run=2",
+    "--extraLossDb=0",
+    "--policy=predict",
+    "--windowChunks=7",
+    "--probeMode=1"
+  ],
+  "elapsed": 8.323847770690918,
+  "binary": "1c1dce4a210532b046954a282fb4d15edfa4f20e55f887ef3ea55b4255197b97",
+  "packets": "1feb2da7281697a86ac13a69ca810fc9bb82dbbee5475c5b1d5b0b281a9c5bb8",
+  "archive": null
+}

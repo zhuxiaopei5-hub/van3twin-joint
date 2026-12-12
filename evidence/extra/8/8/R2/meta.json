@@ -1,0 +1,14 @@
+{
+  "args": [
+    "./enhanced",
+    "--input=./input",
+    "--output=./extra/8/8/R2",
+    "--totalFrames=65536",
+    "--run=8",
+    "--extraLossDb=8"
+  ],
+  "elapsed": 5.336688280105591,
+  "binary": "3284b33bf5197d6345088f5adcd9a5b386b2e17836d06fd7891180b7bf94706e",
+  "packets": "e46a063b4f666401362dc37319f59dc9132d38dc3d5b15d2c7acaa24e96ccea7",
+  "archive": null
+}

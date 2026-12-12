@@ -1,0 +1,16 @@
+{
+  "args": [
+    "./joint",
+    "--input=./input",
+    "--output=./runs/0/3/P4",
+    "--totalFrames=65536",
+    "--run=3",
+    "--extraLossDb=0",
+    "--policy=predict",
+    "--windowChunks=4"
+  ],
+  "elapsed": 8.388659000396729,
+  "binary": "1c1dce4a210532b046954a282fb4d15edfa4f20e55f887ef3ea55b4255197b97",
+  "packets": "963685718512cc23c2d8a3e11aa7d0789b1b80e2dbd5d0f102b074ffd99398ff",
+  "archive": null
+}

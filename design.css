@@ -1,0 +1,41 @@
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{font:15.2px/1.65 "Noto Sans CJK SC",sans-serif;margin:0;color:#223b50;font-variant-numeric:tabular-nums}
+section{width:210mm;height:296.95mm;position:relative;break-after:page;padding:42px 52px 38px}section:last-child{break-after:auto}
+header,footer,.split{display:flex;justify-content:space-between;align-items:center}
+header,footer,.over{font-size:12px;letter-spacing:1px;font-weight:600;color:#436376}
+header{border-bottom:1.4px solid #b6c9cf;padding-bottom:11px;margin-bottom:24px}
+header b,.over{color:#00776d}
+footer{position:absolute;bottom:31px;left:52px;right:52px;border-top:1px solid #b6c9cf;padding-top:10px;font-size:11px}
+h1,h2,h3,b{color:#102f45}
+h1,h2,h3,p{margin:0}
+h1{font-size:35.5px;line-height:1.38;letter-spacing:.3px;margin:7px 0 14px}
+h2{font-size:28px;line-height:1.35;margin:6px 0 13px}
+h3{font-size:17px;margin:17px 0 6px;font-weight:700}
+p{margin:6px 0 10px;text-align:justify}
+.lead{font-size:16.5px;line-height:1.75;color:#2e4d5e;margin-bottom:18px}
+.note,.caption{font-size:12.8px;color:#4b6372;line-height:1.62;margin-top:7px}
+.caption{margin:3px 0 10px}
+.metric{border-top:3px solid #087c73;border-bottom:1px solid #bccfd2;margin:20px 0 13px;padding:14px 0 15px;gap:13px}
+.metric div{width:33%;font-size:12px;color:#546573}.metric strong{font-size:31px;color:#00695f;line-height:1.45;display:block}.metric b{display:block;font-size:14px}
+.box{padding:13px 17px;background:#eaf5f2;border-left:4px solid #00796c;margin:16px 0 12px;font-size:14.5px;line-height:1.7}
+.box b{color:#00665e}.warn{background:#fcf4e7;border-color:#c77b1d}.warn b{color:#894c0c}
+table{width:100%;border-collapse:collapse;font-size:13.6px;margin:11px 0 8px;text-align:center;line-height:1.43}
+th{color:white;background:#193e56;font-weight:500}
+td,th{padding:7px 4px;vertical-align:middle;border-bottom:1px solid #dce5e8;white-space:nowrap}
+tr:nth-child(odd){background:#f2f6f7}tr.em{background:#d9f0ea;color:#005d53;font-weight:700}
+.tight td{padding:5px 4px}
+svg{display:block;width:100%}
+.formula{font-family:"Liberation Serif","Noto Serif CJK SC",serif;font-size:19px;text-align:center;padding:10px;background:#eef4f7;color:#102f45;margin:9px 0;line-height:1.4}
+code{font-family:monospace;font-size:13px;background:#eff4f7;padding:1px 4px}
+a{color:#046d68;text-decoration:underline}
+.refs{font-size:13.2px;line-height:1.65}
+.num{color:#00776d;margin-right:10px;font-size:15px}
+section:nth-of-type(3) .tight td{padding:4px 4px}
+section:nth-of-type(3) h3{margin-top:11px}
+section:nth-of-type(3) .box{margin-top:10px}
+section:nth-of-type(3) .lead{margin-bottom:10px;font-size:16px}
+section:nth-of-type(3) table{margin:7px 0 4px}
+section:nth-of-type(3) .caption{font-size:12.5px}
+section:nth-of-type(1) h3,section:nth-of-type(4) h3{margin-top:23px}
+section:nth-of-type(1) p,section:nth-of-type(4) p{line-height:1.75}

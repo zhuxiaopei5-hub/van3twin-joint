@@ -1,0 +1,14 @@
+{
+  "args": [
+    "./joint",
+    "--input=./input",
+    "--output=./runs/0/2/R2",
+    "--totalFrames=65536",
+    "--run=2",
+    "--extraLossDb=0"
+  ],
+  "elapsed": 7.447862386703491,
+  "binary": "1c1dce4a210532b046954a282fb4d15edfa4f20e55f887ef3ea55b4255197b97",
+  "packets": "9741e7b628182eb6fa756b6454a21b442d1b81cbbefbc6145e203734debac796",
+  "archive": "9741e7b628182eb6fa756b6454a21b442d1b81cbbefbc6145e203734debac796"
+}

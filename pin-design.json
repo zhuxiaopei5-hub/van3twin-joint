@@ -1,0 +1,128 @@
+{
+ "policies": {
+  "JC": [
+   "--adaptive=1",
+   "--policy=predict",
+   "--probeMode=1",
+   "--rescue=2"
+  ],
+  "Home": [
+   "--adaptive=1",
+   "--policy=predict",
+   "--probeMode=1",
+   "--rescue=2",
+   "--pin=1"
+  ]
+ },
+ "groups": {
+  "independent": [
+   [
+    8,
+    6,
+    "JC"
+   ],
+   [
+    8,
+    6,
+    "Home"
+   ],
+   [
+    8,
+    7,
+    "JC"
+   ],
+   [
+    8,
+    7,
+    "Home"
+   ],
+   [
+    8,
+    8,
+    "JC"
+   ],
+   [
+    8,
+    8,
+    "Home"
+   ],
+   [
+    8,
+    9,
+    "JC"
+   ],
+   [
+    8,
+    9,
+    "Home"
+   ],
+   [
+    8,
+    10,
+    "JC"
+   ],
+   [
+    8,
+    10,
+    "Home"
+   ],
+   [
+    0,
+    6,
+    "JC"
+   ],
+   [
+    0,
+    6,
+    "Home"
+   ],
+   [
+    0,
+    7,
+    "JC"
+   ],
+   [
+    0,
+    7,
+    "Home"
+   ],
+   [
+    0,
+    8,
+    "JC"
+   ],
+   [
+    0,
+    8,
+    "Home"
+   ],
+   [
+    0,
+    9,
+    "JC"
+   ],
+   [
+    0,
+    9,
+    "Home"
+   ],
+   [
+    0,
+    10,
+    "JC"
+   ],
+   [
+    0,
+    10,
+    "Home"
+   ]
+  ]
+ },
+ "inputs": {
+  "READY": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1",
+  "endpoints.csv": "3731a71073c6f8b7e6c2f64e2309457ef3429c4e5faba9e42a33ba2c49c8833c",
+  "mobility.csv": "2bad306ace83802186d3ad43c2d9d8249aad94bf8d0bfeb66bc58f2fb1051a85",
+  "input-config.json": "1fa653efb4f524b839b423b050e801aeb985466c87f75614c4a4032e3a791495",
+  "channels.csv": "5ce794eeae215224175b77e259176c62a20da590c07a6fa346224f93f9912b0b"
+ }
+}

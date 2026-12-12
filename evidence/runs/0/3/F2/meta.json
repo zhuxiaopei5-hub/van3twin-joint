@@ -1,0 +1,15 @@
+{
+  "args": [
+    "./joint",
+    "--input=./input",
+    "--output=./runs/0/3/F2",
+    "--totalFrames=65536",
+    "--run=3",
+    "--extraLossDb=0",
+    "--fixedWifi1=1"
+  ],
+  "elapsed": 6.540858745574951,
+  "binary": "1c1dce4a210532b046954a282fb4d15edfa4f20e55f887ef3ea55b4255197b97",
+  "packets": "a427f0d96150b6006fdc909e952e7c8f60846fb7d48e4411e22a22fd079484e4",
+  "archive": "a427f0d96150b6006fdc909e952e7c8f60846fb7d48e4411e22a22fd079484e4"
+}

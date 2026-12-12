@@ -1,0 +1,16 @@
+{
+  "args": [
+    "./enhanced",
+    "--input=./input",
+    "--output=./extra/8/7/R7",
+    "--totalFrames=65536",
+    "--run=7",
+    "--extraLossDb=8",
+    "--policy=rssi",
+    "--windowChunks=7"
+  ],
+  "elapsed": 7.326741933822632,
+  "binary": "3284b33bf5197d6345088f5adcd9a5b386b2e17836d06fd7891180b7bf94706e",
+  "packets": "9848d863b06362b51851ce3b0462539e2ada285e18e2ee3f5953dc9bd5cc7545",
+  "archive": null
+}

@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>VaN3Twin 车路协同下载实验与创新报告</title><style>@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{font:15.2px/1.65 "Noto Sans CJK SC",sans-serif;margin:0;color:#223b50;font-variant-numeric:tabular-nums}
+section{width:210mm;height:296.95mm;position:relative;break-after:page;padding:42px 52px 38px}section:last-child{break-after:auto}
+header,footer,.split{display:flex;justify-content:space-between;align-items:center}
+header,footer,.over{font-size:12px;letter-spacing:1px;font-weight:600;color:#436376}
+header{border-bottom:1.4px solid #b6c9cf;padding-bottom:11px;margin-bottom:24px}
+header b,.over{color:#00776d}
+footer{position:absolute;bottom:31px;left:52px;right:52px;border-top:1px solid #b6c9cf;padding-top:10px;font-size:11px}
+h1,h2,h3,b{color:#102f45}
+h1,h2,h3,p{margin:0}
+h1{font-size:35.5px;line-height:1.38;letter-spacing:.3px;margin:7px 0 14px}
+h2{font-size:28px;line-height:1.35;margin:6px 0 13px}
+h3{font-size:17px;margin:17px 0 6px;font-weight:700}
+p{margin:6px 0 10px;text-align:justify}
+.lead{font-size:16.5px;line-height:1.75;color:#2e4d5e;margin-bottom:18px}
+.note,.caption{font-size:12.8px;color:#4b6372;line-height:1.62;margin-top:7px}
+.caption{margin:3px 0 10px}
+.metric{border-top:3px solid #087c73;border-bottom:1px solid #bccfd2;margin:20px 0 13px;padding:14px 0 15px;gap:13px}
+.metric div{width:33%;font-size:12px;color:#546573}.metric strong{font-size:31px;color:#00695f;line-height:1.45;display:block}.metric b{display:block;font-size:14px}
+.box{padding:13px 17px;background:#eaf5f2;border-left:4px solid #00796c;margin:16px 0 12px;font-size:14.5px;line-height:1.7}
+.box b{color:#00665e}.warn{background:#fcf4e7;border-color:#c77b1d}.warn b{color:#894c0c}
+table{width:100%;border-collapse:collapse;font-size:13.6px;margin:11px 0 8px;text-align:center;line-height:1.43}
+th{color:white;background:#193e56;font-weight:500}
+td,th{padding:7px 4px;vertical-align:middle;border-bottom:1px solid #dce5e8;white-space:nowrap}
+tr:nth-child(odd){background:#f2f6f7}tr.em{background:#d9f0ea;color:#005d53;font-weight:700}
+.tight td{padding:5px 4px}
+svg{display:block;width:100%}
+.formula{font-family:"Liberation Serif","Noto Serif CJK SC",serif;font-size:19px;text-align:center;padding:10px;background:#eef4f7;color:#102f45;margin:9px 0;line-height:1.4}
+code{font-family:monospace;font-size:13px;background:#eff4f7;padding:1px 4px}
+a{color:#046d68;text-decoration:underline}
+.refs{font-size:13.2px;line-height:1.65}
+.num{color:#00776d;margin-right:10px;font-size:15px}
+section:nth-of-type(3) .tight td{padding:4px 4px}
+section:nth-of-type(3) h3{margin-top:11px}
+section:nth-of-type(3) .box{margin-top:10px}
+section:nth-of-type(3) .lead{margin-bottom:10px;font-size:16px}
+section:nth-of-type(3) table{margin:7px 0 4px}
+section:nth-of-type(3) .caption{font-size:12.5px}
+section:nth-of-type(1) h3,section:nth-of-type(4) h3{margin-top:23px}
+section:nth-of-type(1) p,section:nth-of-type(4) p{line-height:1.75}
+</style><body><section><header><b>VaN3Twin　/　V2X 实验研究</b><span>研究结论　·　2026.12.12</span></header><main><div class="over">实验 01–02　/　320 次分组仿真</div><h1>车路协同下载中的预测选站<br>与按解码缺口补发</h1>
+<p class="lead">车辆经过五个路侧发送点时，如何在有限的接触时间内交付更多可用数据？我们把 LBS 中的预测选站和按需探测思路接入 VaN3Twin，并在弱链路下检验了四种数据修复方式。</p>
+<div class="split metric">
+<div><b>常规场景按时完成</b><strong>5 / 5</strong>全部 110 个数据块解码</div>
+<div><b>受压场景解码比例</b><strong>90.82%</strong>比位图修复高 32.23 个百分点</div>
+<div><b>追加校验帧减少</b><strong>41.84%</strong>与固定补冗余方案相比</div>
+</div>
+<h3>同样的选站与授权规则，修复方式改变了交付量</h3>
+<p class="caption">图 1　额外损耗 8 dB，运行号 6–10。各条显示截止前完成解码的源帧占比，满刻度为 100%。</p>
+<svg viewBox="0 0 690 140" xmlns="http://www.w3.org/2000/svg"><text x="0" y="20" font-size="14" font-weight="400" fill="#284b60" text-anchor="start">原 32 位位图</text><rect x="170" y="4" width="430" height="21" fill="#edf2f4" rx="0"/><rect x="170" y="4" width="251.953125" height="21" fill="#7c98ab" rx="0"/><text x="686" y="20" font-size="14" font-weight="700" fill="#7c98ab" text-anchor="end">58.59%</text><text x="0" y="55" font-size="14" font-weight="400" fill="#284b60" text-anchor="start">连续重发源帧</text><rect x="170" y="39" width="430" height="21" fill="#edf2f4" rx="0"/><rect x="170" y="39" width="367.694091796875" height="21" fill="#27516b" rx="0"/><text x="686" y="55" font-size="14" font-weight="700" fill="#27516b" text-anchor="end">85.51%</text><text x="0" y="90" font-size="14" font-weight="400" fill="#284b60" text-anchor="start">固定追加校验帧</text><rect x="170" y="74" width="430" height="21" fill="#edf2f4" rx="0"/><rect x="170" y="74" width="390.52734375" height="21" fill="#27516b" rx="0"/><text x="686" y="90" font-size="14" font-weight="700" fill="#27516b" text-anchor="end">90.82%</text><text x="0" y="125" font-size="14" font-weight="400" fill="#284b60" text-anchor="start">按缺口追加校验帧</text><rect x="170" y="109" width="430" height="21" fill="#edf2f4" rx="0"/><rect x="170" y="109" width="390.52734375" height="21" fill="#00786e" rx="0"/><text x="686" y="125" font-size="14" font-weight="700" fill="#00786e" text-anchor="end">90.82%</text></svg>
+<h3>建议把研究重点放在解码缺口反馈上</h3>
+<p>常规直路上，距离选站配合固定 7 块授权已能按时完成。预测选站的独立收益有限。真正拉开差距的环节出现在弱链路下，原协议每周期只能反馈一小组缺帧，后续新数据必须等待。</p>
+<p>本轮实验中，车辆改为反馈当前数据块还差多少个有效编码帧，任一获选发送点都能补足所需冗余。按缺口补发与固定补冗余在五轮中的解码量逐轮相同，前者平均少发 7.35 MB 数据面报文。</p>
+<div class="box warn"><b>适用范围　</b>额外损耗下，按缺口补发仍为 0/5 按时完成。90.82% 衡量已解码的数据量。实验只使用一条直路和同一份信道回放，尚需独立道路和真实编码器验证。</div>
+</main><footer><span>直路场景　 /　 NR-PC5 控制与 WiFi 数据传输</span><span>实验与创新报告　　 01　/　06</span></footer></section><section><header><b>VaN3Twin　/　V2X 实验研究</b><span>实验设计　·　2026.12.12</span></header><main><div class="over">01　/　问题与控制链路</div><h2>一次授权覆盖多长时间，下一站由谁接手？</h2>
+<p class="lead">车辆沿直路连续下载一个 136 MiB 对象。路侧单元通过 NR-PC5 接收车辆报告，经有线回传指令调度 WiFi 广播。这里的切换指数据发送点变更。</p>
+<svg viewBox="0 0 690 120" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="4" width="155" height="76" fill="#e5f3f0" rx="5"/><text x="77" y="32" font-size="15" font-weight="700" fill="#00786e" text-anchor="middle">车辆估计</text><text x="77" y="59" font-size="12.5" font-weight="400" fill="#27516b" text-anchor="middle">位置、速度与探测值</text><text x="165" y="48" font-size="17" font-weight="400" fill="#27516b" text-anchor="middle">→</text><rect x="177" y="4" width="155" height="76" fill="#edf3f6" rx="5"/><text x="254" y="32" font-size="15" font-weight="700" fill="#27516b" text-anchor="middle">PC5 反馈</text><text x="254" y="59" font-size="12.5" font-weight="400" fill="#27516b" text-anchor="middle">选站、块数与缺口</text><text x="342" y="48" font-size="17" font-weight="400" fill="#27516b" text-anchor="middle">→</text><rect x="354" y="4" width="155" height="76" fill="#edf3f6" rx="5"/><text x="431" y="32" font-size="15" font-weight="700" fill="#27516b" text-anchor="middle">RSU 有线指令</text><text x="431" y="59" font-size="12.5" font-weight="400" fill="#27516b" text-anchor="middle">授权、修复或探测</text><text x="519" y="48" font-size="17" font-weight="400" fill="#27516b" text-anchor="middle">→</text><rect x="531" y="4" width="155" height="76" fill="#e5f3f0" rx="5"/><text x="608" y="32" font-size="15" font-weight="700" fill="#00786e" text-anchor="middle">WiFi 广播</text><text x="608" y="59" font-size="12.5" font-weight="400" fill="#27516b" text-anchor="middle">源帧与独立校验帧</text><text x="345" y="106" font-size="13" font-weight="700" fill="#00786e" text-anchor="middle">接收端更新数据块状态和测量值，供下一次 100 ms 反馈使用</text></svg>
+<h3>保持原直路工程的通信与业务参数</h3>
+<table class=""><tr><th>设置</th><th>本轮采用的参数</th></tr><tr><td>交通与位置</td><td>1 辆车，5 m/s，5 个发送点间隔 15 m，位置每 100 ms 更新</td></tr><tr><td>传播与无线</td><td>Sionna 信道回放，WiFi 5.29 GHz / 80 MHz，802.11ax MCS 7</td></tr><tr><td>控制链路</td><td>PC5 5.89 GHz / 10 MHz，有线回传 1 Gbps，单程 1 ms</td></tr><tr><td>数据对象</td><td>65,536 个源帧，每帧 2,176 B，满块 600 源帧、82 校验帧和 2 尾帧</td></tr><tr><td>时间与压力</td><td>仿真 24 s，首次车辆报告 3.16 s，截止 22.50 s，双链路额外损耗 0 或 8 dB</td></tr></table>
+<p class="caption">SUMO 轨迹和 7,712 条信道记录固定。不同运行号改变 ns-3 随机流。PC5 频段和带宽沿用工程假设，未经硬件校准。</p>
+<h3>预测选站与授权如何联动</h3>
+<p>车辆根据最近两个位置估算速度，匀速外推至授权结束。候选站最近一次成功探测须在 350 ms 内，且 RSSI 高于 −85 dBm。联合方案枚举候选站和 4、7 两种块数。</p>
+<div class="formula"><i>S</i> = 120<i>k</i> / ⌈<i>h</i> / 0.1⌉ − 0.8<i>r</i> − 0.85<i>o</i> − 10 log₁₀(<i>d</i>₀ <i>d</i>ₕ) + <i>I</i></div>
+<p class="note"><i>h</i> 为预计服务秒数，<i>k</i> 为块数，<i>d</i> 为距离（米）。用对数距离变化外推 RSSI。<i>r</i> 为首尾较弱信号低于 −56 dBm 的差值，<i>o</i> 为期末比最近站多出的距离超过 1 m 的部分，两者均取非负值。上次反馈推荐过该站时 <i>I</i> 取 1。系数为启发式设定。</p>
+<div class="box"><b>测量有成本　</b>初始两轮全站探测。此后优先请求 0.35 s 后的最近站，推荐站不同时也请求它。链路偏弱或邻站距离接近时加测候选，每轮至多两个站。探测请求经 PC5 和有线链路传递，后续报告才能使用返回值。规划器不查询未来信道。</div>
+</main><footer><span>直路场景　 /　 NR-PC5 控制与 WiFi 数据传输</span><span>实验与创新报告　　 02　/　06</span></footer></section><section><header><b>VaN3Twin　/　V2X 实验研究</b><span>第一阶段　·　2026.12.12</span></header><main><div class="over">02　/　运行号 1–5，17 种策略 × 2 种损耗</div><h2>常规直路上，增大授权先解决了发送瓶颈</h2>
+<p class="lead">原 RSSI 策略每轮下发 49 次新数据授权，每次 1,200 帧，合计 58,800 帧。即使全部到达，仍比对象总量少 6,736 帧。只改选站无法填补这部分缺口。</p>
+<h3>授权周期为何影响交付上限</h3>
+<p>每次授权后，RSU 按预计发送时间等待，再在下一次有效报告到达时调度。两块预计用时 346 ms，通常需要等待四轮报告。增大批量可以减少等待空档。</p>
+<table class=""><tr><th>每次授权</th><th>估计占用</th><th>理想报告间隔</th><th>名义发送速率</th></tr><tr><td>2 块</td><td>346 ms</td><td>400 ms</td><td>3,000 源帧/s</td></tr><tr><td>4 块</td><td>681 ms</td><td>700 ms</td><td>3,429 源帧/s</td></tr><tr><td>7 块</td><td>1,182 ms</td><td>1,200 ms</td><td>3,500 源帧/s</td></tr></table>
+<p class="caption">按 100 ms 取整估算，不含控制抖动、补发和最后不足一块的影响。完整交付至少需平均每秒 3,389 个源帧。</p>
+<h3>表 1　常规场景的关键对照</h3>
+<table class="tight"><tr><th>方案</th><th>已接收 %</th><th>已解码 %</th><th>Mbps</th><th>按时</th><th>切换</th><th>探测</th></tr><tr><td>固定 WiFi 1 · 2 块</td><td>75.75</td><td>75.07</td><td>44.29</td><td>0/5</td><td>0</td><td>975</td></tr><tr class="em"><td>RSSI · 2 块</td><td>88.71</td><td>87.89</td><td>51.85</td><td>0/5</td><td>22.4</td><td>975</td></tr><tr><td>距离 · 2 块</td><td>87.34</td><td>86.98</td><td>51.31</td><td>0/5</td><td>4</td><td>975</td></tr><tr><td>预测 · 2 块</td><td>87.34</td><td>86.98</td><td>51.31</td><td>0/5</td><td>4</td><td>975</td></tr><tr><td>RSSI · 4 块</td><td>99.66</td><td>99.14</td><td>58.48</td><td>1/5</td><td>12</td><td>975</td></tr><tr><td>RSSI · 7 块</td><td>99.14</td><td>99.04</td><td>58.42</td><td>4/5</td><td>6.6</td><td>975</td></tr><tr class="em"><td>距离 · 7 块</td><td>100.00</td><td>100.00</td><td>58.99</td><td>5/5</td><td>4</td><td>975</td></tr><tr><td>距离 · 7 块按需</td><td>100.00</td><td>100.00</td><td>58.99</td><td>5/5</td><td>4</td><td>284</td></tr><tr><td>预测 · 动态全探测</td><td>100.00</td><td>100.00</td><td>58.99</td><td>5/5</td><td>4</td><td>975</td></tr><tr><td>预测 · 动态轮询</td><td>97.64</td><td>97.64</td><td>57.60</td><td>1/5</td><td>9.6</td><td>398</td></tr><tr class="em"><td>联合方案 J</td><td>100.00</td><td>100.00</td><td>58.99</td><td>5/5</td><td>4</td><td>280</td></tr></table>
+<p class="caption">已接收按截止前去重接收和 FEC 恢复的源帧计。已解码只计解码完成的块。Mbps 采用固定 19.34 s 窗口。切换和探测均为每轮平均次数。RSSI 基线带 3 dB 滞回。</p>
+<div class="box"><b>归因　</b>J 相对原 RSSI 的解码吞吐提高 7.14 Mbps，切换由 22.4 次降至 4 次。相对距离固定 7 块，J 的探测减少 71.28%。给距离策略同样的按需探测后，仅剩 284 与 280 次的差别，两者交付持平。</div>
+</main><footer><span>直路场景　 /　 NR-PC5 控制与 WiFi 数据传输</span><span>实验与创新报告　　 03　/　06</span></footer></section><section><header><b>VaN3Twin　/　V2X 实验研究</b><span>第二阶段　·　2026.12.12</span></header><main><div class="over">03　/　运行号 6–10，13 种策略 × 2 种损耗</div><h2>把反馈粒度从一组缺帧扩展到整个数据块</h2>
+<p class="lead">第一阶段加 8 dB 后，J 平均下发 77.8 次修复命令，解码比例降至 60.06%。全站探测的预测动态方案达到 63.90%。因此，我们保留选站规则，转而检验修复机制。</p>
+<h3>为什么位图会拖慢后续传输</h3>
+<p>旧协议每 100 ms 反馈最早未收齐的 32 帧分组。当缺帧分布在一个 600 帧数据块的多个分组时，系统要多次等待下一轮报告。在首个缺口消失前，RSU 优先修复已授权数据，推迟新数据授权。</p>
+<h3>车辆报告剩余缺口，发送点按量追加校验帧</h3>
+<div class="formula"><i>D</i> = max(0, <i>K</i> − <i>N</i><sub>s</sub> − <i>N</i><sub>p</sub>)　　　 <i>B</i> = min(320, ⌈1.14<i>D</i>⌉ + 2)</div>
+<p>对最早缺帧所在块，<i>K</i> 表示源帧总数，<i>N</i><sub>s</sub> 和 <i>N</i><sub>p</sub> 分别为已拥有的源帧数和不同校验帧数。车辆将缺口 <i>D</i> 编入 32 字节反馈头的序号字段。进入修复时，发送点追加 <i>B</i> 个编号互异的校验帧，仍需排队并经过无线信道。1.14 和上限 320 是本轮工程参数。</p>
+<h3>表 2　相同联合控制器下的四种修复方式</h3>
+<table class=""><tr><th>修复策略</th><th>解码 %</th><th>Mbps</th><th>修复次数</th><th>追加帧</th><th>发送 MB</th><th>效率 %</th></tr><tr><td>位图 J</td><td>58.59</td><td>34.56</td><td>81.4</td><td>0</td><td>103.52</td><td>80.74</td></tr><tr><td>连续重发 JS</td><td>85.51</td><td>50.44</td><td>27.8</td><td>0</td><td>151.80</td><td>80.33</td></tr><tr><td>固定冗余 JB</td><td>90.82</td><td>53.57</td><td>18.6</td><td>5765.4</td><td>167.07</td><td>77.52</td></tr><tr class="em"><td>缺口冗余 JC</td><td>90.82</td><td>53.57</td><td>20.2</td><td>3353.4</td><td>159.72</td><td>81.09</td></tr></table>
+<p class="caption">固定冗余每次最多发 320 个校验帧，尾块不超过块长。连续重发从首个缺帧开始，按相同缺口公式发源帧，到块尾停止。追加帧只统计额外校验。发送量含源帧、校验帧、尾帧和应用头，按十进制 MB 统计。效率为解码载荷除以这些字节数。</p>
+<div class="box"><b>收益与代价　</b>JC 比 J 少用了 75.18% 的修复命令，平均新授权量由 39,600 增至 63,480 源帧，解码吞吐提高 19.01 Mbps。同时，数据面发送量增加 56.20 MB。与 JB 相比，JC 少发 41.84% 的追加校验帧，总发送量减少 4.40%。</div>
+</main><footer><span>直路场景　 /　 NR-PC5 控制与 WiFi 数据传输</span><span>实验与创新报告　　 04　/　06</span></footer></section><section><header><b>VaN3Twin　/　V2X 实验研究</b><span>独立贡献　·　2026.12.12</span></header><main><div class="over">04　/　受压场景的配对结果与消融</div><h2>让所有选站策略都能按缺口补发</h2>
+<p class="lead">第二阶段，JC 在五次配对中均优于原位图方案。让距离和 RSSI 策略使用相同修复机制后，选站策略之间的差距缩小到约一个百分点以内。</p>
+<h3>图 2　五轮解码比例的变化</h3>
+<p class="caption">灰点代表原位图 J，绿点代表缺口补发 JC。横轴从 50% 起，右侧为逐轮差值，单位为百分点。</p>
+<svg viewBox="0 0 690 177" xmlns="http://www.w3.org/2000/svg"><rect x="100" y="19" width="1" height="151" fill="#d2dfe2" rx="0"/><text x="100" y="13" font-size="12" font-weight="400" fill="#27516b" text-anchor="middle">50%</text><rect x="201" y="19" width="1" height="151" fill="#d2dfe2" rx="0"/><text x="201" y="13" font-size="12" font-weight="400" fill="#27516b" text-anchor="middle">60%</text><rect x="302" y="19" width="1" height="151" fill="#d2dfe2" rx="0"/><text x="302" y="13" font-size="12" font-weight="400" fill="#27516b" text-anchor="middle">70%</text><rect x="403" y="19" width="1" height="151" fill="#d2dfe2" rx="0"/><text x="403" y="13" font-size="12" font-weight="400" fill="#27516b" text-anchor="middle">80%</text><rect x="504" y="19" width="1" height="151" fill="#d2dfe2" rx="0"/><text x="504" y="13" font-size="12" font-weight="400" fill="#27516b" text-anchor="middle">90%</text><rect x="605" y="19" width="1" height="151" fill="#d2dfe2" rx="0"/><text x="605" y="13" font-size="12" font-weight="400" fill="#27516b" text-anchor="middle">100%</text><text x="0" y="43" font-size="13" font-weight="400" fill="#284b60" text-anchor="start">运行 6</text><rect x="186.796875" y="36.5" width="323.638916015625" height="3" fill="#b6d5d1" rx="0"/><circle cx="186.796875" cy="38" r="5" fill="#7c98ab"/><circle cx="510.435791015625" cy="38" r="5" fill="#00786e"/><text x="685" y="43" font-size="13" font-weight="700" fill="#00786e" text-anchor="end">+32.04</text><text x="0" y="72" font-size="13" font-weight="400" fill="#284b60" text-anchor="start">运行 7</text><rect x="251.524658203125" y="65.5" width="258.9111328125" height="3" fill="#b6d5d1" rx="0"/><circle cx="251.524658203125" cy="67" r="5" fill="#7c98ab"/><circle cx="510.435791015625" cy="67" r="5" fill="#00786e"/><text x="685" y="72" font-size="13" font-weight="700" fill="#00786e" text-anchor="end">+25.63</text><text x="0" y="101" font-size="13" font-weight="400" fill="#284b60" text-anchor="start">运行 8</text><rect x="140.562744140625" y="94.5" width="369.873046875" height="3" fill="#b6d5d1" rx="0"/><circle cx="140.562744140625" cy="96" r="5" fill="#7c98ab"/><circle cx="510.435791015625" cy="96" r="5" fill="#00786e"/><text x="685" y="101" font-size="13" font-weight="700" fill="#00786e" text-anchor="end">+36.62</text><text x="0" y="130" font-size="13" font-weight="400" fill="#284b60" text-anchor="start">运行 9</text><rect x="177.550048828125" y="123.5" width="332.8857421875" height="3" fill="#b6d5d1" rx="0"/><circle cx="177.550048828125" cy="125" r="5" fill="#7c98ab"/><circle cx="510.435791015625" cy="125" r="5" fill="#00786e"/><text x="685" y="130" font-size="13" font-weight="700" fill="#00786e" text-anchor="end">+32.96</text><text x="0" y="159" font-size="13" font-weight="400" fill="#284b60" text-anchor="start">运行 10</text><rect x="177.550048828125" y="152.5" width="342.132568359375" height="3" fill="#b6d5d1" rx="0"/><circle cx="177.550048828125" cy="154" r="5" fill="#7c98ab"/><circle cx="519.6826171875" cy="154" r="5" fill="#00786e"/><text x="685" y="159" font-size="13" font-weight="700" fill="#00786e" text-anchor="end">+33.87</text></svg>
+<h3>表 3　相同损耗、相同运行号下的强对照</h3>
+<table class="tight"><tr><th>策略</th><th>解码 %</th><th>Mbps</th><th>切换</th><th>探测</th><th>控制 kB</th><th>P95 ms</th></tr><tr><td>原 RSSI · 2 块</td><td>52.37</td><td>30.89</td><td>11.8</td><td>975</td><td>63.00</td><td>249.69</td></tr><tr><td>距离 · 7 块</td><td>60.79</td><td>35.86</td><td>4</td><td>975</td><td>62.10</td><td>249.76</td></tr><tr><td>距离 · 7 块加修复</td><td>89.90</td><td>53.03</td><td>4</td><td>975</td><td>60.53</td><td>249.76</td></tr><tr><td>距离 · 按需加修复</td><td>89.90</td><td>53.03</td><td>4</td><td>305.8</td><td>37.88</td><td>249.75</td></tr><tr><td>RSSI · 7 块加修复</td><td>90.82</td><td>53.57</td><td>5</td><td>975</td><td>60.52</td><td>249.76</td></tr><tr><td>RSSI · 按需加修复</td><td>90.09</td><td>53.14</td><td>5</td><td>305.8</td><td>37.91</td><td>249.75</td></tr><tr class="em"><td>联合方案 JC</td><td>90.82</td><td>53.57</td><td>4</td><td>301.6</td><td>37.50</td><td>249.75</td></tr></table>
+<p class="caption">控制量按应用层累计，含探测、PC5、回传指令及轮询消息，单位为十进制 kB。P95 为直接收到且首次计入的源帧从提交到接收的时延分位数，再取五轮均值，不含等待授权和恢复帧。</p>
+<p>与距离按需加修复相比，JC 平均多解码 0.92 个百分点，4 胜 1 平。与 RSSI 固定 7 块加修复相比，JC 平均解码比例相同，探测从 975 降到 301.6 次，控制字节数减少 38.03%。</p>
+<div class="box warn"><b>必须由新站接手吗？　</b>五轮中，16,767 个追加校验帧里有 2,843 个由其他站发出。强制原站修复时解码比例为 91.00%，允许跨站时为 90.82%。本组证据支持按缺口补发，未显示跨站本身带来稳定优势。</div>
+</main><footer><span>直路场景　 /　 NR-PC5 控制与 WiFi 数据传输</span><span>实验与创新报告　　 05　/　06</span></footer></section><section><header><b>VaN3Twin　/　V2X 实验研究</b><span>审计与建议　·　2026.12.12</span></header><main><div class="over">05　/　证据边界与后续工作</div><h2>如何复核结果，如何判断下一步价值</h2>
+<h3><span class="num">01</span>统一交付和时延口径</h3>
+<p>主指标用 22.50 s 前已触发解码完成事件的数据块所含源帧数 <i>N</i> 计算。末块按实际 136 帧计。全部 110 块解码且出现对象完成事件，才记为按时完成。吞吐量分母固定，提前完成也不缩短窗口。</p>
+<div class="formula"><i>R</i> = 100 × <i>N</i> / 65,536　%　　　 <i>G</i> = 8 × 2,176 × <i>N</i> / (19.34 × 10⁶)　Mbps</div>
+<p>历史 RSSI 结果为 88.71% 和 52.35 Mbps，按仿真结束时的去重源帧数和首帧起算。本报告同一批逐包记录按截止解码计为 87.89% 和 51.85 Mbps。第二阶段常规场景 JC 在五次运行中均完成，平均完成时刻 21.92 s，未触发追加校验。</p>
+<h3><span class="num">02</span>实验完整性与可重复性</h3>
+<p>第一阶段 170 次，第二阶段 130 次，原站限制消融 20 次，共 320 次。消融包含 10 次重复对照。五个运行号共用一条轨迹和同一份信道，不能视作五条独立道路。所有比较按损耗和运行号配对，阶段间不混算。</p>
+<p>使用本机导出的 VaN3Twin / ns-3 库重编译。30 个链接库中有 6 个与历史清单哈希不同。固定 WiFi 1 与原 RSSI 共 10 份逐包日志均与历史记录逐字节一致。消融重复的 10 份 JC 日志也与第二阶段一致。程序核验了探测因果顺序、授权范围、解码计数和追加校验编号。</p>
+<h3><span class="num">03</span>建议的研究题目与下一轮验收</h3>
+<div class="box"><b>面向间歇车路连接的解码缺口反馈与自适应冗余调度</b><br>将低开销探测作为辅助机制。下一轮在相同发送字节预算下，与固定补冗余和距离选站加同款修复配对，换用独立路口、不同速度和突发遮挡，并纳入真实编码、计算时延及跨站缓存开销。优先检验受压场景的整对象按时完成率。</div>
+<p class="note">当前 FEC 按不同校验帧数量抽象恢复，假设各站可取得同一对象。尚未实现实际编码矩阵与缓存同步。直路版沿用 LBS 的选站思路，未移植六维转向识别、毫米波 gNB 切换或 100 ms 服务风险定价。此处 100 ms 是反馈周期。</p>
+<h3>相关研究与本轮贡献范围</h3>
+<div class="refs">平台见 <a href="https://doi.org/10.1109/TWC.2026.3685710">Pegurri 等，VaN3Twin，IEEE TWC</a>。预测式 V2X 孪生已有<a href="https://re.public.polimi.it/handle/11311/1310341">实时验证</a>，按解码自由度反馈也见 <a href="https://web.mit.edu/medard/www/mpapers/randomlinear.pdf">Lucani 等的网络编码工作</a>。本轮贡献集中在既有 PC5 反馈头内传递缺口，以及对选站、批量和修复成本的分离验证。</div>
+</main><footer><span>直路场景　 /　 NR-PC5 控制与 WiFi 数据传输</span><span>实验与创新报告　　 06　/　06</span></footer></section></body></html>

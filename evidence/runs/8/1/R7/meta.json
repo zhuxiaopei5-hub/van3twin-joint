@@ -1,0 +1,16 @@
+{
+  "args": [
+    "./joint",
+    "--input=./input",
+    "--output=./runs/8/1/R7",
+    "--totalFrames=65536",
+    "--run=1",
+    "--extraLossDb=8",
+    "--policy=rssi",
+    "--windowChunks=7"
+  ],
+  "elapsed": 7.100282192230225,
+  "binary": "1c1dce4a210532b046954a282fb4d15edfa4f20e55f887ef3ea55b4255197b97",
+  "packets": "04cf612fdf96fa6a739a2039099db672a195246a185e5f3d84d10bd4808bbb49",
+  "archive": null
+}

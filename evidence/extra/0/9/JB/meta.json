@@ -1,0 +1,18 @@
+{
+  "args": [
+    "./enhanced",
+    "--input=./input",
+    "--output=./extra/0/9/JB",
+    "--totalFrames=65536",
+    "--run=9",
+    "--extraLossDb=0",
+    "--adaptive=1",
+    "--policy=predict",
+    "--probeMode=1",
+    "--rescue=1"
+  ],
+  "elapsed": 8.881963014602661,
+  "binary": "3284b33bf5197d6345088f5adcd9a5b386b2e17836d06fd7891180b7bf94706e",
+  "packets": "c1266b5a4162c4da758887e201adfac5b8deb4b340aa78f57aaf43c57f07cdf3",
+  "archive": null
+}

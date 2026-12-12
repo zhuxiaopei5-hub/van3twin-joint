@@ -1,0 +1,17 @@
+{
+  "args": [
+    "./enhanced",
+    "--input=./input",
+    "--output=./extra/0/10/D7C",
+    "--totalFrames=65536",
+    "--run=10",
+    "--extraLossDb=0",
+    "--policy=dist",
+    "--windowChunks=7",
+    "--rescue=2"
+  ],
+  "elapsed": 8.713780641555786,
+  "binary": "3284b33bf5197d6345088f5adcd9a5b386b2e17836d06fd7891180b7bf94706e",
+  "packets": "d0be2d136337b5685fd0b22c655a05c71a45f613633ef2129db5be1155e0ca66",
+  "archive": null
+}
