@@ -1,0 +1,58 @@
+{
+  "command": [
+    "/workspace/straight-road-monitor-v2/bin/crossroad-reception",
+    "--input=/workspace/straight-road-reception/inputs/straight-24s",
+    "--output=/workspace/straight-road-monitor-v2/validated/repair-check",
+    "--run=1",
+    "--appStop=22.5",
+    "--simStop=24",
+    "--extraLossDb=0",
+    "--diagnosticDropSeq=7",
+    "--windowChunks=2",
+    "--queueLimit=1024",
+    "--useFec=0",
+    "--totalFrames=2560"
+  ],
+  "returncode": 0,
+  "wall_seconds": 0.7820558547973633,
+  "binary_sha256": "c628519bf7ae2187e1ee4244a2b6773a21c6f80363a76fe38f11357b30da502d",
+  "source_sha256": {
+    "radio-topology.h": "88c0207399f8020cc6d1e124c7e4e647d91013ccac463d7d76c93d57a6f0109c",
+    "replay-channel.h": "8e9eecac3e1309d3224e3cadad2bf5b78742a02ceb6dfd14c944320a5cdc9831",
+    "crossroad-reception.cc": "fd5db408860bae83f742373e4f7335463d35f2663b77abe5e182229e7621767c",
+    "calibration.h": "04e1c7a7b09396060e3d10a9177a52721bc818c72c0a447cf95a8a1147f75ad6"
+  },
+  "input_config": {
+    "duration_s": 24,
+    "step_s": 0.1,
+    "wifi_frequency_hz": 5290000000.0,
+    "wifi_bandwidth_hz": 80000000.0,
+    "pc5_frequency_hz": 5890000000.0,
+    "pc5_bandwidth_hz": 10000000.0,
+    "pc5_rf_status": "inherited assumption; hardware unverified",
+    "max_depth": 3,
+    "samples_per_src": 10000,
+    "seed": 42,
+    "channel_rows": 7712,
+    "mobility_sha256": "2bad306ace83802186d3ad43c2d9d8249aad94bf8d0bfeb66bc58f2fb1051a85",
+    "channels_sha256": "5ce794eeae215224175b77e259176c62a20da590c07a6fa346224f93f9912b0b",
+    "source_sha256": {
+      "/workspace/straight-road-scene/mobility.xml": "1358cf0400c2e716f45cb2eb07bbd472fffe931e8c7ebef3ecc4e4ac6bb6d45e",
+      "/workspace/straight-road-scene/scene/sumo/map.net.xml": "e9c68d050c31a735c67655806ba0ddaf5dd20d457a3703442a57502affd2cfc1",
+      "/workspace/straight-road-scene/scene/sionna/scene.xml": "b60bc95b5d90a4534003efdfeac7624e149a018cf37a3b7884d25ae1b5dd881c",
+      "/workspace/straight-road-reception/prepare_inputs.py": "247f06dd8ce93d4eeba6e2533d75d4c10edbca1b1093c64424b1223dbce933e8"
+    },
+    "alignment": {
+      "active_snapshots": 230,
+      "max_body_coordinate_error_m": 2.220446049250313e-16,
+      "body_in_lane": true,
+      "endpoint_offsets_m": [
+        0.7,
+        -0.7
+      ],
+      "anchor": "SUMO front minus half length",
+      "interpolation": "zero-order hold"
+    }
+  },
+  "diagnostic_only": true
+}
