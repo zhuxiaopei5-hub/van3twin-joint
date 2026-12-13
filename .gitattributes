@@ -1,0 +1,6 @@
+# Fingerprints and archive comparisons depend on byte-exact line endings.
+* -text
+*.mat binary
+*.pdf binary
+*.png binary
+*.csv -whitespace

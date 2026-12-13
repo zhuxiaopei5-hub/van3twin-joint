@@ -1,0 +1,18 @@
+{
+  "fadingPriorVariance": 9.280425327528821,
+  "windows": 5371,
+  "reports": 65997,
+  "windowReports": 16,
+  "selectionQuantile": 0.9,
+  "syntheticSeeds": [
+    720001,
+    720006
+  ],
+  "osmSeeds": [
+    720007,
+    720012
+  ],
+  "observationSha256": "442a3e86c55c57e63ecc0f8b6c8fe14285b782081f1cd112ab75b13368ad7e6d",
+  "method": "90th percentile of within-window robust first-difference fading variance for initially unclassified neighbours; numerical fit uses only reserved calibration reports",
+  "elapsedSeconds": 61.296176
+}

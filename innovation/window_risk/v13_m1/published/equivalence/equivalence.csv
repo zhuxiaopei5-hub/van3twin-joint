@@ -1,0 +1,13 @@
+dataset,regime,route,seed,eventsExactlyEqual,throughputDifferenceMbps,BERDifference,maximumWindowDifferenceBits
+synthetic,nominal,1,710001,1,0,0,0
+synthetic,margin6,1,710001,1,0,0,0
+synthetic,sensor_bias,1,710001,1,0,0,0
+synthetic,nominal,6,710011,1,0,0,0
+synthetic,margin6,6,710011,1,0,0,0
+synthetic,sensor_bias,6,710011,1,0,0,0
+osm,nominal,1,710013,1,0,0,0
+osm,margin6,1,710013,1,0,0,0
+osm,sensor_bias,1,710013,1,0,0,0
+osm,nominal,6,710023,1,0,0,0
+osm,margin6,6,710023,1,0,0,0
+osm,sensor_bias,6,710023,1,0,0,0

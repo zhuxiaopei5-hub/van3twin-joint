@@ -1,0 +1,1082 @@
+{
+  "runId": "v30_pool_check",
+  "complete": true,
+  "newMethodRows": 36,
+  "physicalWorlds": 12,
+  "sourceRevision": {
+    "files": [
+      {
+        "path": "experiments/calibration/link_model.json",
+        "sha256": "358166d79c85efbd2105cb99ad7922f5ebcc7b801d7520e02b1eca3555b3ff2a"
+      },
+      {
+        "path": "experiments/calibration/runtime_budget.json",
+        "sha256": "801b946da8daba4b164bffcdc983827035593d500d2c7c50ae370168a41cdc5f"
+      },
+      {
+        "path": "innovation_config.m",
+        "sha256": "0c02f1d9d1206de3450bf55b32947bc7a11c1d3acb69225d9546e3fdde88a33b"
+      },
+      {
+        "path": "innovation_setup.m",
+        "sha256": "51a80fe469f1afa70eb703de65f8e1f161a2831e2eb049bca9e9681c3537d043"
+      },
+      {
+        "path": "run_innovation_full.m",
+        "sha256": "2baf826d60f4e7365a39abf45eb694b56329026d99d7744705e7d96e8ae79f2f"
+      },
+      {
+        "path": "run_innovation_pilot.m",
+        "sha256": "bc4511240b73aa65d4f56b6c9e945db0377ecdd4612da78f3af2adc1cd5af3d6"
+      },
+      {
+        "path": "run_innovation_smoke.m",
+        "sha256": "c37b7c6f874a38463559cf68b189dd4e8f26abee3314c8609cbf00ff194222ca"
+      },
+      {
+        "path": "run_innovation_validation.m",
+        "sha256": "57a27ffd6d4aa28cc2679a7e695c2bc417e280608d03194ef777c52723f678c2"
+      },
+      {
+        "path": "run_latency_calibration.m",
+        "sha256": "264bcc5afa4285958d334c003246b452323a7158f85f27ac65809066078089e8"
+      },
+      {
+        "path": "run_link_calibration.m",
+        "sha256": "d71182b9360348cff244cd965e2964e36c80ce09b3500ef7da6036326406d4b5"
+      },
+      {
+        "path": "src/innovation_action_delays.m",
+        "sha256": "4b42ef7ac81112bb7f9a0029fac74b29008b3de08ca382a28c689c5de9742bdc"
+      },
+      {
+        "path": "src/innovation_capacity.m",
+        "sha256": "1d1be5f063a71afb452edfe1b68796f112bbc7190d6c0548a7cdae4ade028c6c"
+      },
+      {
+        "path": "src/innovation_dispatch_quality.m",
+        "sha256": "ffa55b821609e959bc435e97f6a5f79adc3b1d6c13c36a38b1b921ee16b33198"
+      },
+      {
+        "path": "src/innovation_dispatch_value_cache.m",
+        "sha256": "0109885dcb6c3feb22cc7e19a765e300faa79c12d0fad04d379df61362062012"
+      },
+      {
+        "path": "src/innovation_dispatch_value_mask.m",
+        "sha256": "f5a4d8f535b682963bc0cd59783856f1b0ff0f1dcd8f5ecd13559edc4be95c82"
+      },
+      {
+        "path": "src/innovation_fallback_cache.m",
+        "sha256": "4c4ddce41fa04186e97984be6ace1665eab1f4bc37bca5e4a70d887b808c7a49"
+      },
+      {
+        "path": "src/innovation_fast_worlds.m",
+        "sha256": "68685d9474375fb1280116d787ac77991d8f1a4fcb47dc9191491bc852d04308"
+      },
+      {
+        "path": "src/innovation_file_sha256.m",
+        "sha256": "b002f8397ee9d03553b91860f67580ccaacbd7bf0d937df6c29239fe129b2dbc"
+      },
+      {
+        "path": "src/innovation_gaussian_success.m",
+        "sha256": "91264be634be2ab7d3cfdacefd581aff0122855e7cb0c216f2d428cdcf7301f2"
+      },
+      {
+        "path": "src/innovation_health_monitor.m",
+        "sha256": "0da651812c58cae92ff9e60373839fe9523ad0dd5190e2fa11ace701c92ca75b"
+      },
+      {
+        "path": "src/innovation_link_certificate.m",
+        "sha256": "3d2b007add2f2faa09de1f37e36c75d1fc99f30894c70db959a0736f0288be4d"
+      },
+      {
+        "path": "src/innovation_link_success.m",
+        "sha256": "441509061a2323fab6b8ee2ced196a8d9a16e4cc6081bb99b902e4d3f231fa0e"
+      },
+      {
+        "path": "src/innovation_lower_tail.m",
+        "sha256": "de5c1b568beb27e3b4521ec9011b32e02a408171a9d12e05714f262590a17aff"
+      },
+      {
+        "path": "src/innovation_mask_gaps.m",
+        "sha256": "b5ed2c01ede2ab36d253530e257c56aa2d1a4fccbf9131dc3c27c19f41eadffd"
+      },
+      {
+        "path": "src/innovation_metrics.m",
+        "sha256": "7126673d80b6e6a762bbbea1a160647f5f82a526f9b215fd0e7ce7af0630f5b5"
+      },
+      {
+        "path": "src/innovation_motion.m",
+        "sha256": "36c1c1e927326042931e4b5da65839e7417412397cd6a65d2a6c0aa247726b4c"
+      },
+      {
+        "path": "src/innovation_motion_path.m",
+        "sha256": "9742addc91e242e69d8413784f3dbde01b4701c67057e4be51fce7e3a27ed12f"
+      },
+      {
+        "path": "src/innovation_next_ul.m",
+        "sha256": "0376773bacb04c27e8150b528e2651e0ce58922bfb3d72404fb39a7ac7b8320f"
+      },
+      {
+        "path": "src/innovation_nominal_snr.m",
+        "sha256": "4e01acaa127a505624577359734808496ff4017ba2009f3a67f2080fdb3f1b8e"
+      },
+      {
+        "path": "src/innovation_packet_grid.m",
+        "sha256": "273e17c028294c293e5160183b7c348efbf9ecf512258ca80e2fc76094c30d56"
+      },
+      {
+        "path": "src/innovation_planning_context.m",
+        "sha256": "1374ebb1b88449bcc2045ea3e175d4d2be2e667dfbf20af1f098ced920b70197"
+      },
+      {
+        "path": "src/innovation_planning_grid.m",
+        "sha256": "15b59cb7e4b2a4e19c4b069458360e2d28d6e29e807a17fb795edcfc5f58e90b"
+      },
+      {
+        "path": "src/innovation_point_success.m",
+        "sha256": "959ef4098ddf62c6cc1f6751a3b31baa37befd19803cfe273b9fb5040779602e"
+      },
+      {
+        "path": "src/innovation_prepare_cache.m",
+        "sha256": "9e3ad0c38ec73b71440c983ebcb8028e55b715542f2b535f23dad16d402bd92d"
+      },
+      {
+        "path": "src/innovation_probe_slot.m",
+        "sha256": "2adfc893d4f32380fce567f1725102736c3f797b987b64b1974a4910ebff2d5d"
+      },
+      {
+        "path": "src/innovation_public_state.m",
+        "sha256": "77883969db5ec827bd0579e96105d17e639013636feb725525f7f3d20c5231d5"
+      },
+      {
+        "path": "src/innovation_recovery_response.m",
+        "sha256": "18ddce493b070294c073ad20711badc1f39b7e6aee5b23597b27fb49c96cf574"
+      },
+      {
+        "path": "src/innovation_recovery_response_cache.m",
+        "sha256": "6d4986393f5722aa12a2e25c668f6314cd2b981aa015dfefdb11c8f1570f1513"
+      },
+      {
+        "path": "src/innovation_report_choice.m",
+        "sha256": "8e8cf8cd7daa9170a900f5974efaa1138a28ffb2278ee9c23ec42e9c8d62e99f"
+      },
+      {
+        "path": "src/innovation_report_fixture.m",
+        "sha256": "e87337179bbfb8a02020598079dead43fd78324f9fa7f5937a5198ee04342611"
+      },
+      {
+        "path": "src/innovation_report_recovery.m",
+        "sha256": "d9e6ef2a0d9b397495780f0bc0b2107f46feede76fa1b1834f007441882e2176"
+      },
+      {
+        "path": "src/innovation_revision.m",
+        "sha256": "46874e85ab5e76aecfd4d4155f37f9645bd933b6ce150e360d810156181a4074"
+      },
+      {
+        "path": "src/innovation_score_path.m",
+        "sha256": "e760b88f6670b62e5279cbce784e75f1bbcebdd90fa53ec91e196d010e76bddd"
+      },
+      {
+        "path": "src/innovation_serving_report_clock.m",
+        "sha256": "e86000dc0698c913dc403833429d97cedde381252c20194cae97296f397077b2"
+      },
+      {
+        "path": "src/innovation_stress_scene.m",
+        "sha256": "17d134f7d548219d3c5e566c66024548ce8995c744fab00b7f4f63f529a1fe8d"
+      },
+      {
+        "path": "src/innovation_warmup.m",
+        "sha256": "a926dab371efc121bbe086d026f9b5ad4749249d0251f575fb5546114fbb9964"
+      },
+      {
+        "path": "src/innovation_world_snr.m",
+        "sha256": "b7b7edc80f40d020b67985798fe3119df8bb50f14ecd6d48ef996182e12d0086"
+      },
+      {
+        "path": "src/observation_broker.m",
+        "sha256": "116c59424b39b695362c2ea564c03b0a998bf3121abf788d1fda560a1660324c"
+      },
+      {
+        "path": "src/plan_information_handover.m",
+        "sha256": "1b30c2f7c6761dd0ce9bdde601587cb3f533542daa0e843c2018529e8635127a"
+      },
+      {
+        "path": "src/predict_link_belief.m",
+        "sha256": "fe30bb59ae020580af3c279f4729244cc7bd5270a462ef34241768792d9a6e30"
+      },
+      {
+        "path": "src/replan_information_report.m",
+        "sha256": "15bc77addf3b709cbcaf6ef15934cfac6e2252c23c115bbf4b2df43a4a272935"
+      },
+      {
+        "path": "src/rollout_dist_reference.m",
+        "sha256": "4c6ff3c1b0019d22cf6bebe87c9334efdbb1fb7cbd929cf1d807aa130ab27ba0"
+      },
+      {
+        "path": "src/simulate_information_handover.m",
+        "sha256": "7c37590e0e020e6956bc4867c642ac01ee3b04d18eddc718cd359b28e08f8c3b"
+      },
+      {
+        "path": "tests/legacy_report_choice.m",
+        "sha256": "e69199b41fc6572ffb953575e28381b0e884a416f61817d5767fd57e862bc322"
+      },
+      {
+        "path": "tests/legacy_rollout_scalar.m",
+        "sha256": "14fc3d02e10e2f22d426f39eaa33834de2f3d38efe31122dc86027c84aa89891"
+      },
+      {
+        "path": "tests/test_calendar_capacity.m",
+        "sha256": "06d8b55c0ed7d948a85f3dd13351438649a57e90e29549b642efebeaf40562c8"
+      },
+      {
+        "path": "tests/test_candidate_pool_preservation.m",
+        "sha256": "b1c0140314a957ef462e0cf65184077cde64f94948ace20ebe22e63a9bf37609"
+      },
+      {
+        "path": "tests/test_dispatch_maintenance.m",
+        "sha256": "56ba8fe407472f3109aa1c2a659b759c56eabfe7fed3730591f47a642245087d"
+      },
+      {
+        "path": "tests/test_fast_control_context.m",
+        "sha256": "c9dd346607267cd171a6d46b346cfc23cd11c94635b032903b51d3c991fe1963"
+      },
+      {
+        "path": "tests/test_global_windows.m",
+        "sha256": "f086652cceca155fdbe7f416e8f15cb184d62f33f322fd37126b52b6a225296b"
+      },
+      {
+        "path": "tests/test_information_interfaces.m",
+        "sha256": "803cb16d33f67a0391d93ee79a79b89b4f77cb1864d4e02329d2c27ecee5167b"
+      },
+      {
+        "path": "tests/test_observable_policy_value.m",
+        "sha256": "a21d4789ba311114a8ddae5133e51a80a15790b70fe8be861e30779a013594d9"
+      },
+      {
+        "path": "tests/test_protection_horizon.m",
+        "sha256": "6ccb4e7a3be8459d20d35c2365a7cb3575959ea10960b4cf06a159c039cd5f08"
+      },
+      {
+        "path": "tests/test_replan_motion.m",
+        "sha256": "7be73a82c8015f0ef20a82ba8aff1e26a6f42e710d682ff0e6b9e0a2c7025c45"
+      },
+      {
+        "path": "tests/test_report_backend.m",
+        "sha256": "7a3ee85c50a97e7896b7c1bf100309f03ee61872a0351c84dcbed4df890cab00"
+      },
+      {
+        "path": "tests/test_report_recovery.m",
+        "sha256": "bbfed3c0803ac5da1bb96ab6afcbbd8abcb4a07eff14edb40beaf047239efec4"
+      },
+      {
+        "path": "tests/test_return_protocol.m",
+        "sha256": "5e824ac9326581beea00fbfd54cad34b6dc17f28ee944c44acce00f9176cefb4"
+      },
+      {
+        "path": "tests/test_rollout_motion_cache.m",
+        "sha256": "d83309bd335600a96e8206ede68a7a85ed529c108a16232b25b77ce815c22f18"
+      },
+      {
+        "path": "tests/test_window_risk.m",
+        "sha256": "8a165a0b151ecdc3781172d9f3ff839f664b9e3988f915e941cbac5e06581aaf"
+      }
+    ],
+    "baselineRelease": "LBS-REPRO-20261206-v1"
+  },
+  "screenOnly": true,
+  "fullRouteEligible": false,
+  "originalAcceptanceUnchanged": true,
+  "reserved910SeedsUsed": false,
+  "scope": "First development seed on each predeclared route; three regimes; same saved worlds and charged protocol. Cached historical v13 is separate from same-worker ablations.",
+  "contrasts": [
+    {
+      "regime": "nominal",
+      "baseline": "NO_POOL_FIX",
+      "pairs": 4,
+      "throughputMbpsDifference": 0.0005377499999994484,
+      "BERDifference": -3.8520276474844975e-09,
+      "serviceOutageFractionDifference": 0.0,
+      "windowP05MbpsDifference": 0.0,
+      "handoversDifference": 0.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": 0.0,
+      "probeResourceFractionDifference": 2.106721764639493e-06,
+      "outageRelativeReduction": 0.0
+    },
+    {
+      "regime": "nominal",
+      "baseline": "LEGACY_VALUE",
+      "pairs": 4,
+      "throughputMbpsDifference": -0.05148666349800379,
+      "BERDifference": -1.3919002269981275e-06,
+      "serviceOutageFractionDifference": 0.0,
+      "windowP05MbpsDifference": 4.9752202357922215e-11,
+      "handoversDifference": 0.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": 0.75,
+      "probeResourceFractionDifference": 2.1738439503720995e-05,
+      "outageRelativeReduction": 0.0
+    },
+    {
+      "regime": "nominal",
+      "baseline": "DIST",
+      "pairs": 4,
+      "throughputMbpsDifference": -0.23113131670574916,
+      "BERDifference": 8.113278798837916e-05,
+      "serviceOutageFractionDifference": 0.0006265664160401002,
+      "windowP05MbpsDifference": 2.1501023184100632e-11,
+      "handoversDifference": 0.25,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": 5.75,
+      "probeResourceFractionDifference": 0.00034166798934330377,
+      "outageRelativeReduction": -0.08691986303952182
+    },
+    {
+      "regime": "nominal",
+      "baseline": "full",
+      "pairs": 4,
+      "throughputMbpsDifference": -1.0306639798827533,
+      "BERDifference": 0.0008430711045848228,
+      "serviceOutageFractionDifference": 0.0050078320802005,
+      "windowP05MbpsDifference": 1.5504042494285386e-11,
+      "handoversDifference": 1.25,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": 5.75,
+      "probeResourceFractionDifference": 0.00034166798934330377,
+      "outageRelativeReduction": -1.7712499519370244
+    },
+    {
+      "regime": "nominal",
+      "baseline": "V13",
+      "pairs": 4,
+      "throughputMbpsDifference": -0.05148666349800379,
+      "BERDifference": -1.3919002269981275e-06,
+      "serviceOutageFractionDifference": 0.0,
+      "windowP05MbpsDifference": 4.9752202357922215e-11,
+      "handoversDifference": 0.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": 0.75,
+      "probeResourceFractionDifference": 2.1738439503720995e-05,
+      "outageRelativeReduction": 0.0
+    },
+    {
+      "regime": "margin6",
+      "baseline": "NO_POOL_FIX",
+      "pairs": 4,
+      "throughputMbpsDifference": -0.12576227531275208,
+      "BERDifference": 3.3478725123517526e-05,
+      "serviceOutageFractionDifference": 0.0012500000000000011,
+      "windowP05MbpsDifference": -1.5726431068357485,
+      "handoversDifference": 0.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": -0.75,
+      "probeResourceFractionDifference": -4.476827823536051e-05,
+      "outageRelativeReduction": -0.020191893469535094
+    },
+    {
+      "regime": "margin6",
+      "baseline": "LEGACY_VALUE",
+      "pairs": 4,
+      "throughputMbpsDifference": -0.11840036688001021,
+      "BERDifference": -0.00021829965143182009,
+      "serviceOutageFractionDifference": -6.2656641603977756e-06,
+      "windowP05MbpsDifference": -3.458680827024992,
+      "handoversDifference": 0.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": -1.25,
+      "probeResourceFractionDifference": -8.798861310676523e-05,
+      "outageRelativeReduction": 9.919943396863307e-05
+    },
+    {
+      "regime": "margin6",
+      "baseline": "DIST",
+      "pairs": 4,
+      "throughputMbpsDifference": 0.08499947635274907,
+      "BERDifference": 0.00017549868093591492,
+      "serviceOutageFractionDifference": -0.00014503431291162158,
+      "windowP05MbpsDifference": 6.109286248930253,
+      "handoversDifference": 0.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": 8.5,
+      "probeResourceFractionDifference": 0.0005141777042939467,
+      "outageRelativeReduction": 0.0022911827830076614
+    },
+    {
+      "regime": "margin6",
+      "baseline": "full",
+      "pairs": 4,
+      "throughputMbpsDifference": 1.4372228796427393,
+      "BERDifference": 0.00030432943270023983,
+      "serviceOutageFractionDifference": -0.010798042029363623,
+      "windowP05MbpsDifference": 16.64293243535826,
+      "handoversDifference": 1.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": 8.5,
+      "probeResourceFractionDifference": 0.0005141777042939467,
+      "outageRelativeReduction": 0.14601010417208837
+    },
+    {
+      "regime": "margin6",
+      "baseline": "V13",
+      "pairs": 4,
+      "throughputMbpsDifference": -0.11840036688001021,
+      "BERDifference": -0.0002182996514318176,
+      "serviceOutageFractionDifference": -6.2656641603977756e-06,
+      "windowP05MbpsDifference": -3.458680827024992,
+      "handoversDifference": 0.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": -1.25,
+      "probeResourceFractionDifference": -8.798861310676523e-05,
+      "outageRelativeReduction": 9.919943396863307e-05
+    },
+    {
+      "regime": "sensor_bias",
+      "baseline": "NO_POOL_FIX",
+      "pairs": 4,
+      "throughputMbpsDifference": -0.0005382882887445817,
+      "BERDifference": 2.2139553949905924e-09,
+      "serviceOutageFractionDifference": 0.0,
+      "windowP05MbpsDifference": -4.973799150320701e-13,
+      "handoversDifference": 0.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": 0.0,
+      "probeResourceFractionDifference": -2.1088305952347494e-06,
+      "outageRelativeReduction": 0.0
+    },
+    {
+      "regime": "sensor_bias",
+      "baseline": "LEGACY_VALUE",
+      "pairs": 4,
+      "throughputMbpsDifference": 0.10309364930250098,
+      "BERDifference": -5.5062318861825015e-05,
+      "serviceOutageFractionDifference": -0.00328864353312303,
+      "windowP05MbpsDifference": -1.2505552149377763e-11,
+      "handoversDifference": 0.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": 2.25,
+      "probeResourceFractionDifference": 0.00010135110242239653,
+      "outageRelativeReduction": 0.4198990397992155
+    },
+    {
+      "regime": "sensor_bias",
+      "baseline": "DIST",
+      "pairs": 4,
+      "throughputMbpsDifference": 0.5385309325564975,
+      "BERDifference": -0.0004212732328839441,
+      "serviceOutageFractionDifference": -0.00391677636520323,
+      "windowP05MbpsDifference": 2.7498003873915877e-12,
+      "handoversDifference": -1.0,
+      "pingpongDifference": -0.25,
+      "probeCountDifference": 7.5,
+      "probeResourceFractionDifference": 0.0004375924737331783,
+      "outageRelativeReduction": 0.46296940946137455
+    },
+    {
+      "regime": "sensor_bias",
+      "baseline": "full",
+      "pairs": 4,
+      "throughputMbpsDifference": 0.5062021854257495,
+      "BERDifference": -0.0002553289028389071,
+      "serviceOutageFractionDifference": -0.006906140548532223,
+      "windowP05MbpsDifference": 4.973799150320701e-13,
+      "handoversDifference": -1.25,
+      "pingpongDifference": -0.75,
+      "probeCountDifference": 7.5,
+      "probeResourceFractionDifference": 0.0004375924737331783,
+      "outageRelativeReduction": 0.6031835978635035
+    },
+    {
+      "regime": "sensor_bias",
+      "baseline": "V13",
+      "pairs": 4,
+      "throughputMbpsDifference": 0.10600941506825023,
+      "BERDifference": -5.5070307537279266e-05,
+      "serviceOutageFractionDifference": -0.00328864353312303,
+      "windowP05MbpsDifference": -1.2505552149377763e-11,
+      "handoversDifference": 0.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": 2.25,
+      "probeResourceFractionDifference": 0.00010135110242239653,
+      "outageRelativeReduction": 0.4198990397992155
+    },
+    {
+      "regime": "stress_pooled",
+      "baseline": "NO_POOL_FIX",
+      "pairs": 8,
+      "throughputMbpsDifference": -0.06315028180074833,
+      "BERDifference": 1.674046953945626e-05,
+      "serviceOutageFractionDifference": 0.0006250000000000006,
+      "windowP05MbpsDifference": -0.7863215534181229,
+      "handoversDifference": 0.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": -0.375,
+      "probeResourceFractionDifference": -2.343855441529763e-05,
+      "outageRelativeReduction": -0.018811313231425375
+    },
+    {
+      "regime": "stress_pooled",
+      "baseline": "LEGACY_VALUE",
+      "pairs": 8,
+      "throughputMbpsDifference": -0.007653358788754616,
+      "BERDifference": -0.00013668098514682254,
+      "serviceOutageFractionDifference": -0.001647454598641714,
+      "windowP05MbpsDifference": -1.7293404135187487,
+      "handoversDifference": 0.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": 0.5,
+      "probeResourceFractionDifference": 6.68124465781565e-06,
+      "outageRelativeReduction": 0.046410908317436106
+    },
+    {
+      "regime": "stress_pooled",
+      "baseline": "DIST",
+      "pairs": 8,
+      "throughputMbpsDifference": 0.3117652044546233,
+      "BERDifference": -0.0001228872759740146,
+      "serviceOutageFractionDifference": -0.0020309053390574257,
+      "windowP05MbpsDifference": 3.0546431244665015,
+      "handoversDifference": -0.5,
+      "pingpongDifference": -0.125,
+      "probeCountDifference": 8.0,
+      "probeResourceFractionDifference": 0.00047588508901356253,
+      "outageRelativeReduction": 0.05660177798441479
+    },
+    {
+      "regime": "stress_pooled",
+      "baseline": "full",
+      "pairs": 8,
+      "throughputMbpsDifference": 0.9717125325342444,
+      "BERDifference": 2.450026493066639e-05,
+      "serviceOutageFractionDifference": -0.008852091288947922,
+      "windowP05MbpsDifference": 8.32146621767938,
+      "handoversDifference": -0.125,
+      "pingpongDifference": -0.375,
+      "probeCountDifference": 8.0,
+      "probeResourceFractionDifference": 0.00047588508901356253,
+      "outageRelativeReduction": 0.20730029472862244
+    },
+    {
+      "regime": "stress_pooled",
+      "baseline": "V13",
+      "pairs": 8,
+      "throughputMbpsDifference": -0.006195475905879988,
+      "BERDifference": -0.00013668497948454844,
+      "serviceOutageFractionDifference": -0.001647454598641714,
+      "windowP05MbpsDifference": -1.7293404135187487,
+      "handoversDifference": 0.0,
+      "pingpongDifference": 0.0,
+      "probeCountDifference": 0.5,
+      "probeResourceFractionDifference": 6.68124465781565e-06,
+      "outageRelativeReduction": 0.046410908317436106
+    }
+  ],
+  "means": [
+    {
+      "dataset": "osm",
+      "regime": "margin6",
+      "method": "DIST",
+      "cases": 2,
+      "throughputMbps": 245.2165939104675,
+      "BER": 0.0033652228865536553,
+      "serviceOutageFraction": 0.06404574132492115,
+      "windowP05Mbps": 172.746086005925,
+      "handovers": 3.5,
+      "pingpong": 0.0,
+      "probeCount": 0.0,
+      "probeResourceFraction": 0.0
+    },
+    {
+      "dataset": "osm",
+      "regime": "margin6",
+      "method": "LEGACY_VALUE",
+      "cases": 2,
+      "throughputMbps": 245.01867624825002,
+      "BER": 0.003477193952117315,
+      "serviceOutageFraction": 0.0700276025236593,
+      "windowP05Mbps": 162.65993636188398,
+      "handovers": 3.0,
+      "pingpong": 0.0,
+      "probeCount": 10.5,
+      "probeResourceFraction": 0.000671030797338326
+    },
+    {
+      "dataset": "osm",
+      "regime": "margin6",
+      "method": "NO_POOL_FIX",
+      "cases": 2,
+      "throughputMbps": 244.76406902475298,
+      "BER": 0.0035086632498631002,
+      "serviceOutageFraction": 0.0712776025236593,
+      "windowP05Mbps": 162.19969850375452,
+      "handovers": 3.0,
+      "pingpong": 0.0,
+      "probeCount": 8.0,
+      "probeResourceFraction": 0.000502784780558307
+    },
+    {
+      "dataset": "osm",
+      "regime": "margin6",
+      "method": "V13",
+      "cases": 2,
+      "throughputMbps": 245.01867624825002,
+      "BER": 0.003477193952117315,
+      "serviceOutageFraction": 0.0700276025236593,
+      "windowP05Mbps": 162.65993636188398,
+      "handovers": 3.0,
+      "pingpong": 0.0,
+      "probeCount": 10.5,
+      "probeResourceFraction": 0.000671030797338326
+    },
+    {
+      "dataset": "osm",
+      "regime": "margin6",
+      "method": "VALUE",
+      "cases": 2,
+      "throughputMbps": 244.777871424753,
+      "BER": 0.003509917182682815,
+      "serviceOutageFraction": 0.0712776025236593,
+      "windowP05Mbps": 162.19969850375452,
+      "handovers": 3.0,
+      "pingpong": 0.0,
+      "probeCount": 7.0,
+      "probeResourceFraction": 0.000448711667616865
+    },
+    {
+      "dataset": "osm",
+      "regime": "margin6",
+      "method": "full",
+      "cases": 2,
+      "throughputMbps": 242.54981302957702,
+      "BER": 0.00436810920964688,
+      "serviceOutageFraction": 0.08535488958990535,
+      "windowP05Mbps": 153.152640000086,
+      "handovers": 2.5,
+      "pingpong": 0.0,
+      "probeCount": 0.0,
+      "probeResourceFraction": 0.0
+    },
+    {
+      "dataset": "osm",
+      "regime": "nominal",
+      "method": "DIST",
+      "cases": 2,
+      "throughputMbps": 254.29303943502651,
+      "BER": 5.006891277142505e-05,
+      "serviceOutageFraction": 0.005654574132492115,
+      "windowP05Mbps": 255.2543999997315,
+      "handovers": 3.5,
+      "pingpong": 0.0,
+      "probeCount": 0.0,
+      "probeResourceFraction": 0.0
+    },
+    {
+      "dataset": "osm",
+      "regime": "nominal",
+      "method": "LEGACY_VALUE",
+      "cases": 2,
+      "throughputMbps": 254.24716034847148,
+      "BER": 4.99672134645546e-05,
+      "serviceOutageFraction": 0.005654574132492115,
+      "windowP05Mbps": 255.25439999971098,
+      "handovers": 3.5,
+      "pingpong": 0.0,
+      "probeCount": 4.5,
+      "probeResourceFraction": 0.00030013907318194753
+    },
+    {
+      "dataset": "osm",
+      "regime": "nominal",
+      "method": "NO_POOL_FIX",
+      "cases": 2,
+      "throughputMbps": 254.25370529147,
+      "BER": 4.99700854454934e-05,
+      "serviceOutageFraction": 0.005654574132492115,
+      "windowP05Mbps": 255.254399999787,
+      "handovers": 3.5,
+      "pingpong": 0.0,
+      "probeCount": 5.0,
+      "probeResourceFraction": 0.0003063779850673535
+    },
+    {
+      "dataset": "osm",
+      "regime": "nominal",
+      "method": "V13",
+      "cases": 2,
+      "throughputMbps": 254.24716034847148,
+      "BER": 4.99672134645546e-05,
+      "serviceOutageFraction": 0.005654574132492115,
+      "windowP05Mbps": 255.25439999971098,
+      "handovers": 3.5,
+      "pingpong": 0.0,
+      "probeCount": 4.5,
+      "probeResourceFraction": 0.00030013907318194753
+    },
+    {
+      "dataset": "osm",
+      "regime": "nominal",
+      "method": "VALUE",
+      "cases": 2,
+      "throughputMbps": 254.25370529147,
+      "BER": 4.99700854454934e-05,
+      "serviceOutageFraction": 0.005654574132492115,
+      "windowP05Mbps": 255.254399999787,
+      "handovers": 3.5,
+      "pingpong": 0.0,
+      "probeCount": 5.0,
+      "probeResourceFraction": 0.0003063779850673535
+    },
+    {
+      "dataset": "osm",
+      "regime": "nominal",
+      "method": "full",
+      "cases": 2,
+      "throughputMbps": 254.2459740485175,
+      "BER": 0.00013842458536280809,
+      "serviceOutageFraction": 0.005654574132492115,
+      "windowP05Mbps": 255.254399999769,
+      "handovers": 2.5,
+      "pingpong": 0.0,
+      "probeCount": 0.0,
+      "probeResourceFraction": 0.0
+    },
+    {
+      "dataset": "osm",
+      "regime": "sensor_bias",
+      "method": "DIST",
+      "cases": 2,
+      "throughputMbps": 253.9341324896645,
+      "BER": 7.64712631632378e-05,
+      "serviceOutageFraction": 0.006904574132492115,
+      "windowP05Mbps": 255.2543999997265,
+      "handovers": 5.0,
+      "pingpong": 0.5,
+      "probeCount": 0.0,
+      "probeResourceFraction": 0.0
+    },
+    {
+      "dataset": "osm",
+      "regime": "sensor_bias",
+      "method": "LEGACY_VALUE",
+      "cases": 2,
+      "throughputMbps": 254.0357948431665,
+      "BER": 5.97918793563953e-05,
+      "serviceOutageFraction": 0.008154574132492116,
+      "windowP05Mbps": 255.254399999685,
+      "handovers": 4.0,
+      "pingpong": 0.0,
+      "probeCount": 5.0,
+      "probeResourceFraction": 0.000332758498463155
+    },
+    {
+      "dataset": "osm",
+      "regime": "sensor_bias",
+      "method": "NO_POOL_FIX",
+      "cases": 2,
+      "throughputMbps": 254.2603798214525,
+      "BER": 5.061581941342275e-05,
+      "serviceOutageFraction": 0.002827287066246055,
+      "windowP05Mbps": 255.2543999997585,
+      "handovers": 3.0,
+      "pingpong": 0.0,
+      "probeCount": 7.0,
+      "probeResourceFraction": 0.0004381658737836245
+    },
+    {
+      "dataset": "osm",
+      "regime": "sensor_bias",
+      "method": "V13",
+      "cases": 2,
+      "throughputMbps": 254.0357948431665,
+      "BER": 5.97918793563953e-05,
+      "serviceOutageFraction": 0.008154574132492116,
+      "windowP05Mbps": 255.254399999685,
+      "handovers": 4.0,
+      "pingpong": 0.0,
+      "probeCount": 5.0,
+      "probeResourceFraction": 0.000332758498463155
+    },
+    {
+      "dataset": "osm",
+      "regime": "sensor_bias",
+      "method": "VALUE",
+      "cases": 2,
+      "throughputMbps": 254.260379821453,
+      "BER": 5.061581941342275e-05,
+      "serviceOutageFraction": 0.002827287066246055,
+      "windowP05Mbps": 255.2543999997585,
+      "handovers": 3.0,
+      "pingpong": 0.0,
+      "probeCount": 7.0,
+      "probeResourceFraction": 0.0004381658737836245
+    },
+    {
+      "dataset": "osm",
+      "regime": "sensor_bias",
+      "method": "full",
+      "cases": 2,
+      "throughputMbps": 253.65548904294798,
+      "BER": 0.00011877800345789885,
+      "serviceOutageFraction": 0.014136435331230301,
+      "windowP05Mbps": 255.254399999713,
+      "handovers": 5.5,
+      "pingpong": 1.0,
+      "probeCount": 0.0,
+      "probeResourceFraction": 0.0
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "margin6",
+      "method": "DIST",
+      "cases": 2,
+      "throughputMbps": 245.566889273115,
+      "BER": 0.003777820948995085,
+      "serviceOutageFraction": 0.0625563909774436,
+      "windowP05Mbps": 180.1519263670445,
+      "handovers": 4.0,
+      "pingpong": 0.0,
+      "probeCount": 0.0,
+      "probeResourceFraction": 0.0
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "margin6",
+      "method": "LEGACY_VALUE",
+      "cases": 2,
+      "throughputMbps": 246.171606621798,
+      "BER": 0.004453446548166895,
+      "serviceOutageFraction": 0.056296992481203,
+      "windowP05Mbps": 209.374010162996,
+      "handovers": 4.5,
+      "pingpong": 0.0,
+      "probeCount": 9.0,
+      "probeResourceFraction": 0.0005333018374630979
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "margin6",
+      "method": "NO_POOL_FIX",
+      "cases": 2,
+      "throughputMbps": 246.44093766216048,
+      "BER": 0.003918420497310435,
+      "serviceOutageFraction": 0.0525344611528822,
+      "windowP05Mbps": 206.06217258074702,
+      "handovers": 4.5,
+      "pingpong": 0.0,
+      "probeCount": 10.5,
+      "probeResourceFraction": 0.0006151071845003075
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "margin6",
+      "method": "V13",
+      "cases": 2,
+      "throughputMbps": 246.171606621798,
+      "BER": 0.00445344654816689,
+      "serviceOutageFraction": 0.056296992481203,
+      "windowP05Mbps": 209.374010162996,
+      "handovers": 4.5,
+      "pingpong": 0.0,
+      "probeCount": 9.0,
+      "probeResourceFraction": 0.0005333018374630979
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "margin6",
+      "method": "VALUE",
+      "cases": 2,
+      "throughputMbps": 246.175610711535,
+      "BER": 0.003984124014737755,
+      "serviceOutageFraction": 0.0550344611528822,
+      "windowP05Mbps": 202.9168863670755,
+      "handovers": 4.5,
+      "pingpong": 0.0,
+      "probeCount": 10.0,
+      "probeResourceFraction": 0.0005796437409710286
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "margin6",
+      "method": "full",
+      "cases": 2,
+      "throughputMbps": 245.5292233474255,
+      "BER": 0.00251727312237321,
+      "serviceOutageFraction": 0.0625532581453634,
+      "windowP05Mbps": 178.67808000002748,
+      "handovers": 3.0,
+      "pingpong": 0.0,
+      "probeCount": 0.0,
+      "probeResourceFraction": 0.0
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "nominal",
+      "method": "DIST",
+      "cases": 2,
+      "throughputMbps": 253.2135131894725,
+      "BER": 0.00161224238215424,
+      "serviceOutageFraction": 0.0087625313283208,
+      "windowP05Mbps": 255.25439999975748,
+      "handovers": 4.0,
+      "pingpong": 0.0,
+      "probeCount": 0.0,
+      "probeResourceFraction": 0.0
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "nominal",
+      "method": "LEGACY_VALUE",
+      "cases": 2,
+      "throughputMbps": 252.90010296961202,
+      "BER": 0.001777393457891865,
+      "serviceOutageFraction": 0.010015664160401,
+      "windowP05Mbps": 255.2543999997215,
+      "handovers": 4.5,
+      "pingpong": 0.0,
+      "probeCount": 5.5,
+      "probeResourceFraction": 0.000339720026497218
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "nominal",
+      "method": "NO_POOL_FIX",
+      "cases": 2,
+      "throughputMbps": 252.7895091996175,
+      "BER": 0.001774614489512225,
+      "serviceOutageFraction": 0.010015664160401,
+      "windowP05Mbps": 255.25439999974498,
+      "handovers": 4.5,
+      "pingpong": 0.0,
+      "probeCount": 6.5,
+      "probeResourceFraction": 0.00037274455008997503
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "nominal",
+      "method": "V13",
+      "cases": 2,
+      "throughputMbps": 252.90010296961202,
+      "BER": 0.001777393457891865,
+      "serviceOutageFraction": 0.010015664160401,
+      "windowP05Mbps": 255.2543999997215,
+      "handovers": 4.5,
+      "pingpong": 0.0,
+      "probeCount": 5.5,
+      "probeResourceFraction": 0.000339720026497218
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "nominal",
+      "method": "VALUE",
+      "cases": 2,
+      "throughputMbps": 252.7905846996175,
+      "BER": 0.00177460678545693,
+      "serviceOutageFraction": 0.010015664160401,
+      "windowP05Mbps": 255.25439999974498,
+      "handovers": 4.5,
+      "pingpong": 0.0,
+      "probeCount": 6.5,
+      "probeResourceFraction": 0.00037695799361925396
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "nominal",
+      "method": "full",
+      "cases": 2,
+      "throughputMbps": 254.8596439023355,
+      "BER": 1.007636996957095e-08,
+      "serviceOutageFraction": 0.0,
+      "windowP05Mbps": 255.25439999973202,
+      "handovers": 3.0,
+      "pingpong": 0.0,
+      "probeCount": 0.0,
+      "probeResourceFraction": 0.0
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "sensor_bias",
+      "method": "DIST",
+      "cases": 2,
+      "throughputMbps": 252.920067499286,
+      "BER": 0.001760926115183835,
+      "serviceOutageFraction": 0.010015664160401,
+      "windowP05Mbps": 255.25439999968398,
+      "handovers": 5.0,
+      "pingpong": 0.0,
+      "probeCount": 0.0,
+      "probeResourceFraction": 0.0
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "sensor_bias",
+      "method": "LEGACY_VALUE",
+      "cases": 2,
+      "throughputMbps": 253.68927971229198,
+      "BER": 0.0010451836709464393,
+      "serviceOutageFraction": 0.007509398496240599,
+      "windowP05Mbps": 255.254399999756,
+      "handovers": 4.0,
+      "pingpong": 0.0,
+      "probeCount": 5.5,
+      "probeResourceFraction": 0.00033972424415840846
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "sensor_bias",
+      "method": "NO_POOL_FIX",
+      "cases": 2,
+      "throughputMbps": 253.6719586091885,
+      "BER": 0.000944230665254972,
+      "serviceOutageFraction": 0.0062593984962406,
+      "windowP05Mbps": 255.25439999965852,
+      "handovers": 5.0,
+      "pingpong": 0.0,
+      "probeCount": 8.0,
+      "probeResourceFraction": 0.0004412367348732015
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "sensor_bias",
+      "method": "V13",
+      "cases": 2,
+      "throughputMbps": 253.68344818076048,
+      "BER": 0.001045199648297348,
+      "serviceOutageFraction": 0.007509398496240599,
+      "windowP05Mbps": 255.254399999756,
+      "handovers": 4.0,
+      "pingpong": 0.0,
+      "probeCount": 5.5,
+      "probeResourceFraction": 0.00033972424415840846
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "sensor_bias",
+      "method": "VALUE",
+      "cases": 2,
+      "throughputMbps": 253.6708820326105,
+      "BER": 0.000944235093165762,
+      "serviceOutageFraction": 0.0062593984962406,
+      "windowP05Mbps": 255.2543999996575,
+      "handovers": 5.0,
+      "pingpong": 0.0,
+      "probeCount": 8.0,
+      "probeResourceFraction": 0.000437019073682732
+    },
+    {
+      "dataset": "synthetic",
+      "regime": "sensor_bias",
+      "method": "full",
+      "cases": 2,
+      "throughputMbps": 253.263368440264,
+      "BER": 0.0013867307147991,
+      "serviceOutageFraction": 0.0087625313283208,
+      "windowP05Mbps": 255.254399999702,
+      "handovers": 5.0,
+      "pingpong": 0.5,
+      "probeCount": 0.0,
+      "probeResourceFraction": 0.0
+    }
+  ],
+  "maximumProbeFraction": 0.00083286556470721,
+  "newPlannerDeadlineMisses": 18.0
+}

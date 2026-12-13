@@ -1,7 +1,16 @@
 # VaN3Twin 车路协同下载实验
 
+所有命令都在本目录执行。从仓库根目录进入时先运行 `cd innovation/van3twin`。若已有项目级配置，请将 paths_local.py 放在本目录，或设置下文的环境变量。
+
+| 版本 | 运行说明 | 离线核验 |
+|---|---|---|
+| v1.0 选站与补发 | 下方基础实验 | `python3 verify.py` |
+| v1.1 发送预算 | [预算实验](budget_readme.md) | `python3 budget_verify.py` |
+| v1.2 授权与限时修复 | [调度实验](deadline_readme.md) | `python3 deadline_verify.py` |
+| v1.3 直路感知融合 | [运动预测实验](motion_readme.md) | `python3 motion_verify.py` |
+
 ## 离线复核
-在仓库根目录运行以下命令，无需启动仿真。verify.py 核对输入与结果清单、逐组均值、已保存的逐包哈希及十份跨编译重复对照。重新计算逐包哈希需使用原始工作目录或重新仿真。
+在 `innovation/van3twin` 目录运行以下命令，无需启动仿真。verify.py 核对输入与结果清单、逐组均值、已保存的逐包哈希及十份跨编译重复对照。重新计算逐包哈希需使用原始工作目录或重新仿真。
 
 ```bash
 python3 verify.py

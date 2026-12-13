@@ -1,0 +1,15 @@
+{
+  "candidates": [
+    "v12",
+    "v13"
+  ],
+  "priority": [
+    "all six nominal throughput/BER/pingpong gates pass",
+    "number of qualified stress families",
+    "minimum relative outage reduction across the two stress families",
+    "pooled stress paired throughput confidence interval lower endpoint versus DIST"
+  ],
+  "tieRetain": "v12",
+  "scope": "development selection only; no claim of independent validation; original gates unchanged",
+  "declaredBeforeCompleteV13Pilot": true
+}

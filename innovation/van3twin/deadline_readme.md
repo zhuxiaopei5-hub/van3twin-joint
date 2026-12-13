@@ -4,7 +4,7 @@
 
 ## 只核验配对数据
 
-在仓库根目录运行以下命令。此操作不需要 ns-3 或重新编译，默认使用标准库，Python 3.11 及以上。
+在 `innovation/van3twin` 目录运行以下命令。此操作不需要 ns-3 或重新编译，默认使用标准库，Python 3.11 及以上。
 
 ```bash
 python3 deadline_verify.py

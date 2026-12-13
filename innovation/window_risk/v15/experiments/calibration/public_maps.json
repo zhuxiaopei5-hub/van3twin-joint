@@ -1,0 +1,24 @@
+{
+  "maps": [
+    {
+      "dataset": "synthetic",
+      "file": "public_map_synthetic.mat",
+      "spacingMeters": 5,
+      "polygons": 9,
+      "publicGeometryOnly": true,
+      "source": "Existing public building footprints/heights and known gNB poses; no ray-tracing cache, routes, channels or truth labels",
+      "sha256": "4c3beb0fb050b574c712301a2c316bd5defc18b2cc51d23fdab5dcffaf07c4b9"
+    },
+    {
+      "dataset": "osm",
+      "file": "public_map_osm.mat",
+      "spacingMeters": 5,
+      "polygons": 43,
+      "publicGeometryOnly": true,
+      "source": "Existing public building footprints/heights and known gNB poses; no ray-tracing cache, routes, channels or truth labels",
+      "sha256": "6b7c02605760d3a4115f6ba35abbbfc51f34bcaa95093d151fc092c435bd24d6"
+    }
+  ],
+  "purpose": "Model prior; not measured neighbour CSI",
+  "outcomeIndependentGeometry": true
+}

@@ -1,0 +1,48 @@
+{
+  "paper": "2511.05195v1",
+  "sources": [
+    {
+      "path": "/home/zxp/Documents/Codex/2026-11-19/ni-o/work/lbs_original_audit_2026-12-05/arxiv_source/bare_adv.tex",
+      "sha256": "d7d48cb567763d9590aa3888bc969af3f91d9793fe87a7dccc4124eafa20cbbd"
+    },
+    {
+      "path": "/home/zxp/Documents/Codex/2026-11-19/ni-o/work/lbs_original_audit_2026-12-05/arxiv_source/crop_Fig2_CommFrame1.pdf",
+      "sha256": "67cc779ef03104b76c909e0954aa7583998c944d13458d5f2278a587382c0c97"
+    },
+    {
+      "path": "/home/zxp/Documents/Codex/2026-11-19/ni-o/work/lbs_original_audit_2026-12-05/arxiv_source/crop_Fig4_ISACFrame1.pdf",
+      "sha256": "f61d020242106d2a7e4ad81929fce5f82c3b451a233d360a2da144ee21d3405e"
+    }
+  ],
+  "standard": "https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/17.09.00_60/ts_138321v170900p.pdf",
+  "frame_origin": "PDSCH on-duration start at t=0; SS burst window at t=10..15 ms; period20ms",
+  "primary": "Literal disjoint PDSCH and SS windows from Figs2 and4. Whole successful PDSCH transport blocks only. S slots do not carry data.",
+  "bounds": [
+    "all DRX-OnDuration D slots, zero SSB overhead upper bound",
+    "all D slots, zero SSB overhead always-active upper bound"
+  ],
+  "fixed": "No PHY, noise, gain, power, throughput scaling, or filter retuning; same scene seeds as prior experiments.",
+  "a3MeasurementAvailableAtSeconds": 0.015,
+  "a3Codebook": "Last completely observed SS burst outside interruption; a missed window does not update beam or RSRP. Initial beam is supplied by connected-mode initial condition.",
+  "specialSlotData": false,
+  "wholeTransportBlocks": true,
+  "ablationPrimaryK": 16,
+  "ablationMethods": [
+    "original",
+    "aligned",
+    "motion",
+    "recovery",
+    "full"
+  ],
+  "integrationSeeds": "91000 + 100*route + 1000*(dataset==osm)",
+  "fullSceneSeeds": "40000 + 100*route + index, index1..20",
+  "mainThresholds": [
+    0,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "noPostHocScaling": true
+}

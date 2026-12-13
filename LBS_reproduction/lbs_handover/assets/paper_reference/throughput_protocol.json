@@ -1,0 +1,136 @@
+{
+  "version": "2026-12-06-v1",
+  "objective": "Explain 109 versus 253 Mbps with source-grounded constraints and paired resource replays; do not fit the target",
+  "paperSources": [
+    {
+      "url": "https://arxiv.org/abs/2511.05195v1",
+      "localSource": "previously preserved bare_adv.tex and original vector Figs.2/4/9",
+      "finding": "10ms DRX, 5ms OnDuration, DDDDDDDSUU, 120kHz, 208RB, 16QAM, target code rate .658, mapping A and one additional DMRS position"
+    },
+    {
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10219848/1/Look_Before_Switch_Sensing-Assisted_Handover_in_5G_NR_V2I_Networks.pdf#page=9",
+      "access": "public web indexed text; direct PDF download returned HTTP403",
+      "finding": "Accepted version confirms the same listed PHY/frame parameters and Fig.9 around253Mbps; no explicit throughput equation, S-slot symbol split, CDM group count or DRX inactivity timer found"
+    }
+  ],
+  "standards": [
+    {
+      "url": "https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/17.09.00_60/ts_138321v170900p.pdf",
+      "section": "5.7",
+      "finding": "Active Time may include inactivity/retransmission and other timers, beyond onDuration"
+    },
+    {
+      "url": "https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/17.08.00_60/ts_138213v170800p.pdf",
+      "section": "11.1",
+      "finding": "DL/UL/flexible symbol allocation requires explicit symbol counts; S alone is insufficient"
+    },
+    {
+      "url": "https://www.mathworks.com/help/5g/ref/nrpdschdmrsconfig.html",
+      "finding": "NumCDMGroupsWithoutData defaults to2, not a value established by the paper"
+    },
+    {
+      "url": "https://www.mathworks.com/help/5g/ref/nrtbs.html",
+      "finding": "TBS already includes allocation and target code rate; coded bits and delivered payload are different"
+    }
+  ],
+  "confirmedPaperSettings": {
+    "scsHz": 120000,
+    "NRB": 208,
+    "modulation": "16QAM",
+    "targetCodeRate": 0.658,
+    "mappingType": "A",
+    "dmrsAdditionalPosition": 1,
+    "nominalSlotSeconds": 0.000125,
+    "tddPattern": "DDDDDDDSUU",
+    "DRXcycleSeconds": 0.01,
+    "onDurationSeconds": 0.005
+  },
+  "notRecoveredFromPublication": [
+    "DRX inactivity/HARQ timer values and traffic",
+    "S-slot downlink/guard/uplink symbol counts",
+    "DMRS configuration type, length and CDM groups without data",
+    "Whether blank SS-window resources carry PDSCH",
+    "A3 multi-cell measurement and RF switching resource cost",
+    "Transport-block throughput equation and normalization denominator"
+  ],
+  "mainCorrection": "109.0544Mbps is the capacity of the conservative reconstructed split-window/default-DMRS profile, not a uniquely mandated capacity of the publication",
+  "frozenAuditSettings": {
+    "dmrsConfigurationType": 1,
+    "dmrsLength": 1,
+    "cdmGroups": [
+      2,
+      1
+    ],
+    "specialDLSymbols": [
+      0,
+      6,
+      10
+    ],
+    "specialSlotRemainingSymbols": "6DL+4guard+4UL (MathWorks TDD example); 10DL+2guard+2UL (alternative valid allocation). Guard/UL carry no PDSCH",
+    "modes": [
+      "split",
+      "on_reuse",
+      "on_ssb_prb",
+      "always_active"
+    ],
+    "alternativeSSBReservation": "on_reuse/always_active: one full slot; on_ssb_prb:20PRBs x4symbols in one slot",
+    "fullPowerAndNoiseRetuning": false,
+    "HARQ": "no retransmissions; expected first-transmission CRC-success payload",
+    "PHYcalibrationTrialsPerSNR": 40,
+    "PHYvalidationTrialsPerSNR": 80,
+    "calibrationSNR": "-2:.5:16",
+    "independentValidationSNR": [
+      8,
+      9,
+      9.5,
+      10,
+      11,
+      13
+    ],
+    "PHYmodelCount": 8
+  },
+  "replayScope": "Control/sensing events retain previously validated timings. Added data opportunities do not create additional radar observations, A3 measurements, or change HO control scheduling. Conditional payload-budget replays are not a full MAC/RRC/traffic simulation",
+  "timingScope": "Original nominal 0.125ms slot clock; CP-aware relative symbol endpoints from nrOFDMInfo. A special-slot block requires continuity only until its last allocated PDSCH symbol",
+  "statistics": {
+    "main": "expected successful whole transport-block payload / complete route wall time",
+    "diagnostics": [
+      "expected correct bits even in failed CRC blocks / wall time",
+      "payload / DRX-on time",
+      "payload / configured data-window time",
+      "payload / actual transmission air time",
+      "coded-bit capacity"
+    ],
+    "routeWeighting": "six equiprobable routes and20 seeds each; pooled diagnostic also saved",
+    "confidenceIntervals": "2000 route-stratified bootstrap draws"
+  },
+  "routeSeeds": "40000+100*route+index; index1..20; identical to previous resource experiment",
+  "integrationSeeds": "123000+100*route+1000*(dataset==osm)",
+  "methods": [
+    "A3_1dB",
+    "A3_3dB",
+    "DIST",
+    "original",
+    "full"
+  ],
+  "thresholds": [
+    0,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "profileSelection": "All24 profiles retained; no closest-profile selection or throughput scaling. Six serving-SSB frequency-sharing profiles added after verifying nrPDSCHIndices reservation semantics, before any full-route audit outcomes",
+  "SSBresourceAudit": {
+    "source": "https://www.mathworks.com/help/5g/gs/synchronization-signal-blocks-and-bursts.html",
+    "resource": "240subcarriers x4symbols",
+    "conditionalCarrierReservation": "20PRBs94:113 and symbols4:7 in a single D slot at10ms",
+    "nrResourceRule": "nrPDSCHIndices.NREPerPRB excludes reserved resources; retain standard configured-MCS TBS, reduce G by3840 coded bits, independently recalibrate BLER",
+    "scope": "Serving SSB only; complete A3 multi-cell sweeping cost remains unspecified",
+    "additionalMode": "on_ssb_prb",
+    "PHYmodels": 8,
+    "integrationProfileChecks": 1440,
+    "newUnitGroups": 14
+  },
+  "authorConfigurationRecovered": false
+}

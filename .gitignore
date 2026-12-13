@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.asv
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+/innovation/window_risk/*/experiments/calibration/validation.*
+/innovation/window_risk/*/experiments/calibration/smoke.mat
+/innovation/window_risk/*/experiments/*/
+!/innovation/window_risk/*/experiments/calibration/

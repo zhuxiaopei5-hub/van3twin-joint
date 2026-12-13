@@ -1,6 +1,6 @@
 # v1.3 直路融合实验操作指南
 
-先读 motion_results/report.md 和 motion_plan.md。代码位于 dev 工作目录，旧实验记录保留。运行以下命令时请位于含 rescue.cc 的项目根目录。使用 Python 3.11 及以上，保留断言，勿使用 -O。
+先读 motion_results/report.md 和 motion_plan.md。代码位于 dev 工作目录，旧实验记录保留。运行以下命令时请位于含 rescue.cc 的 `innovation/van3twin` 目录。使用 Python 3.11 及以上，保留断言，勿使用 -O。
 
 ## 1　无需 MATLAB 或仿真器的复核
 

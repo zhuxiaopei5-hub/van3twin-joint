@@ -1,0 +1,217 @@
+{
+  "files": [
+    {
+      "path": "experiments/calibration/link_model.json",
+      "sha256": "358166d79c85efbd2105cb99ad7922f5ebcc7b801d7520e02b1eca3555b3ff2a"
+    },
+    {
+      "path": "experiments/calibration/runtime_budget.json",
+      "sha256": "801b946da8daba4b164bffcdc983827035593d500d2c7c50ae370168a41cdc5f"
+    },
+    {
+      "path": "innovation_config.m",
+      "sha256": "636f2e93a8b2d6cabd7256cbd75d7c550be25dae02b466426cd590291da6721c"
+    },
+    {
+      "path": "innovation_setup.m",
+      "sha256": "51a80fe469f1afa70eb703de65f8e1f161a2831e2eb049bca9e9681c3537d043"
+    },
+    {
+      "path": "run_innovation_full.m",
+      "sha256": "2baf826d60f4e7365a39abf45eb694b56329026d99d7744705e7d96e8ae79f2f"
+    },
+    {
+      "path": "run_innovation_pilot.m",
+      "sha256": "bc4511240b73aa65d4f56b6c9e945db0377ecdd4612da78f3af2adc1cd5af3d6"
+    },
+    {
+      "path": "run_innovation_smoke.m",
+      "sha256": "c37b7c6f874a38463559cf68b189dd4e8f26abee3314c8609cbf00ff194222ca"
+    },
+    {
+      "path": "run_innovation_validation.m",
+      "sha256": "ebd60f14a0d468ac5ffa293f11a6225b299ee12ffd5873a1fd951c08ff58db0e"
+    },
+    {
+      "path": "run_latency_calibration.m",
+      "sha256": "264bcc5afa4285958d334c003246b452323a7158f85f27ac65809066078089e8"
+    },
+    {
+      "path": "run_link_calibration.m",
+      "sha256": "d71182b9360348cff244cd965e2964e36c80ce09b3500ef7da6036326406d4b5"
+    },
+    {
+      "path": "src/innovation_action_delays.m",
+      "sha256": "01d446adf2ac6b44b8df23881eca52ce9e756378d9f7bf1393968cd6c9492ab3"
+    },
+    {
+      "path": "src/innovation_capacity.m",
+      "sha256": "4625f9ede0d2ed732916ecdd88fd70844240ff189bd043dfdb2d1f3781bd751a"
+    },
+    {
+      "path": "src/innovation_dispatch_quality.m",
+      "sha256": "71e75dee1be7282e88823f618e7343c71e547ad0ed23c52c3557c699858a8812"
+    },
+    {
+      "path": "src/innovation_fallback_cache.m",
+      "sha256": "4c4ddce41fa04186e97984be6ace1665eab1f4bc37bca5e4a70d887b808c7a49"
+    },
+    {
+      "path": "src/innovation_fast_worlds.m",
+      "sha256": "68685d9474375fb1280116d787ac77991d8f1a4fcb47dc9191491bc852d04308"
+    },
+    {
+      "path": "src/innovation_file_sha256.m",
+      "sha256": "b002f8397ee9d03553b91860f67580ccaacbd7bf0d937df6c29239fe129b2dbc"
+    },
+    {
+      "path": "src/innovation_gaussian_success.m",
+      "sha256": "91264be634be2ab7d3cfdacefd581aff0122855e7cb0c216f2d428cdcf7301f2"
+    },
+    {
+      "path": "src/innovation_health_monitor.m",
+      "sha256": "0da651812c58cae92ff9e60373839fe9523ad0dd5190e2fa11ace701c92ca75b"
+    },
+    {
+      "path": "src/innovation_link_certificate.m",
+      "sha256": "3d2b007add2f2faa09de1f37e36c75d1fc99f30894c70db959a0736f0288be4d"
+    },
+    {
+      "path": "src/innovation_link_success.m",
+      "sha256": "441509061a2323fab6b8ee2ced196a8d9a16e4cc6081bb99b902e4d3f231fa0e"
+    },
+    {
+      "path": "src/innovation_lower_tail.m",
+      "sha256": "de5c1b568beb27e3b4521ec9011b32e02a408171a9d12e05714f262590a17aff"
+    },
+    {
+      "path": "src/innovation_mask_gaps.m",
+      "sha256": "b5ed2c01ede2ab36d253530e257c56aa2d1a4fccbf9131dc3c27c19f41eadffd"
+    },
+    {
+      "path": "src/innovation_metrics.m",
+      "sha256": "7126673d80b6e6a762bbbea1a160647f5f82a526f9b215fd0e7ce7af0630f5b5"
+    },
+    {
+      "path": "src/innovation_motion.m",
+      "sha256": "36c1c1e927326042931e4b5da65839e7417412397cd6a65d2a6c0aa247726b4c"
+    },
+    {
+      "path": "src/innovation_motion_path.m",
+      "sha256": "9742addc91e242e69d8413784f3dbde01b4701c67057e4be51fce7e3a27ed12f"
+    },
+    {
+      "path": "src/innovation_next_ul.m",
+      "sha256": "0376773bacb04c27e8150b528e2651e0ce58922bfb3d72404fb39a7ac7b8320f"
+    },
+    {
+      "path": "src/innovation_nominal_snr.m",
+      "sha256": "4e01acaa127a505624577359734808496ff4017ba2009f3a67f2080fdb3f1b8e"
+    },
+    {
+      "path": "src/innovation_packet_grid.m",
+      "sha256": "273e17c028294c293e5160183b7c348efbf9ecf512258ca80e2fc76094c30d56"
+    },
+    {
+      "path": "src/innovation_planning_grid.m",
+      "sha256": "15b59cb7e4b2a4e19c4b069458360e2d28d6e29e807a17fb795edcfc5f58e90b"
+    },
+    {
+      "path": "src/innovation_prepare_cache.m",
+      "sha256": "9e3ad0c38ec73b71440c983ebcb8028e55b715542f2b535f23dad16d402bd92d"
+    },
+    {
+      "path": "src/innovation_probe_slot.m",
+      "sha256": "2adfc893d4f32380fce567f1725102736c3f797b987b64b1974a4910ebff2d5d"
+    },
+    {
+      "path": "src/innovation_public_state.m",
+      "sha256": "87e3f1ecb9b89d98ffa900db2e505f9c88e495ffa7ca6d7820198746dc846a1b"
+    },
+    {
+      "path": "src/innovation_report_choice.m",
+      "sha256": "96fef7788c1939b952008b01bac21287683c8d60e28a129d1b07b76a793f4345"
+    },
+    {
+      "path": "src/innovation_report_fixture.m",
+      "sha256": "e87337179bbfb8a02020598079dead43fd78324f9fa7f5937a5198ee04342611"
+    },
+    {
+      "path": "src/innovation_report_recovery.m",
+      "sha256": "9f1b00da0417ef9992e6ff0057d984c7d0586e504709c9c936852f6085920442"
+    },
+    {
+      "path": "src/innovation_revision.m",
+      "sha256": "46874e85ab5e76aecfd4d4155f37f9645bd933b6ce150e360d810156181a4074"
+    },
+    {
+      "path": "src/innovation_score_path.m",
+      "sha256": "e760b88f6670b62e5279cbce784e75f1bbcebdd90fa53ec91e196d010e76bddd"
+    },
+    {
+      "path": "src/innovation_stress_scene.m",
+      "sha256": "17d134f7d548219d3c5e566c66024548ce8995c744fab00b7f4f63f529a1fe8d"
+    },
+    {
+      "path": "src/innovation_warmup.m",
+      "sha256": "a926dab371efc121bbe086d026f9b5ad4749249d0251f575fb5546114fbb9964"
+    },
+    {
+      "path": "src/innovation_world_snr.m",
+      "sha256": "b7b7edc80f40d020b67985798fe3119df8bb50f14ecd6d48ef996182e12d0086"
+    },
+    {
+      "path": "src/observation_broker.m",
+      "sha256": "116c59424b39b695362c2ea564c03b0a998bf3121abf788d1fda560a1660324c"
+    },
+    {
+      "path": "src/plan_information_handover.m",
+      "sha256": "864b359fa40a42246310cb4953c7d7d9a81ad6c1c5ec906508d9c7680592ca2d"
+    },
+    {
+      "path": "src/predict_link_belief.m",
+      "sha256": "fe30bb59ae020580af3c279f4729244cc7bd5270a462ef34241768792d9a6e30"
+    },
+    {
+      "path": "src/replan_information_report.m",
+      "sha256": "15bc77addf3b709cbcaf6ef15934cfac6e2252c23c115bbf4b2df43a4a272935"
+    },
+    {
+      "path": "src/rollout_dist_reference.m",
+      "sha256": "4117596cc452c9911822da35c0444b63e56d7d88d3b86d80a59efe6a8a6acfc9"
+    },
+    {
+      "path": "src/simulate_information_handover.m",
+      "sha256": "ae73a4dc789a0ee753a1551eb3511112ee0defa94516775f02efbedc2bde14b7"
+    },
+    {
+      "path": "tests/legacy_report_choice.m",
+      "sha256": "e69199b41fc6572ffb953575e28381b0e884a416f61817d5767fd57e862bc322"
+    },
+    {
+      "path": "tests/test_global_windows.m",
+      "sha256": "f086652cceca155fdbe7f416e8f15cb184d62f33f322fd37126b52b6a225296b"
+    },
+    {
+      "path": "tests/test_information_interfaces.m",
+      "sha256": "9a05891e9280b13f7b2d4213bd722172fe8237f4e6c1265752346c035a716648"
+    },
+    {
+      "path": "tests/test_replan_motion.m",
+      "sha256": "7be73a82c8015f0ef20a82ba8aff1e26a6f42e710d682ff0e6b9e0a2c7025c45"
+    },
+    {
+      "path": "tests/test_report_backend.m",
+      "sha256": "7a3ee85c50a97e7896b7c1bf100309f03ee61872a0351c84dcbed4df890cab00"
+    },
+    {
+      "path": "tests/test_report_recovery.m",
+      "sha256": "54c115baee9b2b4ca9516d88ab1a879f6a6a6492dded3565d5c6c8f2547f10d4"
+    },
+    {
+      "path": "tests/test_window_risk.m",
+      "sha256": "72b0ff844d9c4401111b1f341b6ed7915526bd38810efbb77b1abde0951b66a9"
+    }
+  ],
+  "baselineRelease": "LBS-REPRO-20261206-v1"
+}
