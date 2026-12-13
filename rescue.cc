@@ -48,7 +48,18 @@ struct Experiment {
  std::map<std::string,uint64_t>counts;
  double Now()const{return Simulator::Now().GetSeconds();}
  Ptr<Packet> Pack(const Message&m){auto p=Create<Packet>(m.payload);p->AddHeader(m);ObserverTag t;t.src=m.src;t.kind=m.kind;t.seq=m.seq;p->AddPacketTag(t);return p;}
- void Log(const std::string&e,uint32_t n,const Message&m){++counts[e];packets<<Now()<<','<<e<<','<<n<<','<<unsigned(m.kind)<<','<<unsigned(m.src)<<','<<unsigned(m.dst)<<','<<m.seq<<','<<m.sent/1e9<<','<<m.payload<<','<<m.count<<','<<m.last<<','<<(Simulator::Now().GetNanoSeconds()-m.sent)/1e6<<','<<m.payload+32<<','<<unsigned(m.target)<<'\n';}
+ // One shared application-data budget across all five senders. A zero
+ // budget is the uncapped v1.0 mode. Control and probes are metered separately.
+ uint64_t dataBudgetBytes=0, dataBytes=0;
+ double lastData=-1;
+ bool brief=false;
+ bool CanSend(uint64_t bytes=2208) const {
+   return !dataBudgetBytes || dataBytes+bytes<=dataBudgetBytes;
+ }
+ void Log(const std::string&e,uint32_t n,const Message&m){++counts[e];
+   if(brief && (e=="WIFI_RX" || e=="NIC_RELEASE" || e=="MONITOR_SUBMIT" ||
+                e=="WIFI_TX" || e=="PARITY_TX" || e=="TAIL_TX")) return;
+   packets<<Now()<<','<<e<<','<<n<<','<<unsigned(m.kind)<<','<<unsigned(m.src)<<','<<unsigned(m.dst)<<','<<m.seq<<','<<m.sent/1e9<<','<<m.payload<<','<<m.count<<','<<m.last<<','<<(Simulator::Now().GetNanoSeconds()-m.sent)/1e6<<','<<m.payload+32<<','<<unsigned(m.target)<<'\n';}
  Message New(uint8_t kind,uint8_t src){Message m;m.kind=kind;m.src=src;m.sent=Simulator::Now().GetNanoSeconds();return m;}
  void WifiSend(uint32_t n,Message m){auto device=radio.wifiDevices.Get(n==0?0:n-1);PacketSocketAddress d;d.SetSingleDevice(device->GetIfIndex());d.SetPhysicalAddress(Mac48Address::GetBroadcast());d.SetProtocol(WIFI_PROTOCOL);NS_ABORT_MSG_IF(wifi[n]->SendTo(Pack(m),0,d)!=int(m.payload+32),"WiFi send failed");Log(m.kind==1?"WIFI_TX":m.kind==4?"PROBE_TX":m.kind==6?"PARITY_TX":"TAIL_TX",n,m);}
  void Probe(uint32_t n,uint32_t seq){if(Now()>=appStop)return;auto m=New(4,n);m.seq=seq;m.payload=16;WifiSend(n,m);if(probeMode&&seq>=1)return;Simulator::Schedule(MilliSeconds(100),&Experiment::Probe,this,n,seq+1);}
@@ -69,6 +80,14 @@ struct Experiment {
  uint32_t End(uint32_t base)const{return std::min(totalFrames,base+sourceK);}
  void Release(uint32_t n,Message m){
    if(Now()>=appStop)return;
+   // Debit at the last gate before WiFi SendTo, never on queued work.
+   const uint64_t bytes=m.payload+m.GetSerializedSize();
+   NS_ABORT_MSG_IF(bytes!=2208 || (m.kind!=1 && m.kind!=6 && m.kind!=7),"Bad data frame");
+   if(!CanSend(bytes))return;
+   dataBytes+=bytes;
+   lastData=Now();
+   if(m.count==1)++counts["repair_tx"];
+   if(m.kind==6 && m.seq>=82)++counts["extra_parity_tx"];
    Log("NIC_RELEASE",n,m);
    WifiSend(n,m);
  }
@@ -94,9 +113,26 @@ struct Experiment {
    Simulator::Schedule(Seconds(at-Now()),&Experiment::Submit,this,n,m);
    Simulator::Schedule(Seconds(release-Now()),&Experiment::Release,this,n,m);
  }
- void Burst(uint32_t n,uint32_t base,double earliest){
+ // Optional first-pass parity policy. 82 preserves v1.0. A value of -1
+ // asks the OBU to recommend a per-grant rate, encoded in the sequence
+ // number, while retaining ten bits of deficit and three bits of grant size.
+ int initialParity=82;
+ bool legacyPacing=false;
+ uint32_t InitialFromReport(uint32_t seq)const{
+   if(initialParity>=0)return uint32_t(initialParity);
+   uint32_t value=(seq>>13)&127;
+   NS_ABORT_MSG_IF(value!=8 && value!=32 && value!=82,"Bad parity recommendation");
+   return value;
+ }
+ uint32_t InitialForSite(uint32_t n)const{
+   if(!n)return 82;
+   // Conservative horizon of the original controller; never query future RF.
+   double level=std::min(Level(n,0),Level(n,Horizon(proposal)));
+   return level>=-54?8:(level>=-58?32:82);
+ }
+ void Burst(uint32_t n,uint32_t base,double earliest,uint32_t initial){
    uint32_t k=End(base)-base;
-   uint32_t p=useFec?(k*82+599)/600:0;
+   uint32_t p=useFec?(k*initial+599)/600:0;
    for(uint32_t i=0;i<k+p+2;++i){
      auto m=New(i<k?1:i<k+p?6:7,n);
      m.seq=i<k?base+i:i-k;
@@ -153,6 +189,10 @@ struct Experiment {
          deficit=absent>parity[base].size()?absent-parity[base].size():0;
        }
        m.seq=8192*seq+8*deficit+proposal;
+       if(initialParity<0){
+         NS_ABORT_MSG_IF(seq>=4096,"Parity feedback tick overflow");
+         m.seq=(seq<<20)|(InitialForSite(m.target)<<13)|(deficit<<3)|proposal;
+       }
      }
      decisions<<Now()<<','<<seq<<','<<m.seq<<','<<unsigned(m.target)<<','<<proposal<<','<<requests<<','<<fixTime<<','<<velocity.x<<','<<lastProbe[m.target]<<','<<rssi[m.target]<<','<<unique<<'\n';
      m.target|=requests<<3;}
@@ -186,7 +226,7 @@ struct Experiment {
        }
      }
      if(m.last>=totalFrames/32){confirmed=true;if(activeEdge){auto stop=m;stop.target=0;Command(activeEdge,stop);activeEdge=0;}Log("COMPLETE_CONFIRMED",1,m);continue;}
-     if(m.target<2||m.target>6||Now()<nextGrant)continue;
+     if(!CanSend()||m.target<2||m.target>6||Now()<nextGrant)continue;
      // The first incomplete 32-frame bitmap comes from the car over PC5.
      uint32_t first=m.last*32;
      while(first<totalFrames && first/32==m.last && (m.count&(uint32_t(1)<<(first%32))))++first;
@@ -194,7 +234,10 @@ struct Experiment {
      if(!repair){
        m.last=issuedEnd;m.count=std::min(totalFrames-issuedEnd,sourceK*k);
        issuedEnd+=m.count;m.payload=0;
-       nextGrant=Now()+.012+(m.count*1.14+2*k)*serviceUs/1e6;
+       const uint32_t initial=InitialFromReport(m.seq);
+       // Use the actual planned block length plus the legacy 2-frame margin.
+       const double ratio=(legacyPacing || initial==82)?1.14:1.+(initial+2.)/sourceK;
+       nextGrant=Now()+.012+(m.count*ratio+2*k)*serviceUs/1e6;
      }else{
        // Reserved tag distinguishes selective repair from a new source range.
        m.kind=8;nextGrant=Now()+.02;
@@ -220,7 +263,7 @@ struct Experiment {
        if(rescue==3)take=std::min(take,End(base)-first);
        for(uint32_t j=0;j<take;++j){
          auto frame=New(rescue==3?1:6,n);
-         frame.seq=rescue==3?first+j:82+(m.seq/8192)*320+j;
+         frame.seq=rescue==3?first+j:82+(m.seq>>(initialParity<0?20:13))*320+j;
          frame.last=base;frame.dst=0;frame.target=1;frame.payload=2176;frame.count=1;
          ++counts["repair_frame_attempts"];QueueFrame(n,frame,ready);
        }
@@ -235,7 +278,7 @@ struct Experiment {
    }else{
      for(uint32_t base=m.last;base<m.last+m.count;base+=sourceK){
        ready=std::max(ready,producerFree[n]+prepMs/1000.);
-       Burst(n,base,ready);
+       Burst(n,base,ready,InitialFromReport(m.seq));
      }
    }
  }}
@@ -252,9 +295,9 @@ struct Experiment {
     std::string type=h.IsData()?"DATA":((h.IsAck()||h.IsBlockAck()||h.IsBlockAckReq())?"ACK":"OTHER");++counts["wifi_phy_tx_"+type];
     ObserverTag tag;bool found=p->PeekPacketTag(tag);
     if(type=="DATA"){NS_ABORT_MSG_IF(f!=5290||tv.GetChannelWidth()!=80||tv.GetNss(sta)!=1||tv.GetMode(sta).GetUniqueName()!="HeMcs7","Unexpected WiFi TX vector");NS_ABORT_MSG_IF(!h.GetAddr1().IsBroadcast(),"Data is not broadcast");}
-    wifiTrace<<Now()<<','<<node<<",TX,"<<f<<','<<tv.GetChannelWidth()<<','<<unsigned(tv.GetNss(sta))<<','<<tv.GetMode(sta).GetUniqueName()<<','<<type<<",,,"<<(found?int(tag.seq):-1)<<','<<p->GetSize()<<'\n';
+    if(!brief)wifiTrace<<Now()<<','<<node<<",TX,"<<f<<','<<tv.GetChannelWidth()<<','<<unsigned(tv.GetNss(sta))<<','<<tv.GetMode(sta).GetUniqueName()<<','<<type<<",,,"<<(found?int(tag.seq):-1)<<','<<p->GetSize()<<'\n';
   }
-  void WifiRx(uint32_t node,Ptr<const Packet>p,uint16_t f,WifiTxVector tv,MpduInfo,SignalNoiseDbm sn,uint16_t sta){ObserverTag tag;bool found=p->PeekPacketTag(tag);if(node==0&&found&&tag.kind==4)rssi[tag.src]=sn.signal;++counts["wifi_phy_rx"];wifiTrace<<Now()<<','<<node<<",RX,"<<f<<','<<tv.GetChannelWidth()<<','<<unsigned(tv.GetNss(sta))<<','<<tv.GetMode(sta).GetUniqueName()<<",DATA,"<<sn.signal<<','<<sn.noise<<','<<(found?int(tag.seq):-1)<<','<<p->GetSize()<<'\n';}
+  void WifiRx(uint32_t node,Ptr<const Packet>p,uint16_t f,WifiTxVector tv,MpduInfo,SignalNoiseDbm sn,uint16_t sta){ObserverTag tag;bool found=p->PeekPacketTag(tag);if(node==0&&found&&tag.kind==4)rssi[tag.src]=sn.signal;++counts["wifi_phy_rx"];if(!brief)wifiTrace<<Now()<<','<<node<<",RX,"<<f<<','<<tv.GetChannelWidth()<<','<<unsigned(tv.GetNss(sta))<<','<<tv.GetMode(sta).GetUniqueName()<<",DATA,"<<sn.signal<<','<<sn.noise<<','<<(found?int(tag.seq):-1)<<','<<p->GetSize()<<'\n';}
   void WifiDrop(uint32_t node,Ptr<const Packet>p,WifiPhyRxfailureReason reason){ObserverTag tag;bool found=p->PeekPacketTag(tag);++counts["wifi_phy_drops"];drops<<Now()<<','<<node<<','<<(found?int(tag.seq):-1)<<','<<reason<<'\n';}
   void Pc5Tx(uint32_t node,Time duration){++counts["pc5_pssch_tx"];pc5Trace<<Now()<<','<<node<<",TX,"<<duration.GetSeconds()<<",,,,,,,\n";}
   void Pc5Rx(uint32_t node,SlRxDataPacketTraceParams p){++counts["pc5_pssch_rx_observations"];pc5Trace<<Now()<<','<<node<<",RX,,"<<p.m_txRnti<<','<<p.m_tbSize<<','<<unsigned(p.m_mcs)<<','<<p.m_sinr<<','<<p.m_tbler<<','<<p.m_corrupt<<','<<p.m_sci2Corrupted<<'\n';}
@@ -275,7 +318,7 @@ void Experiment::Setup(){
  open(wifiTrace,"wifi-phy.csv","time_s,node,event,frequency_mhz,bandwidth_mhz,nss,mode,frame_type,signal_dbm,noise_dbm,seq,phy_bytes");
  open(pc5Trace,"pc5-phy.csv","time_s,node,event,duration_s,tx_rnti,tb_bytes,mcs,sinr_linear,tbler,corrupt,sci2_corrupt");
  open(drops,"wifi-drops.csv","time_s,node,seq,reason");open(positions,"mobility-replayed.csv","time_s,node,active,x,y,z,speed_mps,angle_deg");
- table.Load(input+"/channels.csv",output+"/channel-applied.csv",extra);radio=BuildRadio(table,output);LoadMobility();
+ table.Load(input+"/channels.csv",output+"/channel-applied.csv",extra);if(brief)table.applied.close();radio=BuildRadio(table,output);LoadMobility();
  for(uint32_t i=0;i<6;++i){uint32_t n=i==0?0:i+1;auto device=radio.wifiDevices.Get(i);auto socket=Socket::CreateSocket(radio.all.Get(n),PacketSocketFactory::GetTypeId());PacketSocketAddress bind;bind.SetSingleDevice(device->GetIfIndex());bind.SetProtocol(WIFI_PROTOCOL);NS_ABORT_MSG_IF(socket->Bind(bind)<0,"WiFi bind failed");wifi[n]=socket;socketNodes[PeekPointer(socket)]=n;socket->SetRecvCallback(MakeCallback(&Experiment::OnWifi,this));auto phy=DynamicCast<WifiNetDevice>(device)->GetPhy();
  phy->TraceConnectWithoutContext("MonitorSnifferTx",MakeBoundCallback(&WifiTxCb,n));phy->TraceConnectWithoutContext("MonitorSnifferRx",MakeBoundCallback(&WifiRxCb,n));phy->TraceConnectWithoutContext("PhyRxDrop",MakeBoundCallback(&WifiDropCb,n));
  if(n)Simulator::Schedule(Seconds(3.0+.002*n),&Experiment::Probe,this,n,0);
@@ -295,12 +338,21 @@ int main(int argc,char*argv[]){Experiment e;experiment=&e;CommandLine cmd;
   cmd.AddValue("windowChunks","Chunks per grant",e.windowChunks);cmd.AddValue("queueLimit","Modeled injection FIFO capacity in frames",e.queueLimit);cmd.AddValue("useFec","Erasure-count FEC abstraction",e.useFec);cmd.AddValue("policy","rssi, dist, predict",e.policy);
   cmd.AddValue("adaptive","Choose 4 or 7 blocks per report",e.adaptive);
   cmd.AddValue("probeMode","0 all, 1 directed, 2 rotating",e.probeMode);cmd.AddValue("rescue","0 bitmap, 1 fixed parity, 2 deficit parity, 3 systematic replay",e.rescue);
+  cmd.AddValue("dataBudgetBytes","Global application-data byte limit (0 = unlimited)",e.dataBudgetBytes);
+  cmd.AddValue("brief","Omit high-volume traces, preserve counters and decode events",e.brief);
+  cmd.AddValue("initialParity","First-pass parity per 600 source frames, -1 for RSSI tiers",e.initialParity);
+  cmd.AddValue("legacyPacing","Keep v1.0 grant timing when initial parity changes",e.legacyPacing);
   cmd.Parse(argc,argv);
+  NS_ABORT_MSG_IF(e.initialParity < -1 || e.initialParity>82 ||
+                  (e.initialParity!=82 && (!e.useFec || e.rescue!=2)),"Invalid first-pass policy");
   NS_ABORT_MSG_IF(e.rescue>3||(e.rescue&&(!e.useFec||e.windowChunks>7)),"Invalid rescue mode");
   NS_ABORT_MSG_IF((e.policy!="rssi"&&e.policy!="dist"&&e.policy!="predict")||e.probeMode>2||(e.policy=="dist"&&e.adaptive)||(!e.adaptive&&e.policy=="predict"&&e.windowChunks>7),"Invalid planner");NS_ABORT_MSG_IF(!e.queueLimit||!e.windowChunks||e.windowChunks>16,"Invalid queue/window");RngSeedManager::SetSeed(1);RngSeedManager::SetRun(e.run);e.Setup();
   e.decisions.open(e.output+"/decisions.csv");e.decisions<<"t,tick,seq,site,blocks,poll_bits,pose_time,vx,probe_time,rssi,unique\n";Simulator::Stop(Seconds(e.simStop));Simulator::Run();
   std::ofstream(e.output+"/deadline.txt")<<e.atDeadline<<"\n";
   e.counts["unique_frames"]=e.unique;e.counts["object_frames"]=e.totalFrames;e.counts["object_complete"]=e.unique==e.totalFrames;e.counts["rsu_completion_confirmed"]=e.confirmed;
+  NS_ABORT_MSG_IF(e.dataBytes!=2208*(e.counts["WIFI_TX"]+e.counts["PARITY_TX"]+e.counts["TAIL_TX"]),"Data debit mismatch");
+  std::ofstream(e.output+"/budget.csv")<<"limit_bytes,sent_bytes,last_tx_s,issued_frames\n"
+      <<e.dataBudgetBytes<<','<<e.dataBytes<<','<<std::setprecision(12)<<e.lastData<<','<<e.issuedEnd<<'\n';
   std::ofstream summary(e.output+"/run-summary.json");summary<<"{\n\"run\":"<<e.run<<",\"seed\":1,\"input\":\""<<e.input<<"\",\"app_start_s\":"<<e.appStart<<",\"app_stop_s\":"<<e.appStop<<",\"sim_stop_s\":"<<e.simStop<<",\"extra_loss_db\":"<<e.extra<<",\"counts\":{";
   bool first=true;for(auto&kv:e.counts){if(!first)summary<<',';first=false;summary<<'\"'<<kv.first<<"\":"<<kv.second;}summary<<"}}\n";summary.close();Simulator::Destroy();
   std::cout<<"Completed "<<e.output<<" WiFi TX="<<e.counts["WIFI_TX"]<<" RX="<<e.counts["WIFI_RX"]<<" PC5 TX="<<e.counts["PC5_TX"]<<" RX="<<e.counts["PC5_RX"]<<std::endl;return 0;

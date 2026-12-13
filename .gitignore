@@ -26,3 +26,6 @@ __pycache__/
 *.zst
 core
 core.*
+/budget_raw/
+/parity_test
+/parity_test.json

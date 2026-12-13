@@ -43,7 +43,7 @@ class ReplayTable {
   }
   double Rx(int radio,double tx,Ptr<MobilityModel>a,Ptr<MobilityModel>b)const {
     const auto&s=Get(radio,a,b);double rx=tx+s.gain-extraLoss;
-    applied<<Simulator::Now().GetSeconds()<<','<<radio<<','<<nodes.at(PeekPointer(a))<<','<<nodes.at(PeekPointer(b))<<','<<s.time<<','<<tx<<','<<s.gain<<','<<extraLoss<<','<<rx<<','<<s.delay<<','<<s.paths<<'\n';
+    if(applied.is_open()) applied<<Simulator::Now().GetSeconds()<<','<<radio<<','<<nodes.at(PeekPointer(a))<<','<<nodes.at(PeekPointer(b))<<','<<s.time<<','<<tx<<','<<s.gain<<','<<extraLoss<<','<<rx<<','<<s.delay<<','<<s.paths<<'\n';
     return rx;
   }
 };
