@@ -1,12 +1,13 @@
 # LBS 感知辅助切换与 VaN3Twin 车路协同实验
 
-仓库包含两个实验目录。要对照原论文，请从复现目录开始。要继续开发，按研究任务选择创新目录中的 MATLAB 或 VaN3Twin 工程。
+仓库包含两个实验目录。要对照原论文，请从复现目录开始。要继续开发，按研究任务选择创新目录中的 MATLAB、VaN3Twin 或宝安三维场景工程。
 
 | 任务 | 代码入口 | 结果入口 |
 |---|---|---|
 | LBS 论文复现与工程对照 | [LBS_reproduction](LBS_reproduction/) | [K=16 主表](LBS_reproduction/reports/main_results_k16.csv) · [结果说明](LBS_reproduction/reports/RESULTS_SUMMARY.md) |
 | 邻站探测、报告后重规划和窗口风险 | [innovation/window_risk](innovation/window_risk/) | [v13 配对结果](innovation/window_risk/v13/published/pilot/v13/paired_differences.csv) · [v29 验收](innovation/window_risk/v29/published/pilot/v29_dev01/gate.json) |
 | VaN3Twin 限时交付和运动预测 | [innovation/van3twin](innovation/van3twin/) | [v1.3 直路联合实验](innovation/van3twin/motion_results/report.md) |
+| 宝安三维场景与射线追踪 | [innovation/baoan_digital_twin](innovation/baoan_digital_twin/) | [三维全景](innovation/baoan_digital_twin/previews/baoan.png) · [路线 6 遮挡示例](innovation/baoan_digital_twin/previews/route6.png) |
 
 ## 快速核验
 

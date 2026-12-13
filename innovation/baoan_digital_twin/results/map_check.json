@@ -1,0 +1,47 @@
+{
+  "map_sha256": {
+    "baoan.osm": "1ecc9609b6770f96ce28c40a8c22bf1e6913b9277be3a3013921698547d739c8",
+    "baoan_map2d.json": "b65107eb5f7dd09cbd47f49eeaafa15979cbaa78b0df4c0de841dd66499ea698",
+    "lbs.json": "c4270d89a7ed662e5cfcc6f48b6a0cd070f31a38225b418a405c7e2894891c2e"
+  },
+  "included": 42,
+  "types": {
+    "levels": 30,
+    "LBS_default": 10,
+    "height": 2
+  },
+  "bounds": [
+    -470,
+    -420,
+    470,
+    420
+  ],
+  "route_clearance_m": [
+    16.238,
+    53.419,
+    53.419,
+    7.992,
+    36.352,
+    17.123
+  ],
+  "site_clearance_m": [
+    46.101,
+    13.29,
+    49.405,
+    101.321,
+    112.746,
+    44.24,
+    50.115,
+    31.491,
+    9.91
+  ],
+  "footprints_union_m2": 147990.9769695,
+  "route_samples": [
+    202,
+    319,
+    307,
+    393,
+    401,
+    401
+  ]
+}

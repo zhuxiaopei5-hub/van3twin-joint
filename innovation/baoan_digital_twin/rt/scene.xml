@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene version="2.1.0">
+  <bsdf type="itu-radio-material" id="mat-concrete">
+    <string name="type" value="concrete" />
+    <float name="thickness" value="0.2" />
+  </bsdf>
+  <shape type="ply" id="mesh-buildings">
+    <string name="filename" value="buildings.ply" />
+    <boolean name="face_normals" value="true" />
+    <ref id="mat-concrete" name="bsdf" />
+  </shape>
+  <bsdf type="itu-radio-material" id="mat-asphalt_concrete">
+    <string name="type" value="asphalt_concrete" />
+    <float name="thickness" value="0.2" />
+  </bsdf>
+  <shape type="ply" id="mesh-ground">
+    <string name="filename" value="ground.ply" />
+    <boolean name="face_normals" value="true" />
+    <ref id="mat-asphalt_concrete" name="bsdf" />
+  </shape>
+</scene>
