@@ -29,3 +29,5 @@ core.*
 /budget_raw/
 /parity_test
 /parity_test.json
+/deadline_raw/
+/motion_raw/

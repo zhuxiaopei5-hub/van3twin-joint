@@ -167,6 +167,8 @@ struct Experiment {
    }
  }
 #include "planner.inc"
+#include "deadline.inc"
+#include "motion_reader.inc"
  uint32_t Choose(){
    // WiFi 1 is ns-3 node 2. Both policies apply identical probe and RSSI tests.
    const uint32_t lastCandidate=fixedWifi1 ? 2 : 6;
@@ -174,7 +176,7 @@ struct Experiment {
    if(preferredEdge&&best&&Now()-lastProbe[preferredEdge]<.35&&rssi[preferredEdge]>-85&&rssi[best]<rssi[preferredEdge]+3)return preferredEdge;return best;}
  void SendPc5(uint32_t n,uint32_t seq){if(Now()>=appStop)return;auto m=New(n==1?2:3,n);m.seq=seq;m.dst=n==1?0:1;
    bool send=n==1||Now()-lastBeacon<.6;
-   if(n==0){m.target=Plan(Choose());preferredEdge=m.target;m.last=chunk;m.count=mask;
+   if(n==0){UseEstimate(seq);m.target=Plan(Choose());preferredEdge=m.target;m.last=chunk;m.count=mask;
      if(!m.target&&unique<totalFrames&&!probeMode)send=false;
      uint32_t requests=probeMode?Demand(seq,m.target):0;
      if(adaptive)m.seq=8*seq+proposal;
@@ -189,6 +191,7 @@ struct Experiment {
          deficit=absent>parity[base].size()?absent-parity[base].size():0;
        }
        m.seq=8192*seq+8*deficit+proposal;
+       if(deadlineMode)EncodeBlocks(m,missing==totalFrames?totalFrames:base);
        if(initialParity<0){
          NS_ABORT_MSG_IF(seq>=4096,"Parity feedback tick overflow");
          m.seq=(seq<<20)|(InitialForSite(m.target)<<13)|(deficit<<3)|proposal;
@@ -225,12 +228,18 @@ struct Experiment {
          Log("POLL_TX",1,q);
        }
      }
-     if(m.last>=totalFrames/32){confirmed=true;if(activeEdge){auto stop=m;stop.target=0;Command(activeEdge,stop);activeEdge=0;}Log("COMPLETE_CONFIRMED",1,m);continue;}
+     if(deadlineMode?(m.last&127)==127:m.last>=totalFrames/32){confirmed=true;if(activeEdge){auto stop=m;stop.target=0;Command(activeEdge,stop);activeEdge=0;}Log("COMPLETE_CONFIRMED",1,m);continue;}
      if(!CanSend()||m.target<2||m.target>6||Now()<nextGrant)continue;
      // The first incomplete 32-frame bitmap comes from the car over PC5.
      uint32_t first=m.last*32;
      while(first<totalFrames && first/32==m.last && (m.count&(uint32_t(1)<<(first%32))))++first;
+     if(deadlineMode)first=(m.last&127)*sourceK;
      bool repair=first<issuedEnd;
+     if(deadlineMode && repair){RepairBatch(m);continue;}
+     if(deadlineMode&4){
+       k=GrantFit(m);
+       if(!k)continue;
+     }
      if(!repair){
        m.last=issuedEnd;m.count=std::min(totalFrames-issuedEnd,sourceK*k);
        issuedEnd+=m.count;m.payload=0;
@@ -252,6 +261,7 @@ struct Experiment {
    if(m.target!=n)continue;
    double ready=Now()+prepMs/1000.;
    if(m.kind==8){
+     if(deadlineMode){QueueRepair(n,m,ready);continue;}
      if(rescue){
        uint32_t first=m.last*32;
        while(first<totalFrames&&first/32==m.last&&(m.count&(uint32_t(1)<<(first%32))))++first;
@@ -283,7 +293,7 @@ struct Experiment {
    }
  }}
   void SetPose(uint32_t n,double t,Vector p,bool active,double speed,double angle){
-   if(n==0){
+   if(n==0 && motionFile.empty()){
      if(fixTime>=0&&t>fixTime)velocity=Vector((p.x-car.x)/(t-fixTime),(p.y-car.y)/(t-fixTime),(p.z-car.z)/(t-fixTime));
      car=p;fixTime=t;
    }
@@ -342,11 +352,21 @@ int main(int argc,char*argv[]){Experiment e;experiment=&e;CommandLine cmd;
   cmd.AddValue("brief","Omit high-volume traces, preserve counters and decode events",e.brief);
   cmd.AddValue("initialParity","First-pass parity per 600 source frames, -1 for RSSI tiers",e.initialParity);
   cmd.AddValue("legacyPacing","Keep v1.0 grant timing when initial parity changes",e.legacyPacing);
+  cmd.AddValue("deadlineMode","1 batch, 2 exact deficit, 4 time, link and byte limits",e.deadlineMode);
+  cmd.AddValue("motionFile","Causal motion trace for the controller",e.motionFile);
   cmd.Parse(argc,argv);
+  NS_ABORT_MSG_IF(e.deadlineMode && (e.deadlineMode>7 || e.rescue!=2 || e.initialParity!=8 ||
+         e.totalFrames>127*600 || e.legacyPacing),"Deadline mode requires 8 initial checks and deficit repair");
   NS_ABORT_MSG_IF(e.initialParity < -1 || e.initialParity>82 ||
                   (e.initialParity!=82 && (!e.useFec || e.rescue!=2)),"Invalid first-pass policy");
   NS_ABORT_MSG_IF(e.rescue>3||(e.rescue&&(!e.useFec||e.windowChunks>7)),"Invalid rescue mode");
   NS_ABORT_MSG_IF((e.policy!="rssi"&&e.policy!="dist"&&e.policy!="predict")||e.probeMode>2||(e.policy=="dist"&&e.adaptive)||(!e.adaptive&&e.policy=="predict"&&e.windowChunks>7),"Invalid planner");NS_ABORT_MSG_IF(!e.queueLimit||!e.windowChunks||e.windowChunks>16,"Invalid queue/window");RngSeedManager::SetSeed(1);RngSeedManager::SetRun(e.run);e.Setup();
+  if(!e.motionFile.empty()){
+    e.motionIn.open(e.motionFile);
+    NS_ABORT_MSG_IF(!e.motionIn,"Cannot open motion trace");
+    e.motionAudit.open(e.output+"/motion-used.csv");
+    e.motionAudit<<std::setprecision(12)<<"tick,now,report,available,reference,x,y,vx,vy\n";
+  }
   e.decisions.open(e.output+"/decisions.csv");e.decisions<<"t,tick,seq,site,blocks,poll_bits,pose_time,vx,probe_time,rssi,unique\n";Simulator::Stop(Seconds(e.simStop));Simulator::Run();
   std::ofstream(e.output+"/deadline.txt")<<e.atDeadline<<"\n";
   e.counts["unique_frames"]=e.unique;e.counts["object_frames"]=e.totalFrames;e.counts["object_complete"]=e.unique==e.totalFrames;e.counts["rsu_completion_confirmed"]=e.confirmed;
