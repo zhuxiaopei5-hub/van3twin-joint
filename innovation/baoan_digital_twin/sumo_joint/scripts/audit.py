@@ -15,7 +15,17 @@ def table(path, cols=None):
     return np.loadtxt(path, delimiter=",", skiprows=1, usecols=cols)
 
 
-def evidence(case, run, method, pose, *, directory=None, executable=EXE):
+def evidence(
+    case,
+    run,
+    method,
+    pose,
+    *,
+    directory=None,
+    executable=EXE,
+    frames_total=N,
+    limit_bytes=150000000,
+):
     label = case["label"]
     end = case["seconds"]
     inp = INPUT / label
@@ -57,8 +67,11 @@ def evidence(case, run, method, pose, *, directory=None, executable=EXE):
     sent = int(b["sent_bytes"])
     unique = int((d / "deadline.txt").read_text())
     assert sent == 2208 * (c["WIFI_TX"] + c["PARITY_TX"] + c["TAIL_TX"]) == 2208 * c["NIC_RELEASE"]
-    assert 0 < sent <= int(b["limit_bytes"]) == 150000000 and float(b["last_tx_s"]) < end
-    assert c["WIFI_RX"] + c["fec_recovered"] == c["unique_frames"] and c["object_frames"] == N
+    assert 0 < sent <= int(b["limit_bytes"]) == limit_bytes and float(b["last_tx_s"]) < end
+    assert (
+        c["WIFI_RX"] + c["fec_recovered"] == c["unique_frames"]
+        and c["object_frames"] == frames_total
+    )
     assert c["PROBE_TX"] == 10 + c["POLL_TX"]
     issued = decoded = turn_frames = turn_reports = 0
     finish = 0
@@ -92,9 +105,14 @@ def evidence(case, run, method, pose, *, directory=None, executable=EXE):
                 started.add(base)
             elif ev == "DECODE_DONE" and t <= end:
                 base = int(x["chunk"])
-                assert 0 <= base < N and base % 600 == 0 and base not in seen and base in started
+                assert (
+                    0 <= base < frames_total
+                    and base % 600 == 0
+                    and base not in seen
+                    and base in started
+                )
                 seen.add(base)
-                frames = min(600, N - base)
+                frames = min(600, frames_total - base)
                 decoded += frames
                 if inside:
                     turn_frames += frames
@@ -104,13 +122,13 @@ def evidence(case, run, method, pose, *, directory=None, executable=EXE):
         assert counts[ev] == c[ev]
     assert c["HANDOVER"] == len(sites) - 1 and c["PC5_TX"] >= c["PC5_RX"] > 0
     assert (
-        decoded + sum(min(600, N - base) for base in started - seen)
+        decoded + sum(min(600, frames_total - base) for base in started - seen)
         <= unique
         <= issued
         == int(b["issued_frames"])
-        <= N
+        <= frames_total
     )
-    assert bool(finish) == (decoded == N)
+    assert bool(finish) == (decoded == frames_total)
     return {
         "case": label,
         "run": run,
@@ -118,7 +136,7 @@ def evidence(case, run, method, pose, *, directory=None, executable=EXE):
         "offset_s": case["offset"],
         "deadline_s": end,
         "decoded": decoded,
-        "decoded_pct": round(100 * decoded / N, 6),
+        "decoded_pct": round(100 * decoded / frames_total, 6),
         "goodput_mbps": round(decoded * 2176 * 8 / (end - 3.16) / 1e6, 6),
         "complete": int(bool(finish)),
         "finish_s": finish,

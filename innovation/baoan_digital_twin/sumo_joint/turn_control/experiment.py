@@ -53,7 +53,7 @@ def stream(case):
     return dest
 
 
-def job(item):
+def job(item, *, period_ms=0):
     case, seed, method, path, extended = item
     label = case["label"]
     end = case["seconds"]
@@ -66,7 +66,7 @@ def job(item):
     trust = method.startswith("LINK") or stable
     if exit_control:
         flags = int(method[4:])
-        assert 0 <= flags < 32
+        assert 0 <= flags < 32 or (period_ms and flags in (55, 119))
         variant = 226495 | (flags << 18)
     elif trust:
         variant = int(method[4:])
@@ -80,24 +80,34 @@ def job(item):
         elif variant & 65536:
             assert variant in (95423, 226495)
             exe = ROOT / "selective/controller"
-    if not variant and seed in PILOT:
+    frames, limit = 65536, 150000000
+    if period_ms:
+        assert period_ms > 0 and "bend" not in case
+        blocks = (round(1000 * end) - 3160 + period_ms - 1) // period_ms
+        assert 0 < blocks <= 511
+        frames, limit = 600 * blocks, 2208 * 671 * blocks
+        exe = ROOT / ("bounded" if method == "EXIT119" else "continuous") / "controller"
+        d = ROOT / sha(exe)[:16] / str(period_ms) / str(seed) / label / method
+    elif not variant and seed in PILOT:
         d = RUNS / str(seed) / label / base
     else:
         d = ROOT / sha(exe)[:16] / str(seed) / label / method
     args = [
         f"--run={seed}",
-        "--totalFrames=65536",
+        f"--totalFrames={frames}",
         f"--appStop={end}",
         f"--simStop={end + 1:.1f}",
         "--extraLossDb=0",
         "--brief=1",
-        "--dataBudgetBytes=150000000",
+        f"--dataBudgetBytes={limit}",
         "--probeMode=1",
         "--rescue=2",
         "--initialParity=8",
         "--deadlineMode=7",
         *METHODS[base],
     ]
+    if period_ms:
+        args.append(f"--periodMs={period_ms}")
     meta = {"args": args, "binary": sha(exe), "inputs": signature(inp)}
     if base == "EKF":
         meta["motion"] = sha(inp / "ekf.csv")
@@ -134,14 +144,20 @@ def job(item):
             names.append("links.csv")
         if stable:
             names.append("cost.csv")
-        if exit_control:
+        if exit_control or period_ms:
             names.append("exit.csv")
+        if period_ms:
+            names.append("service.csv")
         meta["outputs"] = {k: sha(d / k) for k in names}
         record.write_text(json.dumps(meta, indent=2) + "\n")
     old = json.loads(record.read_text())
     assert all(old[k] == v for k, v in meta.items())
     pose = table(inp / "mobility.csv", [0, 1, 3, 4, 5, 6, 7, 8])[:-7]
-    row = evidence(case, seed, base, pose, directory=d, executable=exe)
+    row = evidence(
+        case, seed, base, pose, directory=d, executable=exe, frames_total=frames, limit_bytes=limit
+    )
+    if period_ms:
+        row.update(period_ms=period_ms, generated=frames, limit_bytes=limit)
     row["method"] = method
     with (d / "packets.csv").open() as f:
         events = [r for r in csv.DictReader(f) if r["event"] == "WIRE_TX" and int(r["target"])]

@@ -39,6 +39,32 @@ case "${1:-check}" in
     joint) joint ;;
     audit) audit ;;
     all) mobility; "$py" scripts/channels.py; radar; joint ;;
+    stream-check|stream-focus|stream-study)
+        export PYTHONPATH="$here/turn_control:$PYTHONPATH"
+        if [[ "$1" == stream-check ]]; then
+            "$py" turn_control/continuous/stream_report.py
+        else
+            "$py" -c 'from turn_build import build; build(continuous=True)'
+            if [[ "$1" == stream-study ]]; then
+                "$py" turn_control/continuous/run_stream.py full
+                "$py" turn_control/continuous/stream_report.py --write
+                "$py" turn_control/continuous/plot_stream.py
+            else
+                "$py" turn_control/continuous/run_stream.py
+            fi
+        fi ;;
+    stream-service) "$py" turn_control/continuous/stream_report.py --require-tail ;;
+    stream-bound-check) "$py" turn_control/continuous/stream_report.py --bound ;;
+    stream-bound)
+        export PYTHONPATH="$here/turn_control:$PYTHONPATH"
+        "$py" -c 'from turn_build import build; build(continuous=True); build(bounded=True)'
+        "$py" turn_control/continuous/bound_trial.py ;;
+    blockage|blockage-check)
+        if [[ "$1" == blockage ]]; then
+            "$py" turn_control/continuous/blockage/traffic.py
+            "$py" turn_control/continuous/blockage/paired_rt.py
+        fi
+        "$py" turn_control/continuous/blockage/analyze.py ;;
     exit-check|exit-focus|exit-study)
         export PYTHONPATH="$here/turn_control:$PYTHONPATH"
         if [[ "$1" == exit-check ]]; then
@@ -100,5 +126,5 @@ case "${1:-check}" in
     turn-check) "$py" turn_control/analyze.py ;;
     gui) [[ "${2:-6}" =~ ^[1-6]$ ]] || exit 2
          exec sumo-gui -c "network/R${2:-6}.sumocfg" --start ;;
-    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|gui [1-6]}" >&2; exit 2 ;;
+    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
 esac

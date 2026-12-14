@@ -1,6 +1,8 @@
 # 深圳宝安六路线 · SUMO 与 VaN3Twin 联合仿真
 
-最新实验见 [转弯后的授权与补发调度](turn_control/exit_control/README.md)，含 R3 源块追踪、消融和六路线对照。
+最新实验见 [六路线持续业务与 R2 动态遮挡试验](turn_control/continuous/README.md)，含跨路口调度、末段断流和独立的货车遮挡对照。
+
+上一轮实验见 [转弯后的授权与补发调度](turn_control/exit_control/README.md)，含 R3 源块追踪、消融和六路线对照。
 
 前序实验见 [转弯切换稳定性与补发开销](turn_control/stability/README.md)，含全路线配对结果和出弯后补发分析。
 

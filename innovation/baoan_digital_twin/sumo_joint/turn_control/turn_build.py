@@ -17,7 +17,19 @@ def replace(s, x, y):
     return s.replace(x, y)
 
 
-def build(*, trust=False, stability=False, selective=False, exit_control=False):
+def build(
+    *,
+    trust=False,
+    stability=False,
+    selective=False,
+    exit_control=False,
+    continuous=False,
+    bounded=False,
+):
+    if bounded:
+        continuous = True
+    if continuous:
+        exit_control = True
     if exit_control:
         selective = True
     if selective:
@@ -31,6 +43,8 @@ def build(*, trust=False, stability=False, selective=False, exit_control=False):
         root = ROOT / "selective"
     if exit_control:
         root = ROOT / "exit_control"
+    if continuous:
+        root = ROOT / ("bounded" if bounded else "continuous")
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -146,6 +160,15 @@ def build(*, trust=False, stability=False, selective=False, exit_control=False):
                 "e.turnLog.open(",
                 'e.costLog.open(e.output+"/cost.csv");e.costLog<<std::setprecision(12)<<"t,serving,last_data,samples,loss,next,chosen,consistent,gain,cost,peak_debt,peak_loss\\n";\n   e.turnLog.open(',
             )
+        if continuous:
+            from continuous.build_stream import adapt
+
+            src, deadline, link, intent = adapt(src, deadline, link, intent, replace)
+            if bounded:
+                from continuous.build_stream import add_bound
+
+                link = add_bound(link, replace)
+            (root / "stream.inc").write_text((HERE / "continuous/stream.inc").read_text())
         (root / "intent.inc").write_text(intent + link)
         src = replace(
             src,
