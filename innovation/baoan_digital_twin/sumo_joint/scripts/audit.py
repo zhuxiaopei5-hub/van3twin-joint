@@ -15,13 +15,13 @@ def table(path, cols=None):
     return np.loadtxt(path, delimiter=",", skiprows=1, usecols=cols)
 
 
-def evidence(case, run, method, pose):
+def evidence(case, run, method, pose, *, directory=None, executable=EXE):
     label = case["label"]
     end = case["seconds"]
     inp = INPUT / label
-    d = RUNS / str(run) / label / method
+    d = directory if directory is not None else RUNS / str(run) / label / method
     manifest = json.loads((d / "manifest.json").read_text())
-    assert manifest["binary"] == sha(EXE) and signature(inp) == manifest["inputs"]
+    assert manifest["binary"] == sha(executable) and signature(inp) == manifest["inputs"]
     assert all(sha(d / k) == v for k, v in manifest["outputs"].items())
     assert all(a in manifest["args"] for a in METHODS[method])
     assert np.allclose(table(d / "mobility-replayed.csv"), pose, rtol=0, atol=1e-7)

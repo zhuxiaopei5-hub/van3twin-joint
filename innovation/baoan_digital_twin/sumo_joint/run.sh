@@ -39,7 +39,19 @@ case "${1:-check}" in
     joint) joint ;;
     audit) audit ;;
     all) mobility; "$py" scripts/channels.py; radar; joint ;;
+    turn|turn-focus)
+        "$py" turn_control/turn_build.py
+        if [[ "$1" == turn ]]; then
+            "$py" turn_control/guard.py all
+            "$py" turn_control/ablate.py
+            "$py" turn_control/diagnose.py
+            "$py" turn_control/analyze.py --write
+            "$py" turn_control/plot.py
+        else
+            "$py" turn_control/guard.py
+        fi ;;
+    turn-check) "$py" turn_control/analyze.py ;;
     gui) [[ "${2:-6}" =~ ^[1-6]$ ]] || exit 2
          exec sumo-gui -c "network/R${2:-6}.sumocfg" --start ;;
-    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|gui [1-6]}" >&2; exit 2 ;;
+    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|gui [1-6]}" >&2; exit 2 ;;
 esac

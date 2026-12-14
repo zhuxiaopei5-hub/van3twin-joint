@@ -1,5 +1,7 @@
 # 深圳宝安六路线 · SUMO 与 VaN3Twin 联合仿真
 
+新增 [转弯意图与按需授权实验](turn_control/README.md)，含两处左转定位、消融、六条全程和七个转弯窗口的配对结果。本文保留原版实验。
+
 [打开交互回放](replay.html) · [SUMO 路网](network/baoan.net.xml) · [车辆轨迹](trajectories/) · [轨迹验收](results/validation.json) · [逐次记录](results/runs.csv) · [按路线汇总](results/summary.csv)
 
 本机用浏览器打开 replay.html 即可离线播放。默认显示路线 6 第二次右转，右上角可选全程或某次转弯。回放读取运行号 141 的实际授权与解码事件。图中最近授权站只表示上一次数据或修复任务的接收站，不能据此判断此刻链路是否活跃。

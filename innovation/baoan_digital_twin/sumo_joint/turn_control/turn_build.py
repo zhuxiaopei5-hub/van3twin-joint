@@ -1,0 +1,129 @@
+"""Build a local extension of the frozen VaN3Twin binary, without editing its sources."""
+
+import json
+import subprocess
+from pathlib import Path
+
+from joint import VAN, paths
+from validate import sha
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent / "local/turn"
+BIN = ROOT / "controller"
+
+
+def replace(s, x, y):
+    assert s.count(x) == 1, x
+    return s.replace(x, y)
+
+
+def build():
+    ROOT.mkdir(exist_ok=True, parents=True)
+    src = (VAN / "rescue.cc").read_text()
+    src = replace(
+        src, '#include "motion_reader.inc"', '#include "motion_reader.inc"\n#include "intent.inc"'
+    )
+    src = replace(
+        src, "m.target=Plan(Choose())", "m.target=variant?TurnPlan(Choose()):Plan(Choose())"
+    )
+    src = replace(
+        src,
+        "probeMode?Demand(seq,m.target):0",
+        "probeMode?(variant?TurnPoll(seq,m.target):Demand(seq,m.target)):0",
+    )
+    src = replace(
+        src,
+        "cmd.Parse(argc,argv);",
+        """cmd.AddValue("variant","intent and scheduling flags",e.variant);
+ cmd.AddValue("intentFile","Causal direction scores",e.intentFile);
+ cmd.Parse(argc,argv);
+ if(e.variant){e.intentIn.open(e.intentFile);NS_ABORT_MSG_IF(!e.intentIn,"Missing intent file");}""",
+    )
+    src = replace(
+        src,
+        "e.decisions.open(",
+        """if(e.variant){
+   e.turnLog.open(e.output+"/turn.csv");
+   e.turnLog<<"t,left,right,approach,yaw,lead,reference,site,proposal,confidence,active\\n";
+ }
+ e.decisions.open(""",
+    )
+    deadline = (VAN / "deadline.inc").read_text()
+    deadline = replace(
+        deadline,
+        "m.count=LinkBlocks(m.target)<<14;",
+        "m.count=((variant?TurnLimit(m.target):LinkBlocks(m.target))<<14) | (useTurn?1u<<17:0);",
+    )
+    # Reuse the same report for bounded new work behind short repairs. Deduct
+    # both upcoming NIC service and bytes before granting further source blocks.
+    deadline = replace(deadline, "void RepairBatch(Message m)", "uint32_t RepairBatch(Message m)")
+    deadline = replace(deadline, "nextGrant=Now()+.02;", "nextGrant=Now()+.02;return used;")
+    deadline = replace(
+        deadline,
+        "GrantFit(const Message& m)const",
+        "GrantFit(const Message& m,uint32_t prefix=0)const",
+    )
+    deadline = replace(
+        deadline, "room=RemainingPackets(), used=0", "room=RemainingPackets(), used=prefix"
+    )
+    src = replace(
+        src,
+        "if(deadlineMode && repair){RepairBatch(m);continue;}",
+        """uint32_t prefix=0;
+     if(deadlineMode && repair){
+       prefix=RepairBatch(m);
+       if(!(variant&2)||!(m.count&(1u<<17))||prefix==0||prefix>=320||issuedEnd>=totalFrames)continue;
+       repair=false;
+     }""",
+    )
+    src = replace(src, "k=GrantFit(m);", "k=GrantFit(m,prefix);if(prefix)k=std::min(k,3u);")
+    src = replace(src, "(m.count*ratio+2*k)", "(prefix+m.count*ratio+2*k)")
+    (ROOT / "turn.cc").write_text(src)
+    (ROOT / "deadline.inc").write_text(deadline)
+    libs = paths.NS / "build/lib"
+    names = sorted(
+        {
+            Path(k).name
+            for k in json.loads((VAN / "reference-libraries.json").read_text())
+            if "libns3-dev-" in k and k.endswith(".so")
+        }
+    )
+    args = [
+        "g++",
+        "-std=gnu++17",
+        "-O2",
+        "-DNDEBUG",
+        "-DNS3_BUILD_PROFILE_OPTIMIZED",
+        "-DHAVE_GSL",
+        "-DHAVE_LIBXML2",
+        "-DHAVE_SQLITE3",
+        "-I" + str(HERE),
+        "-I" + str(VAN),
+        "-I" + str(VAN / "include"),
+        "-I" + str(paths.U / "include/libxml2"),
+        "-I" + str(paths.U / "include/opencv4"),
+        "-idirafter",
+        str(paths.U / "include"),
+        "-include",
+        "cstdint",
+        "-include",
+        "limits",
+        "-include",
+        "algorithm",
+        "turn.cc",
+        "-o",
+        "controller.new",
+        "-Wl,-rpath-link," + paths.LIBS,
+        "-Wl,--no-as-needed",
+        *[str(libs / n) for n in names],
+    ]
+    subprocess.run(args, cwd=ROOT, check=True)
+    temporary = ROOT / "controller.new"
+    if BIN.exists() and sha(BIN) != sha(temporary):
+        print("New executable, a separate cache will be used")
+    temporary.replace(BIN)
+    print("built", sha(BIN))
+
+
+if __name__ == "__main__":
+    build()
