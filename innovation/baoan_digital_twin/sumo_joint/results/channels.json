@@ -1,0 +1,235 @@
+{
+  "validation": "a4facb1e019596cfba75c1bd344ef4f6e0ea04cbf39c52ef5e6c2976022e945e",
+  "sionna": "2.2.1",
+  "sites": {
+    "1": 3,
+    "2": 1,
+    "3": 2,
+    "4": 4,
+    "5": 6,
+    "6": 9
+  },
+  "radio": [
+    [
+      5290000000,
+      80000000
+    ],
+    [
+      5890000000,
+      10000000
+    ]
+  ],
+  "parameters": {
+    "max_depth": 3,
+    "los": true,
+    "specular_reflection": true,
+    "refraction": false,
+    "diffuse_reflection": false,
+    "diffraction": false,
+    "synthetic_array": true,
+    "samples_per_src": 10000,
+    "max_num_paths_per_src": 100000,
+    "seed": 42
+  },
+  "batch": 32,
+  "routes": {
+    "1": {
+      "samples": 400,
+      "links": {
+        "1": {
+          "los": 278,
+          "no_path": 0
+        },
+        "2": {
+          "los": 254,
+          "no_path": 45
+        },
+        "3": {
+          "los": 310,
+          "no_path": 0
+        },
+        "4": {
+          "los": 247,
+          "no_path": 24
+        },
+        "5": {
+          "los": 104,
+          "no_path": 111
+        },
+        "6": {
+          "los": 70,
+          "no_path": 92
+        }
+      },
+      "sha256": {
+        "channels.csv": "8ddb22cd6ea2367cda995bb39d14fd288e9139f8eb6d23f05902261bfff96934",
+        "mobility.csv": "16da5fcbd73005e7bfb6080c629086bd2ac84b0bfd3c73f517e2e89afd15ac1c"
+      }
+    },
+    "2": {
+      "samples": 434,
+      "links": {
+        "1": {
+          "los": 434,
+          "no_path": 0
+        },
+        "2": {
+          "los": 434,
+          "no_path": 0
+        },
+        "3": {
+          "los": 115,
+          "no_path": 1
+        },
+        "4": {
+          "los": 434,
+          "no_path": 0
+        },
+        "5": {
+          "los": 351,
+          "no_path": 0
+        },
+        "6": {
+          "los": 87,
+          "no_path": 151
+        }
+      },
+      "sha256": {
+        "channels.csv": "4baf682e3c3fac9b7eaf9ccd2fbefe2894d3893ae703e3583948deba7645240c",
+        "mobility.csv": "fd1829f159e14b5a646652fdb30f2fb8193ec7eefc87bb6ce2e05e936eb05c8f"
+      }
+    },
+    "3": {
+      "samples": 527,
+      "links": {
+        "1": {
+          "los": 527,
+          "no_path": 0
+        },
+        "2": {
+          "los": 527,
+          "no_path": 0
+        },
+        "3": {
+          "los": 268,
+          "no_path": 5
+        },
+        "4": {
+          "los": 527,
+          "no_path": 0
+        },
+        "5": {
+          "los": 444,
+          "no_path": 0
+        },
+        "6": {
+          "los": 0,
+          "no_path": 302
+        }
+      },
+      "sha256": {
+        "channels.csv": "fb05c5b9ca1d3abfcba5b0e0f12e5fbbd688a022e1f8d093c50b42a7227575f9",
+        "mobility.csv": "c276061d12d5a9de2d90a40d80e2d0795ef6ffbb8bd0c792dd43fec2e8fe0aeb"
+      }
+    },
+    "4": {
+      "samples": 717,
+      "links": {
+        "1": {
+          "los": 638,
+          "no_path": 0
+        },
+        "2": {
+          "los": 387,
+          "no_path": 102
+        },
+        "3": {
+          "los": 122,
+          "no_path": 313
+        },
+        "4": {
+          "los": 717,
+          "no_path": 0
+        },
+        "5": {
+          "los": 634,
+          "no_path": 0
+        },
+        "6": {
+          "los": 302,
+          "no_path": 210
+        }
+      },
+      "sha256": {
+        "channels.csv": "52fef1c6321cfbfb88d3f4110eb53cf38ef2ed3c3c0241176c7cfd75a8b50396",
+        "mobility.csv": "45cac85445e5eaeb673a32800ca65c62c5472d77a0e81ec7f14c97c28f43edbc"
+      }
+    },
+    "5": {
+      "samples": 660,
+      "links": {
+        "1": {
+          "los": 447,
+          "no_path": 116
+        },
+        "2": {
+          "los": 386,
+          "no_path": 141
+        },
+        "3": {
+          "los": 122,
+          "no_path": 258
+        },
+        "4": {
+          "los": 660,
+          "no_path": 0
+        },
+        "5": {
+          "los": 577,
+          "no_path": 0
+        },
+        "6": {
+          "los": 106,
+          "no_path": 209
+        }
+      },
+      "sha256": {
+        "channels.csv": "5d2144423d381e31f52ead33acd1a6acb6f7f3746bc190068e4ec0c1e5c0509f",
+        "mobility.csv": "f7ec7aec3823e214434ba629ac3a9915b1ecf17f29461734ff0abe11fb9b0eb0"
+      }
+    },
+    "6": {
+      "samples": 751,
+      "links": {
+        "1": {
+          "los": 476,
+          "no_path": 0
+        },
+        "2": {
+          "los": 387,
+          "no_path": 216
+        },
+        "3": {
+          "los": 193,
+          "no_path": 163
+        },
+        "4": {
+          "los": 616,
+          "no_path": 66
+        },
+        "5": {
+          "los": 534,
+          "no_path": 48
+        },
+        "6": {
+          "los": 336,
+          "no_path": 210
+        }
+      },
+      "sha256": {
+        "channels.csv": "357432e2d99733e56056230ad8c9c81a9e80cdf92787f71fabada2fd8207daa4",
+        "mobility.csv": "4fb1b45077edb6de745d6c54f3a47fed296cd50b84e7e3ddd9dd332a8a542e31"
+      }
+    }
+  }
+}

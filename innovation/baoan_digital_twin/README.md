@@ -6,6 +6,8 @@
 
 [Blender 工程](blender/baoan.blend) · [俯视图](previews/plan.png) · [逐栋高度和来源](inputs/buildings.csv) · [RT 场景](rt/scene.xml) · [逐链路数据](results/channels.csv)
 
+六条车辆路线的加减速、转弯和逐包下载实验见 [SUMO 与 VaN3Twin 联合仿真](sumo_joint/README.md) 和 [交互回放](sumo_joint/replay.html)。下文保留原固定速度的静态传播基准。
+
 ## 打开与复核
 
 在本目录执行。当前工作站已在仓库旁的 baoan_env 中准备 Blender 和 Python 运行环境，脚本自动查找。仅核对随附结果需要 Python 3 标准库。

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<nodes>
+  <node id="n0" x="302.8638982" y="-159.1520329" type="unregulated" radius="0" />
+  <node id="n1" x="245.6878001" y="-100.9017468" type="unregulated" radius="0" />
+  <node id="n2" x="246.8685347" y="-77.4751113" type="unregulated" radius="0" />
+  <node id="n3" x="371.2000000" y="39.5000000" type="unregulated" radius="0" />
+  <node id="n4" x="128.5289563" y="18.4582025" type="unregulated" radius="0" />
+  <node id="n5" x="115.6813408" y="31.5471908" type="unregulated" radius="0" />
+  <node id="n6" x="-8.2238724" y="157.7802560" type="unregulated" radius="0" />
+  <node id="n7" x="92.4761620" y="31.3652733" type="unregulated" radius="0" />
+  <node id="n8" x="-17.7890165" y="-71.4037437" type="unregulated" radius="0" />
+  <node id="n9" x="129.6261447" y="41.8530502" type="unregulated" radius="0" />
+  <node id="n10" x="237.8808875" y="145.1150779" type="unregulated" radius="0" />
+  <node id="n11" x="241.7030227" y="172.5445014" type="unregulated" radius="0" />
+  <node id="n12" x="180.0000000" y="235.0000000" type="unregulated" radius="0" />
+  <node id="n13" x="380.7077366" y="281.3547443" type="unregulated" radius="0" />
+  <node id="n14" x="265.5703818" y="148.1887383" type="unregulated" radius="0" />
+</nodes>

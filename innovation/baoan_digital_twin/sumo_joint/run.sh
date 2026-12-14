@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+here="$PWD"
+tools="$(cd ../../../.. && pwd)/baoan_env"
+py=python3
+if [[ -x "$tools/py/bin/python" ]]; then py="$tools/py/bin/python"; fi
+py="${BAOAN_PYTHON:-$py}"
+sumo_bin="${SUMO_BIN_DIR:-$HOME/Documents/Codex/2026-12-13/clever-sumo-sionna-ns3-simulation/.venv-tools/bin}"
+if [[ -d "$sumo_bin" ]]; then export PATH="$sumo_bin:$PATH"; fi
+export PYTHONPATH="$here/scripts:$here/../scripts${PYTHONPATH:+:$PYTHONPATH}"
+export OPENBLAS_NUM_THREADS=1
+if [[ -z "${DRJIT_LIBLLVM_PATH:-}" && -e /usr/lib/x86_64-linux-gnu/libLLVM-21.so ]]; then
+    export DRJIT_LIBLLVM_PATH=/usr/lib/x86_64-linux-gnu/libLLVM-21.so
+fi
+mkdir -p local results
+mobility() {
+    "$py" scripts/mobility.py
+    "$py" scripts/validate.py
+}
+radar() {
+    "$py" -c 'from validate import gate; gate()'
+    matlab -nojvm -nodisplay -batch "addpath('scripts'); baoan_ekf"
+}
+audit() {
+    "$py" scripts/audit.py
+    "$py" scripts/view.py
+    "$py" scripts/check.py
+}
+joint() {
+    "$py" scripts/joint.py
+    audit
+}
+case "${1:-check}" in
+    check) "$py" scripts/check.py ;;
+    mobility) mobility ;;
+    rt) "$py" scripts/channels.py ;;
+    radar) radar ;;
+    joint) joint ;;
+    audit) audit ;;
+    all) mobility; "$py" scripts/channels.py; radar; joint ;;
+    gui) [[ "${2:-6}" =~ ^[1-6]$ ]] || exit 2
+         exec sumo-gui -c "network/R${2:-6}.sumocfg" --start ;;
+    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|gui [1-6]}" >&2; exit 2 ;;
+esac
