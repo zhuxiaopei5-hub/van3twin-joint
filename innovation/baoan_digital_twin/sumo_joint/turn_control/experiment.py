@@ -54,15 +54,19 @@ def stream(case):
 
 
 def job(item):
-    case, seed, method, path = item
+    case, seed, method, path, extended = item
     label = case["label"]
     end = case["seconds"]
     inp = INPUT / label
     variant = {"BRAKE": 7, "SEPARATE": 5, "GUARD": 7, "TURN": 3, "NO_INTENT": 2, "NO_BATCH": 1}.get(
         method, 0
     )
+    trust = method.startswith("LINK")
+    if trust:
+        variant = int(method[4:])
+        assert variant & 7 == 7 and 7 < variant < 128
     base = "EKF" if variant else method
-    exe = BIN if variant else EXE
+    exe = (ROOT / "trust/controller") if trust else (BIN if variant else EXE)
     if not variant and seed in PILOT:
         d = RUNS / str(seed) / label / base
     else:
@@ -113,6 +117,8 @@ def job(item):
             names.append("motion-used.csv")
         if variant:
             names.append("turn.csv")
+        if trust:
+            names.append("links.csv")
         meta["outputs"] = {k: sha(d / k) for k in names}
         record.write_text(json.dumps(meta, indent=2) + "\n")
     old = json.loads(record.read_text())
@@ -131,6 +137,10 @@ def job(item):
         repair_frames=sum(int(r["bitmap"]) for r in repairs),
         probes=json.loads((d / "run-summary.json").read_text())["counts"]["PROBE_TX"],
     )
+    if extended:
+        counts = json.loads((d / "run-summary.json").read_text())["counts"]
+        row["repair_tx"] = counts.get("repair_tx", 0)
+        assert row["repair_tx"] <= row["repair_frames"]
     if variant:
         a = table(d / "turn.csv")
         assert np.allclose(a[:, :3], np.loadtxt(path, delimiter=",")[:, [0, 2, 3]], atol=1e-6)
@@ -138,7 +148,7 @@ def job(item):
         with (d / "decisions.csv").open() as f:
             ticks = list(csv.DictReader(f))
         byseq = {r["seq"]: int(r["blocks"]) for r in ticks}
-        if method in ["GUARD", "BRAKE", "SEPARATE"]:
+        if trust or method in ["GUARD", "BRAKE", "SEPARATE"]:
             for j, r in enumerate(ticks):
                 if not a[j, 10]:
                     byseq[r["seq"]] = 7
@@ -147,8 +157,8 @@ def job(item):
     return row
 
 
-def batch(labels, seeds, methods, name):
-    OUT.mkdir(exist_ok=True)
+def batch(labels, seeds, methods, name, *, output=OUT, extended=False):
+    output.mkdir(exist_ok=True, parents=True)
     plan = [r for r in cases(ready()) if r["label"] in labels]
     assert len(plan) == len(labels)
     streams = {r["label"]: stream(r) for r in plan}
@@ -159,14 +169,20 @@ def batch(labels, seeds, methods, name):
             v[:, 5] = 0
             np.savetxt(ROOT / (label + "_brake.csv"), v, fmt="%.12g", delimiter=",")
     jobs = [
-        (r, i, k, ROOT / (r["label"] + "_brake.csv") if k == "BRAKE" else streams[r["label"]])
+        (
+            r,
+            i,
+            k,
+            ROOT / (r["label"] + "_brake.csv") if k == "BRAKE" else streams[r["label"]],
+            extended,
+        )
         for i in seeds
         for r in plan
         for k in methods
     ]
     with cf.ThreadPoolExecutor(int(os.getenv("JOBS", "5"))) as pool:
         rows = list(pool.map(job, jobs))
-    save(OUT / (name + ".csv"), rows)
+    save(output / (name + ".csv"), rows)
     return rows
 
 

@@ -17,8 +17,10 @@ def replace(s, x, y):
     return s.replace(x, y)
 
 
-def build():
-    ROOT.mkdir(exist_ok=True, parents=True)
+def build(*, trust=False):
+    root = ROOT / "trust" if trust else ROOT
+    binary = root / "controller"
+    root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
     src = replace(
         src, '#include "motion_reader.inc"', '#include "motion_reader.inc"\n#include "intent.inc"'
@@ -78,8 +80,25 @@ def build():
     )
     src = replace(src, "k=GrantFit(m);", "k=GrantFit(m,prefix);if(prefix)k=std::min(k,3u);")
     src = replace(src, "(m.count*ratio+2*k)", "(prefix+m.count*ratio+2*k)")
-    (ROOT / "turn.cc").write_text(src)
-    (ROOT / "deadline.inc").write_text(deadline)
+    if trust:
+        intent = (HERE / "intent.inc").read_text()
+        intent = replace(
+            intent,
+            "  uint32_t site=0;",
+            "  if(variant&120)return EvidencePlan(reference);\n  uint32_t site=0;",
+        )
+        (root / "intent.inc").write_text(intent + (HERE / "trust/link.inc").read_text())
+        src = replace(
+            src,
+            "e.turnLog.open(",
+            """e.evidenceLog.open(e.output+"/links.csv");
+   e.evidenceLog<<std::setprecision(12)<<"t,prior,weight,lead,strongest,site,proposal";
+   for(int n=2;n<=6;n++)e.evidenceLog<<",time"<<n<<",dbm"<<n<<",ema"<<n;
+   e.evidenceLog<<"\\n";
+   e.turnLog.open(""",
+        )
+    (root / "turn.cc").write_text(src)
+    (root / "deadline.inc").write_text(deadline)
     libs = paths.NS / "build/lib"
     names = sorted(
         {
@@ -117,12 +136,12 @@ def build():
         "-Wl,--no-as-needed",
         *[str(libs / n) for n in names],
     ]
-    subprocess.run(args, cwd=ROOT, check=True)
-    temporary = ROOT / "controller.new"
-    if BIN.exists() and sha(BIN) != sha(temporary):
+    subprocess.run(args, cwd=root, check=True)
+    temporary = root / "controller.new"
+    if binary.exists() and sha(binary) != sha(temporary):
         print("New executable, a separate cache will be used")
-    temporary.replace(BIN)
-    print("built", sha(BIN))
+    temporary.replace(binary)
+    print("built", sha(binary))
 
 
 if __name__ == "__main__":
