@@ -1,0 +1,195 @@
+"""Matched dynamic-channel runs, switching deployment independently of queueing."""
+
+import hashlib
+import os
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from statistics import mean
+
+from channels import ready, sha
+from continuous.stream_audit import load
+from experiment import stream
+from joint import cases
+from run_net import LOCAL, focus, run
+from summary import save
+from turn_build import ROOT
+from verify_timely import ARMS, PILOT
+
+OUT = Path(__file__).resolve().parent / "results"
+EXE = ROOT / "timely/controller"
+
+
+def order(r, d, grants, admissions):
+    p = int(r["period_ms"])
+    scheduled = bool(int(r["mode"]) & 8192)
+    reserve = 169.949926 if int(r["mode"]) & 16384 else 0
+    src = []
+    pending = []
+    generation = 0
+    exits = {x["seq"]: int(x["prefix"]) for x in load(d, "exit.csv")}
+    for g in grants:
+        t = float(g["time_s"]) * 1000
+        released = 1 + (round(t, 5) - 3160) // p
+        pending.extend(range(generation, int(released)))
+        generation = int(released)
+        for j in range(int(g["bitmap"]) // 600):
+            finish = (
+                t + 12 + (exits[g["seq"]] + (j + 1) * 610) * 0.243734286969 + reserve
+            )
+            choice = pending[0]
+            if scheduled:
+                choice = next((i for i in pending if 4160 + p * i >= finish), choice)
+            if int(r["mode"]) & 32768 and (len(src) - pending[0] + 1) * p > 1000:
+                choice = pending[0]
+            x = admissions[len(src)]
+            assert int(x["transport"]) == len(src) and int(x["released"]) == released
+            assert (
+                int(x["source"]) == choice and abs(float(x["time_s"]) * 1000 - t) < 1e-6
+            )
+            pending.remove(choice)
+            src.append(choice)
+    assert len(src) == len(set(src))
+    events = load(d, "packets.csv")
+    dec = [
+        x
+        for x in events
+        if x["event"] == "DECODE_DONE" and float(x["time_s"]) <= float(r["deadline_s"])
+    ]
+    if scheduled:
+        assert all(int(x["bitmap"]) - 2 == src[int(x["chunk"]) // 600] for x in dec)
+    outstanding = set(range(int(r["generated"]) // 600)) - set(src)
+    r.update(
+        reordered=sum(i != v for i, v in enumerate(src)),
+        admission=sha(d / "admission.csv"),
+        wire=hashlib.sha256(
+            str(
+                [
+                    (x["time_s"], x["target"], x["kind"], x["chunk"], x["bitmap"])
+                    for x in events
+                    if x["event"] == "WIRE_TX"
+                ]
+            ).encode()
+        ).hexdigest(),
+        decode_clock=hashlib.sha256(
+            str([(x["time_s"], x["chunk"]) for x in dec]).encode()
+        ).hexdigest(),
+        overdue_at_admit=sum(
+            float(x["time_s"]) * 1000 > 4160 + p * i for i, x in zip(src, admissions)
+        ),
+        oldest_pending_ms=round(
+            max(
+                [0]
+                + [float(r["deadline_s"]) * 1000 - 3160 - i * p for i in outstanding]
+            ),
+            4,
+        ),
+        last5_tx_probes=sum(
+            x["event"] == "PROBE_TX" and float(x["time_s"]) > float(r["deadline_s"]) - 5
+            for x in events
+        ),
+    )
+    return src
+
+
+def one(job):
+    r = run(job, binary=EXE, arms=ARMS, refill=True, ordering=order)
+    r["mobility"] = sha(job[0][1] / "mobility.csv")
+    print(
+        "done",
+        *(
+            r[k]
+            for k in [
+                "case",
+                "period_ms",
+                "run",
+                "arm",
+                "goodput_mbps",
+                "ontime_pct",
+                "p95_ms",
+                "tail_blocks",
+                "last5_decoded",
+                "decode_gap_s",
+            ]
+        ),
+        flush=True,
+    )
+    return r
+
+
+def inputs(names):
+    base = {c["label"]: c for c in cases(ready())}
+    out = []
+    for name in names:
+        if name == "R2_pass45":
+            out.append(focus("pass45"))
+        else:
+            label, *layout = name.split("_")
+            c = base[label]
+            data = LOCAL.parent / "timely" / layout[0] if layout else LOCAL / label
+            out.append(({**c, "label": name}, data, stream(c)))
+    return out
+
+
+def batch(name, groups, seeds):
+    jobs = []
+    for names, arms in groups:
+        jobs.extend(
+            (i, p, s, a)
+            for i in inputs(names)
+            for p in [150, 200]
+            for s in seeds
+            for a in arms
+        )
+    rows = []
+    with ThreadPoolExecutor(int(os.getenv("JOBS", "12"))) as pool:
+        for control in [True, False]:
+            rows.extend(
+                pool.map(one, [j for j in jobs if (j[-1] == "control") == control])
+            )
+    save(OUT / (name + ".csv"), rows)
+    for s in dict.fromkeys(r["case"] for r in rows):
+        for p in (150, 200):
+            for a in ARMS:
+                q = [
+                    r
+                    for r in rows
+                    if r["case"] == s and r["period_ms"] == p and r["arm"] == a
+                ]
+                if q:
+                    print(
+                        s,
+                        p,
+                        a,
+                        *(
+                            round(mean(x[k] for x in q), 3)
+                            for k in [
+                                "goodput_mbps",
+                                "ontime_pct",
+                                "p95_ms",
+                                "tail_blocks",
+                                "decode_gap_s",
+                            ]
+                        ),
+                    )
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("assertions required")
+    if sys.argv[1] == "pilot":
+        batch("pilot", PILOT, [391])
+    elif sys.argv[1] == "coverage":
+        from verify_timely import R5GROUP, TEST, confirm, gate
+
+        assert gate() == sha(EXE)
+        batch("coverage", R5GROUP, TEST)
+        confirm()
+    elif sys.argv[1] == "routes":
+        from verify_timely import REST, TEST, confirm, read, validate
+
+        assert confirm() == sha(EXE)
+        batch("remaining", REST, TEST)
+        validate(read("remaining"), REST, TEST)
+    else:
+        raise ValueError(sys.argv[1])

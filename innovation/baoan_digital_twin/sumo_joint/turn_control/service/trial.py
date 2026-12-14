@@ -44,7 +44,7 @@ def single(args):
     return audit(row, d, turns)
 
 
-def audit(row, d, turns):
+def audit(row, d, turns, *, ordering=None):
     p = row["period_ms"]
     wait = row["wait_ms"]
     src = []
@@ -54,6 +54,11 @@ def audit(row, d, turns):
         if r["event"] == "WIRE_TX" and r["kind"] == "5" and int(r["target"])
     ]
     admissions = load(d, "admission.csv")
+    if ordering is not None:
+        src = ordering(row, d, grants, admissions)
+        assert len(src) == len(admissions) == row["issued"] // 600
+        row.update(skipped=0, unserved=row["generated"] // 600 - len(src))
+        return audit_admitted(row, d, turns, src)
     next_id = 0
     for g in grants:
         t = float(g["time_s"])
@@ -72,6 +77,10 @@ def audit(row, d, turns):
             next_id += 1
     assert len(src) == len(admissions) == row["issued"] // 600
     row.update(skipped=next_id - len(src), unserved=row["generated"] // 600 - next_id)
+    return audit_admitted(row, d, turns, src)
+
+
+def audit_admitted(row, d, turns, src):
     windows = check(row, turns, directory=d, source=src)
     for w in windows:
         w.update(arm=row["arm"])

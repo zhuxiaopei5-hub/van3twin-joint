@@ -1,6 +1,8 @@
 # 深圳宝安六路线 · SUMO 与 VaN3Twin 联合仿真
 
-最新实验见 [固定净收益选站后的续发调度与补发控制](turn_control/refill/README.md)，含 45 m 验证、逐时刻选站核对和六路线同观测对照。
+最新实验见 [R5 末段双链路覆盖和 1 秒业务交付](turn_control/timely/README.md)，含动态遮挡部署对照、保留旧块的排队策略和六路线配对回放。
+
+前序实验见 [固定净收益选站后的续发调度与补发控制](turn_control/refill/README.md)，含 45 m 验证、逐时刻选站核对和六路线同观测对照。
 
 前序实验见 [遮挡风险与切换净收益联合决策](turn_control/net_gain/README.md)，含 45 m 验证和宝安六路线同观测对照。
 

@@ -39,6 +39,34 @@ case "${1:-check}" in
     joint) joint ;;
     audit) audit ;;
     all) mobility; "$py" scripts/channels.py; radar; joint ;;
+    timely-check|timely-inputs|timely-focus|timely-routes|timely-replay|timely-report|timely-study)
+        dir=turn_control/timely
+        export PYTHONPATH="$here/turn_control/net_gain:$here/turn_control:$here/turn_control/service:$here/turn_control/continuous/blockage:$PYTHONPATH"
+        if [[ "$1" == timely-check ]]; then
+            "$py" "$dir/test_timely.py"
+            "$py" "$dir/verify_timely.py"
+            exit 0
+        fi
+        if [[ "$1" == timely-inputs || "$1" == timely-study ]]; then
+            "$py" "$dir/radio_heads.py"
+            if [[ "$1" == timely-inputs ]]; then exit 0; fi
+        fi
+        if [[ "$1" == timely-focus || "$1" == timely-study ]]; then
+            "$py" -c 'from turn_build import build; build(timely=True)'
+            "$py" "$dir/run_study.py" pilot
+            "$py" "$dir/run_study.py" coverage
+            if [[ "$1" == timely-focus ]]; then exit 0; fi
+        fi
+        if [[ "$1" == timely-routes || "$1" == timely-study ]]; then
+            "$py" "$dir/run_study.py" routes
+        fi
+        if [[ "$1" != timely-report ]]; then
+            "$py" "$dir/gap_trace.py"
+            "$py" "$dir/replay_queue.py"
+        fi
+        "$py" "$dir/verify_timely.py" --write
+        "$py" "$dir/plot_timely.py"
+        ;;
     refill-check|refill-diagnose|refill-focus|refill-routes|refill-study|refill-report)
         export PYTHONPATH="$here/turn_control/net_gain:$here/turn_control:$here/turn_control/service:$here/turn_control/continuous/blockage:$PYTHONPATH"
         dir=turn_control/refill
@@ -223,5 +251,5 @@ case "${1:-check}" in
     turn-check) "$py" turn_control/analyze.py ;;
     gui) [[ "${2:-6}" =~ ^[1-6]$ ]] || exit 2
          exec sumo-gui -c "network/R${2:-6}.sumocfg" --start ;;
-    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|proactive-inputs|proactive-focus|proactive-study|proactive-check|proactive-report|refill-check|refill-diagnose|refill-focus|refill-routes|refill-study|refill-report|net-diagnose|net-check|net-focus|net-trace|net-routes|net-study|net-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
+    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|proactive-inputs|proactive-focus|proactive-study|proactive-check|proactive-report|timely-inputs|timely-focus|timely-routes|timely-study|timely-check|timely-replay|timely-report|refill-check|refill-diagnose|refill-focus|refill-routes|refill-study|refill-report|net-diagnose|net-check|net-focus|net-trace|net-routes|net-study|net-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
 esac

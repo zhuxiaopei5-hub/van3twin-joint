@@ -30,7 +30,7 @@ ARMS = {
 BINARY = ROOT / "net_gain/controller"
 
 
-def run(args, *, binary=BINARY, arms=ARMS, refill=False):
+def run(args, *, binary=BINARY, arms=ARMS, refill=False, ordering=None):
     (case, inp, path), p, s, a = args
     m, mode = arms[a]
     folder = ROOT / sha(binary)[:16] / str(p) / str(s) / case["label"]
@@ -48,6 +48,7 @@ def run(args, *, binary=BINARY, arms=ARMS, refill=False):
         "tape": None if a == "control" else control / "common.txt",
         "net_gain": True,
         "refill": refill,
+        "timely": ordering is not None,
     }
     r = job((case, s, m, path, True), period_ms=p, service=opts)
     r.update(
@@ -61,7 +62,7 @@ def run(args, *, binary=BINARY, arms=ARMS, refill=False):
         actions=sha(d / "action.csv"),
         wait_ms=0,
     )
-    r, _ = audit(r, d, [])
+    r, _ = audit(r, d, [], ordering=ordering)
     dec = load(d, "decisions.csv")
     signals = load(d, "action.csv")
     tape = (d / "common.txt").read_text().splitlines()

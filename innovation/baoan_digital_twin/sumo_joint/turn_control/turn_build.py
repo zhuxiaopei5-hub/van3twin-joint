@@ -30,7 +30,10 @@ def build(
     proactive=False,
     net_gain=False,
     refill=False,
+    timely=False,
 ):
+    if timely:
+        refill = True
     if refill:
         net_gain = True
     if net_gain:
@@ -72,6 +75,8 @@ def build(
         root = ROOT / "net_gain"
     if refill:
         root = ROOT / "refill"
+    if timely:
+        root = ROOT / "timely"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -211,6 +216,18 @@ def build(
                 from refill.build import adapt as allow_refill
 
                 src = allow_refill(src, replace)
+            if timely:
+                from timely.build import adapt as reorder
+
+                src = reorder(src, replace)
+                deadline = replace(
+                    deadline, '     ++counts["repair_frame_attempts"];QueueFrame(n,frame,ready);',
+                    """     if(mode&8192){
+       NS_ABORT_MSG_IF(frame.seq>=(1u<<23),"Repair index overflow");
+       frame.seq|=(sourceId[m.last/sourceK]-2)<<23;
+     }
+     ++counts["repair_frame_attempts"];QueueFrame(n,frame,ready);""",
+                )
             if bounded:
                 from continuous.build_stream import add_bound
 
