@@ -22,13 +22,14 @@ def evidence(
     pose,
     *,
     directory=None,
+    input_dir=None,
     executable=EXE,
     frames_total=N,
     limit_bytes=150000000,
 ):
     label = case["label"]
     end = case["seconds"]
-    inp = INPUT / label
+    inp = INPUT / label if input_dir is None else input_dir
     d = directory if directory is not None else RUNS / str(run) / label / method
     manifest = json.loads((d / "manifest.json").read_text())
     assert manifest["binary"] == sha(executable) and signature(inp) == manifest["inputs"]

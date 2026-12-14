@@ -25,7 +25,14 @@ def build(
     exit_control=False,
     continuous=False,
     bounded=False,
+    service=False,
+    forecast=False,
 ):
+    if forecast:
+        service = True
+    if service:
+        assert not bounded
+        continuous = True
     if bounded:
         continuous = True
     if continuous:
@@ -45,6 +52,10 @@ def build(
         root = ROOT / "exit_control"
     if continuous:
         root = ROOT / ("bounded" if bounded else "continuous")
+    if service:
+        root = ROOT / "service"
+    if forecast:
+        root = ROOT / "forecast"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -164,6 +175,14 @@ def build(
             from continuous.build_stream import adapt
 
             src, deadline, link, intent = adapt(src, deadline, link, intent, replace)
+            if service:
+                from service.extend import extend
+
+                src, deadline = extend(src, deadline, replace)
+            if forecast:
+                from service.extend import add_forecast
+
+                src = add_forecast(src, replace)
             if bounded:
                 from continuous.build_stream import add_bound
 

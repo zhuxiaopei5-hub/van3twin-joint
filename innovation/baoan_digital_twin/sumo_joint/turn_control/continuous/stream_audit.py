@@ -13,11 +13,15 @@ def load(d, name):
         return list(csv.DictReader(f))
 
 
-def check(row, bends):
+def check(row, bends, *, directory=None, source=None):
     p = int(row["period_ms"])
     n = int(row["generated"]) // 600
     end = float(row["deadline_s"])
     d = ROOT / row["binary"][:16] / str(p) / str(row["run"]) / row["case"] / row["method"]
+    if directory is not None:
+        d = directory
+    if source is None:
+        source = range(n)
     meta = {k: row[k] for k in ["case", "period_ms", "run", "method"]}
     limits = {r["seq"]: r for r in load(d, "exit.csv")}
     reports = {}
@@ -48,7 +52,7 @@ def check(row, bends):
             if r["kind"] == "5":
                 assert base == len(issued) and size == int(limits[seq]["limit"]) * 600
                 for b in range(base, base + size // 600):
-                    assert (3160 + b * p) / 1000 <= t <= end
+                    assert (3160 + source[b] * p) / 1000 <= t <= end
                     issued[b] = t
             else:
                 assert r["kind"] == "8" and base in issued
@@ -107,10 +111,14 @@ def check(row, bends):
             for x in limits.values()
         ),
     )
-    delays = sorted(1000 * t - 3160 - b * p for b, t in decoded.items())
+    delays = sorted(1000 * t - 3160 - source[b] * p for b, t in decoded.items())
     assert delays[0] >= 0
     eligible = sum(3160 + b * p + 1000 <= round(end * 1000) for b in range(n))
-    punctual = [t for b, t in decoded.items() if b < eligible and 1000 * t <= 3160 + b * p + 1000]
+    punctual = [
+        t
+        for b, t in decoded.items()
+        if source[b] < eligible and 1000 * t <= 3160 + source[b] * p + 1000
+    ]
     ontime = len(punctual)
     row.update(
         changed=len(times),

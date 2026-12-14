@@ -53,11 +53,11 @@ def stream(case):
     return dest
 
 
-def job(item, *, period_ms=0):
+def job(item, *, period_ms=0, service=None):
     case, seed, method, path, extended = item
     label = case["label"]
     end = case["seconds"]
-    inp = INPUT / label
+    inp = INPUT / label if service is None else service["input"]
     variant = {"BRAKE": 7, "SEPARATE": 5, "GUARD": 7, "TURN": 3, "NO_INTENT": 2, "NO_BATCH": 1}.get(
         method, 0
     )
@@ -92,6 +92,10 @@ def job(item, *, period_ms=0):
         d = RUNS / str(seed) / label / base
     else:
         d = ROOT / sha(exe)[:16] / str(seed) / label / method
+    if service is not None:
+        assert period_ms and method in ("COST226495", "RSSI", "DIST", "LINK63")
+        exe = ROOT / ("forecast" if service.get("moving") else "service") / "controller"
+        d = ROOT / sha(exe)[:16] / str(period_ms) / str(seed) / label / service["arm"] / method
     args = [
         f"--run={seed}",
         f"--totalFrames={frames}",
@@ -108,7 +112,12 @@ def job(item, *, period_ms=0):
     ]
     if period_ms:
         args.append(f"--periodMs={period_ms}")
+    if service is not None:
+        args.extend([f"--wideScan={service['wide']}", f"--maxWaitMs={service['wait']}"])
     meta = {"args": args, "binary": sha(exe), "inputs": signature(inp)}
+    if service and service.get("forecast"):
+        meta["forecast"] = sha(inp / "forecast.txt")
+        args.append("--forecastFile=" + str(inp / "forecast.txt"))
     if base == "EKF":
         meta["motion"] = sha(inp / "ekf.csv")
         args.append("--motionFile=" + str(inp / "ekf.csv"))
@@ -146,6 +155,8 @@ def job(item, *, period_ms=0):
             names.append("cost.csv")
         if exit_control or period_ms:
             names.append("exit.csv")
+        if service is not None:
+            names.append("admission.csv")
         if period_ms:
             names.append("service.csv")
         meta["outputs"] = {k: sha(d / k) for k in names}
@@ -154,7 +165,15 @@ def job(item, *, period_ms=0):
     assert all(old[k] == v for k, v in meta.items())
     pose = table(inp / "mobility.csv", [0, 1, 3, 4, 5, 6, 7, 8])[:-7]
     row = evidence(
-        case, seed, base, pose, directory=d, executable=exe, frames_total=frames, limit_bytes=limit
+        case,
+        seed,
+        base,
+        pose,
+        directory=d,
+        input_dir=inp,
+        executable=exe,
+        frames_total=frames,
+        limit_bytes=limit,
     )
     if period_ms:
         row.update(period_ms=period_ms, generated=frames, limit_bytes=limit)

@@ -46,24 +46,36 @@ def scene_path():
     return WORK / "moving.xml"
 
 
-def solve(rows, with_truck):
+def receiver(row, band):
+    if band == 0:
+        return pose(row, "ego")
+    yaw = float(row["ego_yaw"])
+    return (
+        float(row["ego_x"]) - 0.7 * float(np.cos(yaw)),
+        float(row["ego_y"]) - 0.7 * float(np.sin(yaw)),
+        1.8,
+    )
+
+
+def solve(rows, with_truck, *, band=0, detailed=False):
+    sites = range(2, 7) if band == 0 else [1]
     scene = rt.load_scene(
         str(scene_path() if with_truck else ROOT.parent / "rt/scene.xml"), merge_shapes=False
     )
-    f, bw = RADIO[0]
+    f, bw = RADIO[band]
     scene.frequency = f
     for name in ("rx_array", "tx_array"):
         setattr(
             scene, name, rt.PlanarArray(num_rows=1, num_cols=1, pattern="iso", polarization="V")
         )
-    for i in range(2, 7):
+    for i in sites:
         scene.add(rt.Transmitter(f"tx{i}", position=list(POS[i])))
-    scene.add(rt.Receiver("ego", position=list(pose(rows[0], "ego"))))
+    scene.add(rt.Receiver("ego", position=list(receiver(rows[0], band))))
     grid = f + np.linspace(-bw / 2, bw / 2, 65)
     solver = rt.PathSolver()
     out = {}
     for j, row in enumerate(rows):
-        scene.get("ego").position = list(pose(row, "ego"))
+        scene.get("ego").position = list(receiver(row, band))
         if with_truck:
             truck = scene.objects["truck"]
             truck.position = list(pose(row, "lead"))
@@ -77,7 +89,7 @@ def solve(rows, with_truck):
         coeff = a.numpy()[0, 0, :, 0, :].astype(float) + 1j * b.numpy()[0, 0, :, 0, :].astype(float)
         tau = paths.tau.numpy()[0].astype(float)
         direct = (paths.interactions.numpy() == 0).all(axis=0)[0]
-        for k, site in enumerate(range(2, 7)):
+        for k, site in enumerate(sites):
             mask = valid[0, k] & (abs(coeff[k]) > 0)
             los = int(direct[k, mask].any())
             gain = ""
@@ -89,11 +101,30 @@ def solve(rows, with_truck):
                     assert (
                         abs(
                             C * tau[k, mask].min()
-                            - np.linalg.norm(np.array(POS[site]) - pose(row, "ego"))
+                            - np.linalg.norm(np.array(POS[site]) - receiver(row, band))
                         )
                         < 0.03
                     )
-            out[j, site] = (los, gain, int(mask.sum()))
+            if detailed:
+                distance = float(np.linalg.norm(np.array(POS[site]) - receiver(row, band)))
+                delay = float(tau[k, mask].min()) if mask.any() else distance / C
+                incoherent = (
+                    float(10 * np.log10(np.sum(abs(coeff[k, mask]) ** 2))) if mask.any() else -300
+                )
+                assert delay * C >= distance - 0.03
+                out[j, site] = [
+                    f,
+                    bw,
+                    gain if gain != "" else -300,
+                    delay,
+                    int(mask.sum()),
+                    los,
+                    "truck" if with_truck else "static",
+                    distance,
+                    incoherent,
+                ]
+            else:
+                out[j, site] = (los, gain, int(mask.sum()))
         if not j % 20:
             print("truck", with_truck, "snapshot", j, flush=True)
     return out

@@ -1,4 +1,5 @@
-function baoan_ekf
+function baoan_ekf(follow)
+if nargin==0,follow=false;end
 % Reuse the v1.3 estimator. Only propagation and motion truth use SUMO directly.
 root=fileparts(fileparts(mfilename('fullpath')));
 addpath(fullfile(root,'..','..','van3twin','motion_lbs'));
@@ -6,10 +7,21 @@ meta=jsondecode(fileread(fullfile(root,'results','validation.json')));
 lbs=jsondecode(fileread(fullfile(root,'..','inputs','lbs.json')));
 cfg=lbs_config();cfg.hUE=1.8;g=lbs.sites(3,:);
 dest=fullfile(root,'local','radar');
+routes=1:6;
+if follow
+    dest=fullfile(root,'local','service','radar');
+    routes=2;
+end
 if ~isfolder(dest),mkdir(dest);end
-for i=1:6
-    q=readtable(fullfile(root,'trajectories',sprintf('R%d.csv',i)));
-    assert(abs(q.t(end)-meta.routes(i).seconds)<1e-6)
+for i=routes
+    if follow
+        tr=readtable(fullfile(root,'turn_control','continuous','blockage','traffic.csv'));
+        q=table(tr.t,tr.ego_x,tr.ego_y,'VariableNames',{'t','x','y'});
+        assert(height(q)==506 && all(abs(diff(q.t)-0.1)<1e-8))
+    else
+        q=readtable(fullfile(root,'trajectories',sprintf('R%d.csv',i)));
+        assert(abs(q.t(end)-meta.routes(i).seconds)<1e-6)
+    end
     t=(1:floor((q.t(end)-max(cfg.measOffsets))/cfg.dT))*cfg.dT;
     ts=cfg.measOffsets(:)+t;
     t0=[0;ts(:)];

@@ -39,6 +39,27 @@ case "${1:-check}" in
     joint) joint ;;
     audit) audit ;;
     all) mobility; "$py" scripts/channels.py; radar; joint ;;
+    service-check|service-study|service-focus|service-follow|service-report)
+        export PYTHONPATH="$here/turn_control:$here/turn_control/continuous/blockage:$PYTHONPATH"
+        case "$1" in
+            service-check) "$py" turn_control/service/report.py ;;
+            service-report)
+                "$py" turn_control/service/report.py --write
+                "$py" turn_control/service/plot.py ;;
+            service-follow)
+                "$py" turn_control/service/moving.py
+                matlab -nojvm -nodisplay -batch "addpath('scripts'); baoan_ekf(true)"
+                "$py" -c 'from turn_build import build; build(forecast=True)'
+                "$py" turn_control/service/follow.py ;;
+            *)
+                "$py" turn_control/service/layout.py
+                "$py" -c 'from turn_build import build; build(service=True)'
+                if [[ "$1" == service-study ]]; then
+                    "$py" turn_control/service/trial.py study
+                else
+                    "$py" turn_control/service/trial.py
+                fi ;;
+        esac ;;
     stream-check|stream-focus|stream-study)
         export PYTHONPATH="$here/turn_control:$PYTHONPATH"
         if [[ "$1" == stream-check ]]; then
@@ -126,5 +147,5 @@ case "${1:-check}" in
     turn-check) "$py" turn_control/analyze.py ;;
     gui) [[ "${2:-6}" =~ ^[1-6]$ ]] || exit 2
          exec sumo-gui -c "network/R${2:-6}.sumocfg" --start ;;
-    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
+    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
 esac
