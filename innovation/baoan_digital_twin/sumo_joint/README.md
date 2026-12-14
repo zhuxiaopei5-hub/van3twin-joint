@@ -1,6 +1,8 @@
 # 深圳宝安六路线 · SUMO 与 VaN3Twin 联合仿真
 
-最新实验见 [R5 末段双链路覆盖和 1 秒业务交付](turn_control/timely/README.md)，含动态遮挡部署对照、保留旧块的排队策略和六路线配对回放。
+最新实验见 [双向队列限制的在线验证](turn_control/queue_limits/README.md)，含回放一致性、动态调整、按时率上限与 P95 时延对照。
+
+前序实验见 [R5 末段双链路覆盖和 1 秒业务交付](turn_control/timely/README.md)，含动态遮挡部署对照、保留旧块的排队策略和六路线配对回放。
 
 前序实验见 [固定净收益选站后的续发调度与补发控制](turn_control/refill/README.md)，含 45 m 验证、逐时刻选站核对和六路线同观测对照。
 

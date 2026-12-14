@@ -31,7 +31,10 @@ def build(
     net_gain=False,
     refill=False,
     timely=False,
+    queue_limits=False,
 ):
+    if queue_limits:
+        timely = True
     if timely:
         refill = True
     if refill:
@@ -77,6 +80,8 @@ def build(
         root = ROOT / "refill"
     if timely:
         root = ROOT / "timely"
+    if queue_limits:
+        root = ROOT / "queue_limits"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -228,6 +233,10 @@ def build(
      }
      ++counts["repair_frame_attempts"];QueueFrame(n,frame,ready);""",
                 )
+            if queue_limits:
+                from queue_limits.build import extend as limit_queue
+
+                src = limit_queue(src, replace)
             if bounded:
                 from continuous.build_stream import add_bound
 

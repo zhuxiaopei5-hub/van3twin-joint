@@ -20,7 +20,7 @@ OUT = Path(__file__).resolve().parent / "results"
 EXE = ROOT / "timely/controller"
 
 
-def order(r, d, grants, admissions):
+def order(r, d, grants, admissions, *, advance_limit=None):
     p = int(r["period_ms"])
     scheduled = bool(int(r["mode"]) & 8192)
     reserve = 169.949926 if int(r["mode"]) & 16384 else 0
@@ -40,6 +40,10 @@ def order(r, d, grants, admissions):
             choice = pending[0]
             if scheduled:
                 choice = next((i for i in pending if 4160 + p * i >= finish), choice)
+            if advance_limit is not None:
+                cap = advance_limit(g, len(src), generation)
+                if (choice - len(src)) * p > cap:
+                    choice = pending[0]
             if int(r["mode"]) & 32768 and (len(src) - pending[0] + 1) * p > 1000:
                 choice = pending[0]
             x = admissions[len(src)]

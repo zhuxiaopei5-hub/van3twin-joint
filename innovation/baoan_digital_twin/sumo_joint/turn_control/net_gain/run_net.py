@@ -49,6 +49,7 @@ def run(args, *, binary=BINARY, arms=ARMS, refill=False, ordering=None):
         "net_gain": True,
         "refill": refill,
         "timely": ordering is not None,
+        "queue_limits": binary == ROOT / "queue_limits/controller",
     }
     r = job((case, s, m, path, True), period_ms=p, service=opts)
     r.update(
