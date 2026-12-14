@@ -17,7 +17,9 @@ def replace(s, x, y):
     return s.replace(x, y)
 
 
-def build(*, trust=False, stability=False, selective=False):
+def build(*, trust=False, stability=False, selective=False, exit_control=False):
+    if exit_control:
+        selective = True
     if selective:
         stability = True
     if stability:
@@ -27,6 +29,8 @@ def build(*, trust=False, stability=False, selective=False):
         root = ROOT / "stability"
     if selective:
         root = ROOT / "selective"
+    if exit_control:
+        root = ROOT / "exit_control"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -116,6 +120,23 @@ def build(*, trust=False, stability=False, selective=False):
                 assert link.count("void GuardGrant(") == 1
                 link = (
                     link.split("void GuardGrant(")[0] + (HERE / "stability/burst.inc").read_text()
+                )
+            if exit_control:
+                link += (HERE / "exit_control/scheduler.inc").read_text()
+                deadline = replace(
+                    deadline,
+                    "(useTurn?1u<<17:0);",
+                    "(useTurn?1u<<17:0) | (ExitRisk(m.target)<<18);",
+                )
+                src = replace(
+                    src,
+                    "if(prefix)k=std::min(k,3u);",
+                    "if(prefix)k=std::min(k,3u);k=ExitLimit(m,prefix,k);",
+                )
+                src = replace(
+                    src,
+                    "e.turnLog.open(",
+                    'e.exitLog.open(e.output+"/exit.csv");e.exitLog<<std::setprecision(12)<<"t,seq,risk,fit,limit,debt,pending,prefix,reserve,capacity,issued\\n";\n   e.turnLog.open(',
                 )
             src = replace(
                 src, "   if(m.kind==6){parity", "   ObserveDelivery(m);\n   if(m.kind==6){parity"

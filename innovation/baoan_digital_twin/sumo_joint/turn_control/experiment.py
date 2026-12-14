@@ -61,16 +61,23 @@ def job(item):
     variant = {"BRAKE": 7, "SEPARATE": 5, "GUARD": 7, "TURN": 3, "NO_INTENT": 2, "NO_BATCH": 1}.get(
         method, 0
     )
-    stable = method.startswith("COST")
+    exit_control = method.startswith("EXIT")
+    stable = method.startswith("COST") or exit_control
     trust = method.startswith("LINK") or stable
-    if trust:
+    if exit_control:
+        flags = int(method[4:])
+        assert 0 <= flags < 32
+        variant = 226495 | (flags << 18)
+    elif trust:
         variant = int(method[4:])
         assert variant & 7 == 7 and 7 < variant < (262144 if stable else 128)
     base = "EKF" if variant else method
     exe = (ROOT / "trust/controller") if trust else (BIN if variant else EXE)
     if stable:
         exe = ROOT / "stability/controller"
-        if variant & 65536:
+        if exit_control:
+            exe = ROOT / "exit_control/controller"
+        elif variant & 65536:
             assert variant in (95423, 226495)
             exe = ROOT / "selective/controller"
     if not variant and seed in PILOT:
@@ -127,6 +134,8 @@ def job(item):
             names.append("links.csv")
         if stable:
             names.append("cost.csv")
+        if exit_control:
+            names.append("exit.csv")
         meta["outputs"] = {k: sha(d / k) for k in names}
         record.write_text(json.dumps(meta, indent=2) + "\n")
     old = json.loads(record.read_text())
