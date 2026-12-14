@@ -27,7 +27,11 @@ def build(
     bounded=False,
     service=False,
     forecast=False,
+    proactive=False,
 ):
+    if proactive:
+        assert not forecast
+        service = True
     if forecast:
         service = True
     if service:
@@ -56,6 +60,8 @@ def build(
         root = ROOT / "service"
     if forecast:
         root = ROOT / "forecast"
+    if proactive:
+        root = ROOT / "proactive"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -183,6 +189,10 @@ def build(
                 from service.extend import add_forecast
 
                 src = add_forecast(src, replace)
+            if proactive:
+                from proactive.build import adapt as match_inputs
+
+                src, intent = match_inputs(src, intent, replace)
             if bounded:
                 from continuous.build_stream import add_bound
 

@@ -39,6 +39,29 @@ case "${1:-check}" in
     joint) joint ;;
     audit) audit ;;
     all) mobility; "$py" scripts/channels.py; radar; joint ;;
+    proactive-check|proactive-inputs|proactive-focus|proactive-study|proactive-report)
+        export PYTHONPATH="$here/turn_control:$here/turn_control/service:$here/turn_control/continuous/blockage:$PYTHONPATH"
+        dir=turn_control/proactive
+        case "$1" in
+            proactive-check) "$py" "$dir/report_match.py" ;;
+            proactive-inputs)
+                "$py" "$dir/diagnose.py"
+                "$py" "$dir/scenes.py" ;;
+            proactive-focus|proactive-study)
+                "$py" -c 'from turn_build import build; build(proactive=True)'
+                if [[ "$1" == proactive-study ]]; then
+                    "$py" "$dir/experiment_match.py" truck pass45 pass70 full
+                    "$py" "$dir/ablate.py" truck pass45 pass70
+                    "$py" "$dir/audit_actions.py"
+                    "$py" "$dir/report_match.py" --write
+                    "$py" "$dir/plot_match.py"
+                else
+                    "$py" "$dir/experiment_match.py" truck pass45 pass70
+                fi ;;
+            proactive-report)
+                "$py" "$dir/report_match.py" --write
+                "$py" "$dir/plot_match.py" ;;
+        esac ;;
     service-check|service-study|service-focus|service-follow|service-report)
         export PYTHONPATH="$here/turn_control:$here/turn_control/continuous/blockage:$PYTHONPATH"
         case "$1" in
@@ -147,5 +170,5 @@ case "${1:-check}" in
     turn-check) "$py" turn_control/analyze.py ;;
     gui) [[ "${2:-6}" =~ ^[1-6]$ ]] || exit 2
          exec sumo-gui -c "network/R${2:-6}.sumocfg" --start ;;
-    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
+    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|proactive-inputs|proactive-focus|proactive-study|proactive-check|proactive-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
 esac

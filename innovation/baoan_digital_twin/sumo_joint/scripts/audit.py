@@ -23,6 +23,7 @@ def evidence(
     *,
     directory=None,
     input_dir=None,
+    common_motion=False,
     executable=EXE,
     frames_total=N,
     limit_bytes=150000000,
@@ -43,7 +44,7 @@ def evidence(
         and (dec[:, 6] <= ticks).all()
         and (dec[:, 8] <= ticks + 0.00001).all()
     )
-    if method == "EKF":
+    if method == "EKF" or common_motion:
         assert sha(inp / "ekf.csv") == manifest["motion"]
         stream = np.loadtxt(inp / "ekf.csv", delimiter=",")
         used = table(d / "motion-used.csv")

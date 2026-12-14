@@ -92,9 +92,12 @@ def job(item, *, period_ms=0, service=None):
         d = RUNS / str(seed) / label / base
     else:
         d = ROOT / sha(exe)[:16] / str(seed) / label / method
+    matched = service is not None and "cue" in service
     if service is not None:
         assert period_ms and method in ("COST226495", "RSSI", "DIST", "LINK63")
         exe = ROOT / ("forecast" if service.get("moving") else "service") / "controller"
+        if matched:
+            exe = ROOT / "proactive/controller"
         d = ROOT / sha(exe)[:16] / str(period_ms) / str(seed) / label / service["arm"] / method
     args = [
         f"--run={seed}",
@@ -118,10 +121,22 @@ def job(item, *, period_ms=0, service=None):
     if service and service.get("forecast"):
         meta["forecast"] = sha(inp / "forecast.txt")
         args.append("--forecastFile=" + str(inp / "forecast.txt"))
-    if base == "EKF":
+    if matched:
+        meta["cue"] = sha(service["cue"])
+        args.extend(
+            [
+                f"--cuePath={service['cue']}",
+                f"--mode={service['mode']}",
+                f"--live={service['live']}",
+            ]
+        )
+        if service["tape"]:
+            args.append(f"--commonTape={service['tape']}")
+            meta["tape"] = sha(service["tape"])
+    if base == "EKF" or matched:
         meta["motion"] = sha(inp / "ekf.csv")
         args.append("--motionFile=" + str(inp / "ekf.csv"))
-    if variant:
+    if variant or matched:
         args.extend(["--variant=" + str(variant), "--intentFile=" + str(path)])
         meta["intent"] = sha(path)
     record = d / "manifest.json"
@@ -145,7 +160,9 @@ def job(item, *, period_ms=0, service=None):
             "deadline.txt",
             "run-summary.json",
         ]
-        if base == "EKF":
+        if matched:
+            names.extend(["common.txt", "action.csv"])
+        if base == "EKF" or matched:
             names.append("motion-used.csv")
         if variant:
             names.append("turn.csv")
@@ -171,6 +188,7 @@ def job(item, *, period_ms=0, service=None):
         pose,
         directory=d,
         input_dir=inp,
+        common_motion=matched,
         executable=exe,
         frames_total=frames,
         limit_bytes=limit,

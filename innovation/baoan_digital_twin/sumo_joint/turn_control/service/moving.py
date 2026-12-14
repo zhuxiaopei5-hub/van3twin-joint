@@ -10,8 +10,8 @@ from summary import save
 from traffic import HERE
 
 
-def scene(rows, truck):
-    d = WORK / ("truck" if truck else "clear")
+def scene(rows, truck, *, directory=None):
+    d = directory if directory is not None else WORK / ("truck" if truck else "clear")
     d.mkdir(exist_ok=True, parents=True)
     links = [solve(rows, truck, band=b, detailed=True) for b in (0, 1)]
     with (INPUT / "R2/channels.csv").open() as f:
