@@ -17,8 +17,16 @@ def replace(s, x, y):
     return s.replace(x, y)
 
 
-def build(*, trust=False):
+def build(*, trust=False, stability=False, selective=False):
+    if selective:
+        stability = True
+    if stability:
+        trust = True
     root = ROOT / "trust" if trust else ROOT
+    if stability:
+        root = ROOT / "stability"
+    if selective:
+        root = ROOT / "selective"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -87,7 +95,37 @@ def build(*, trust=False):
             "  uint32_t site=0;",
             "  if(variant&120)return EvidencePlan(reference);\n  uint32_t site=0;",
         )
-        (root / "intent.inc").write_text(intent + (HERE / "trust/link.inc").read_text())
+        link = (HERE / "trust/link.inc").read_text()
+        if stability:
+            link = replace(link, "  proposal=7;", "  site=StableSite(site);\n  proposal=7;")
+            link = replace(link, "if(variant&8){", "if((variant&8)&&!Calm()){")
+            link = replace(
+                link, "if((variant&8)&&strongest){", "if((variant&8)&&strongest&&!Calm()){"
+            )
+            link = replace(
+                link,
+                "if(variant&16){",
+                "if((variant&16)&&!Calm()&&(!(variant&4096)||Pressured())){",
+            )
+            link = replace(
+                link, "  evidenceLog<<Now()", "  GuardGrant(site);\n  evidenceLog<<Now()"
+            )
+            link += (HERE / "stability/cost.inc").read_text()
+            if selective:
+                # Isolate the revised rule from the frozen COST29887 executable.
+                assert link.count("void GuardGrant(") == 1
+                link = (
+                    link.split("void GuardGrant(")[0] + (HERE / "stability/burst.inc").read_text()
+                )
+            src = replace(
+                src, "   if(m.kind==6){parity", "   ObserveDelivery(m);\n   if(m.kind==6){parity"
+            )
+            src = replace(
+                src,
+                "e.turnLog.open(",
+                'e.costLog.open(e.output+"/cost.csv");e.costLog<<std::setprecision(12)<<"t,serving,last_data,samples,loss,next,chosen,consistent,gain,cost,peak_debt,peak_loss\\n";\n   e.turnLog.open(',
+            )
+        (root / "intent.inc").write_text(intent + link)
         src = replace(
             src,
             "e.turnLog.open(",

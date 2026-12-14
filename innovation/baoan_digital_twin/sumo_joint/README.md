@@ -1,5 +1,7 @@
 # 深圳宝安六路线 · SUMO 与 VaN3Twin 联合仿真
 
+最新实验见 [转弯切换稳定性与补发开销](turn_control/stability/README.md)，含全路线配对结果和出弯后补发分析。
+
 后续实验见 [R3 链路可信度与补发优化](turn_control/trust/README.md)。本页保留此前实验的口径和结果。
 
 新增 [转弯意图与按需授权实验](turn_control/README.md)，含两处左转定位、消融、六条全程和七个转弯窗口的配对结果。本文保留原版实验。

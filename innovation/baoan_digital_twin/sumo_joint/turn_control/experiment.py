@@ -61,12 +61,18 @@ def job(item):
     variant = {"BRAKE": 7, "SEPARATE": 5, "GUARD": 7, "TURN": 3, "NO_INTENT": 2, "NO_BATCH": 1}.get(
         method, 0
     )
-    trust = method.startswith("LINK")
+    stable = method.startswith("COST")
+    trust = method.startswith("LINK") or stable
     if trust:
         variant = int(method[4:])
-        assert variant & 7 == 7 and 7 < variant < 128
+        assert variant & 7 == 7 and 7 < variant < (262144 if stable else 128)
     base = "EKF" if variant else method
     exe = (ROOT / "trust/controller") if trust else (BIN if variant else EXE)
+    if stable:
+        exe = ROOT / "stability/controller"
+        if variant & 65536:
+            assert variant in (95423, 226495)
+            exe = ROOT / "selective/controller"
     if not variant and seed in PILOT:
         d = RUNS / str(seed) / label / base
     else:
@@ -119,6 +125,8 @@ def job(item):
             names.append("turn.csv")
         if trust:
             names.append("links.csv")
+        if stable:
+            names.append("cost.csv")
         meta["outputs"] = {k: sha(d / k) for k in names}
         record.write_text(json.dumps(meta, indent=2) + "\n")
     old = json.loads(record.read_text())
@@ -141,6 +149,12 @@ def job(item):
         counts = json.loads((d / "run-summary.json").read_text())["counts"]
         row["repair_tx"] = counts.get("repair_tx", 0)
         assert row["repair_tx"] <= row["repair_frames"]
+    if stable:
+        with (d / "cost.csv").open() as stream_cost:
+            cost_rows = list(csv.DictReader(stream_cost))
+        for tick in cost_rows:
+            assert np.isfinite([float(v) for v in tick.values()]).all()
+            assert 0 <= float(tick["loss"]) <= 1 and float(tick["last_data"]) <= float(tick["t"])
     if variant:
         a = table(d / "turn.csv")
         assert np.allclose(a[:, :3], np.loadtxt(path, delimiter=",")[:, [0, 2, 3]], atol=1e-6)

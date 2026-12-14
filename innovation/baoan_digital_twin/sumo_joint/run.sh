@@ -39,6 +39,23 @@ case "${1:-check}" in
     joint) joint ;;
     audit) audit ;;
     all) mobility; "$py" scripts/channels.py; radar; joint ;;
+    stable-check) "$py" turn_control/stability/verify.py ;;
+    stable|stable-focus)
+        export PYTHONPATH="$here/turn_control:$PYTHONPATH"
+        "$py" turn_control/turn_build.py
+        "$py" -c 'from turn_build import build; build(trust=True); build(stability=True)'
+        "$py" turn_control/stability/trial.py pilot
+        "$py" turn_control/stability/trial.py confirm
+        if [[ "$1" == stable ]]; then
+            "$py" turn_control/stability/trial.py full
+            "$py" turn_control/stability/ablate.py
+            "$py" -c 'from turn_build import build; build(selective=True)'
+            "$py" turn_control/stability/selective.py repeat
+            "$py" turn_control/stability/selective.py check
+            "$py" turn_control/stability/review.py
+            "$py" turn_control/stability/verify.py --write
+            "$py" turn_control/stability/plot_cost.py
+        fi ;;
     link|link-focus)
         export PYTHONPATH="$here/turn_control:$PYTHONPATH"
         "$py" -c 'from turn_build import build; build(trust=True)'
@@ -67,5 +84,5 @@ case "${1:-check}" in
     turn-check) "$py" turn_control/analyze.py ;;
     gui) [[ "${2:-6}" =~ ^[1-6]$ ]] || exit 2
          exec sumo-gui -c "network/R${2:-6}.sumocfg" --start ;;
-    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|gui [1-6]}" >&2; exit 2 ;;
+    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|gui [1-6]}" >&2; exit 2 ;;
 esac
