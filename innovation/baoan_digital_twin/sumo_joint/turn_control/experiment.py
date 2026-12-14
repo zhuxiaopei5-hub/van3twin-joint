@@ -98,6 +98,8 @@ def job(item, *, period_ms=0, service=None):
         exe = ROOT / ("forecast" if service.get("moving") else "service") / "controller"
         if matched:
             exe = ROOT / ("net_gain/controller" if service.get("net_gain") else "proactive/controller")
+        if service.get("refill"):
+            exe = ROOT / "refill/controller"
         d = ROOT / sha(exe)[:16] / str(period_ms) / str(seed) / label / service["arm"] / method
     args = [
         f"--run={seed}",

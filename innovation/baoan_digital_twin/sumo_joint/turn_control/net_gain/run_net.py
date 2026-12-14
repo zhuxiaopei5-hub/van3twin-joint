@@ -30,10 +30,10 @@ ARMS = {
 BINARY = ROOT / "net_gain/controller"
 
 
-def run(args):
+def run(args, *, binary=BINARY, arms=ARMS, refill=False):
     (case, inp, path), p, s, a = args
-    m, mode = ARMS[a]
-    folder = ROOT / sha(BINARY)[:16] / str(p) / str(s) / case["label"]
+    m, mode = arms[a]
+    folder = ROOT / sha(binary)[:16] / str(p) / str(s) / case["label"]
     control = folder / "control" / BASE
     d = folder / a / m
     cue = inp / "obstacle.txt"
@@ -47,6 +47,7 @@ def run(args):
         "cue": cue,
         "tape": None if a == "control" else control / "common.txt",
         "net_gain": True,
+        "refill": refill,
     }
     r = job((case, s, m, path, True), period_ms=p, service=opts)
     r.update(

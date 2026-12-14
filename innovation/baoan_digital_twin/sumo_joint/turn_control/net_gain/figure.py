@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from verify_net import OUT, ROADS, read
 
 
-def main():
+def draw(out, rows, baseline, title, base_label):
     font = os.getenv(
         "BAOAN_FONT", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
     )
@@ -21,8 +21,8 @@ def main():
     mpl.rcParams.update({"svg.hashsalt": "net-baoan", "axes.unicode_minus": False})
     pairs = {
         (r["scene"], int(r["period_ms"]), r["metric"]): float(r["delta"])
-        for r in read("paired")
-        if r["baseline"] == "rssi"
+        for r in rows
+        if r["baseline"] == baseline
     }
     fig = plt.figure(figsize=(12, 6.6))
     navy = "#17344b"
@@ -31,7 +31,7 @@ def main():
     fig.text(
         0.05,
         0.904,
-        "宝安六路线  /  净收益策略与 RSSI 对比",
+        title,
         weight="bold",
         fontsize=20,
         color=navy,
@@ -39,7 +39,7 @@ def main():
     fig.text(
         0.05,
         0.839,
-        "每条路线各 5 对运行，同一观测和探测时序。各列均以向右为改善，零线表示与 RSSI 持平。",
+        f"每条路线各 5 对运行，同一观测和探测时序。各列均以向右为改善，零线表示与{base_label}持平。",
         color=gray,
         fontsize=11,
     )
@@ -75,7 +75,7 @@ def main():
                     if abs(z) < 1e-6
                     else (
                         f"{z:+.2f}"
-                        if j == 0
+                        if j == 0 or (j == 1 and s == "all" and baseline == "net")
                         else f"{z:+.1f}"
                         if j == 1
                         else f"{z:+,.0f}"
@@ -104,13 +104,17 @@ def main():
         color=gray,
         fontsize=10,
     )
-    fig.savefig(OUT / "comparison.svg", metadata={"Date": None})
-    fig.savefig(OUT / "comparison.png", dpi=130)
+    fig.savefig(out / "comparison.svg", metadata={"Date": None})
+    fig.savefig(out / "comparison.png", dpi=130)
     plt.close(fig)
-    svg = OUT / "comparison.svg"
+    svg = out / "comparison.svg"
     svg.write_text(
         "".join(line.rstrip() + "\n" for line in svg.read_text().splitlines())
     )
+
+
+def main():
+    draw(OUT, read("paired"), "rssi", "宝安六路线  /  净收益策略与 RSSI 对比", " RSSI ")
 
 
 if __name__ == "__main__":

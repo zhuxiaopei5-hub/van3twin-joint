@@ -39,6 +39,31 @@ case "${1:-check}" in
     joint) joint ;;
     audit) audit ;;
     all) mobility; "$py" scripts/channels.py; radar; joint ;;
+    refill-check|refill-diagnose|refill-focus|refill-routes|refill-study|refill-report)
+        export PYTHONPATH="$here/turn_control/net_gain:$here/turn_control:$here/turn_control/service:$here/turn_control/continuous/blockage:$PYTHONPATH"
+        dir=turn_control/refill
+        case "$1" in
+            refill-check)
+                "$py" "$dir/test_refill.py"
+                "$py" "$dir/check_refill.py" ;;
+            refill-diagnose) "$py" "$dir/gaps.py" ;;
+            refill-focus|refill-study|refill-routes|refill-report)
+                if [[ "$1" == refill-study || "$1" == refill-focus ]]; then
+                    "$py" -c 'from turn_build import build; build(refill=True)'
+                    "$py" "$dir/study.py" pilot
+                    "$py" "$dir/study.py" validate
+                    "$py" "$dir/study.py" ablate
+                fi
+                if [[ "$1" == refill-study || "$1" == refill-routes ]]; then
+                    "$py" "$dir/study.py" routes
+                    "$py" "$dir/study.py" sensitivity
+                    "$py" "$dir/gaps.py" --current
+                fi
+                if [[ "$1" != refill-focus ]]; then
+                    "$py" "$dir/check_refill.py" --write
+                    "$py" "$dir/plot_refill.py"
+                fi ;;
+        esac ;;
     net-diagnose|net-check|net-focus|net-trace|net-routes|net-study|net-report)
         export PYTHONPATH="$here/turn_control:$here/turn_control/service:$here/turn_control/continuous/blockage:$PYTHONPATH"
         dir=turn_control/net_gain
@@ -198,5 +223,5 @@ case "${1:-check}" in
     turn-check) "$py" turn_control/analyze.py ;;
     gui) [[ "${2:-6}" =~ ^[1-6]$ ]] || exit 2
          exec sumo-gui -c "network/R${2:-6}.sumocfg" --start ;;
-    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|proactive-inputs|proactive-focus|proactive-study|proactive-check|proactive-report|net-diagnose|net-check|net-focus|net-trace|net-routes|net-study|net-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
+    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|proactive-inputs|proactive-focus|proactive-study|proactive-check|proactive-report|refill-check|refill-diagnose|refill-focus|refill-routes|refill-study|refill-report|net-diagnose|net-check|net-focus|net-trace|net-routes|net-study|net-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
 esac

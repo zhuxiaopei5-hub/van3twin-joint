@@ -39,7 +39,7 @@ def read(name):
         return list(csv.DictReader(f))
 
 
-def check(data, scenes, seeds, arms):
+def check(data, scenes, seeds, arms, methods=METHOD):
     todo = {
         (s, p, r, a) for s in scenes for p in [150, 200] for r in seeds for a in arms
     }
@@ -48,7 +48,7 @@ def check(data, scenes, seeds, arms):
     for row in data:
         s, p, r, a = row["case"], int(row["period_ms"]), int(row["run"]), row["arm"]
         todo.remove((s, p, r, a))
-        assert (row["method"], int(row["mode"])) == METHOD[a]
+        assert (row["method"], int(row["mode"])) == methods[a]
         x = {
             k: float(row[k])
             for k in [
@@ -128,7 +128,7 @@ def require_gate():
     return rows[0]["binary"]
 
 
-def aggregate(rows, scenes, arms):
+def aggregate(rows, scenes, arms, candidate="net", fields=FIELDS):
     summary = []
     deltas = []
     for scene in scenes + (["all"] if len(scenes) > 1 else []):
@@ -156,24 +156,24 @@ def aggregate(rows, scenes, arms):
                         n=len(subset),
                         **{
                             k: round(mean(float(r[k]) for r in subset), 6)
-                            for k in FIELDS
+                            for k in fields
                         },
                         payload_efficiency_pct=round(pooled, 6),
                     )
                 )
             for arm in arms:
-                if arm == "net":
+                if arm == candidate:
                     continue
-                for k in FIELDS:
+                for k in fields:
                     diff = [
                         round(float(v[k]) - float(index[arm][key][k]), 6)
-                        for key, v in index["net"].items()
+                        for key, v in index[candidate].items()
                     ]
                     deltas.append(
                         {
                             "scene": scene,
                             "period_ms": p,
-                            "arm": "net",
+                            "arm": candidate,
                             "baseline": arm,
                             "metric": k,
                             "delta": round(mean(diff), 6),

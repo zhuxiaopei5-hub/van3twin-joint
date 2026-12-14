@@ -29,7 +29,10 @@ def build(
     forecast=False,
     proactive=False,
     net_gain=False,
+    refill=False,
 ):
+    if refill:
+        net_gain = True
     if net_gain:
         proactive = True
     if proactive:
@@ -67,6 +70,8 @@ def build(
         root = ROOT / "proactive"
     if net_gain:
         root = ROOT / "net_gain"
+    if refill:
+        root = ROOT / "refill"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -202,6 +207,10 @@ def build(
                 from net_gain.build import adapt as net_policy
 
                 src = net_policy(src, replace)
+            if refill:
+                from refill.build import adapt as allow_refill
+
+                src = allow_refill(src, replace)
             if bounded:
                 from continuous.build_stream import add_bound
 
