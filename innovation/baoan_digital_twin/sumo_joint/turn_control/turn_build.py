@@ -28,7 +28,10 @@ def build(
     service=False,
     forecast=False,
     proactive=False,
+    net_gain=False,
 ):
+    if net_gain:
+        proactive = True
     if proactive:
         assert not forecast
         service = True
@@ -62,6 +65,8 @@ def build(
         root = ROOT / "forecast"
     if proactive:
         root = ROOT / "proactive"
+    if net_gain:
+        root = ROOT / "net_gain"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -193,6 +198,10 @@ def build(
                 from proactive.build import adapt as match_inputs
 
                 src, intent = match_inputs(src, intent, replace)
+            if net_gain:
+                from net_gain.build import adapt as net_policy
+
+                src = net_policy(src, replace)
             if bounded:
                 from continuous.build_stream import add_bound
 

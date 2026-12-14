@@ -97,7 +97,7 @@ def job(item, *, period_ms=0, service=None):
         assert period_ms and method in ("COST226495", "RSSI", "DIST", "LINK63")
         exe = ROOT / ("forecast" if service.get("moving") else "service") / "controller"
         if matched:
-            exe = ROOT / "proactive/controller"
+            exe = ROOT / ("net_gain/controller" if service.get("net_gain") else "proactive/controller")
         d = ROOT / sha(exe)[:16] / str(period_ms) / str(seed) / label / service["arm"] / method
     args = [
         f"--run={seed}",

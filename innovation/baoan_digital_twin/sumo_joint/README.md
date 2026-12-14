@@ -1,6 +1,8 @@
 # 深圳宝安六路线 · SUMO 与 VaN3Twin 联合仿真
 
-最新实验见 [动态遮挡下的主动选站与授权调度](turn_control/proactive/README.md)，含同观测回放、实际探测与预测消融。
+最新实验见 [遮挡风险与切换净收益联合决策](turn_control/net_gain/README.md)，含 45 m 验证和宝安六路线同观测对照。
+
+前序实验见 [动态遮挡下的主动选站与授权调度](turn_control/proactive/README.md)，含同观测回放、实际探测与预测消融。
 
 上一轮见 [R5 覆盖对照、六路线队列调度与 R2 动态遮挡联合仿真](turn_control/service/README.md)。
 
