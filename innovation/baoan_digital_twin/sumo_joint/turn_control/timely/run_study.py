@@ -33,9 +33,14 @@ def order(r, d, grants, admissions, *, advance_limit=None):
         released = 1 + (round(t, 5) - 3160) // p
         pending.extend(range(generation, int(released)))
         generation = int(released)
+        frames_per_block = 610
+        if int(r["mode"]) & (1 << 25):
+            from coverage_guard.coding import parity
+
+            frames_per_block = 602 + parity(r["mode"], g["seq"])
         for j in range(int(g["bitmap"]) // 600):
             finish = (
-                t + 12 + (exits[g["seq"]] + (j + 1) * 610) * 0.243734286969 + reserve
+                t + 12 + (exits[g["seq"]] + (j + 1) * frames_per_block) * 0.243734286969 + reserve
             )
             choice = pending[0]
             if scheduled:

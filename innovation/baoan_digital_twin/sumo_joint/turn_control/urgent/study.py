@@ -16,9 +16,9 @@ from turn_build import ROOT
 EXE = ROOT / "urgent/controller"
 
 
-def simulate(job):
+def simulate(job, *, binary=EXE, methods=MODES):
     (case, _, _), p, s, a = job
-    r = one(job, binary=EXE, methods=MODES)
+    r = one(job, binary=binary, methods=methods)
     d = ROOT / r["binary"][:16] / str(p) / str(s) / case["label"] / a / r["method"]
     stop = float(r["deadline_s"])
     events = load(d, "packets.csv")

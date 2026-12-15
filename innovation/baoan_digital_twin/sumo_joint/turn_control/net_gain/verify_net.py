@@ -78,7 +78,9 @@ def check(data, scenes, seeds, arms, methods=METHOD):
             x["skipped"] == x["wait_ms"] == 0
             and x["unserved"] == blocks - x["issued"] / 600
         )
-        assert x["sent_bytes"] == (x["issued"] / 600 * 610 + x["repair_tx"]) * 2208
+        extra = int(row["extra_fec"]) if int(row["mode"]) & (1 << 25) else 0
+        assert extra >= 0
+        assert x["sent_bytes"] == (x["issued"] / 600 * 610 + x["repair_tx"] + extra) * 2208
         assert x["switches"] == row["sites"].count("-")
         assert abs(x["goodput_mbps"] - x["decoded"] * 2176 * 8 / (length * 1000)) < 1e-6
         assert x["eligible"] == (length - 1000) // p + 1 and x["ontime"] <= min(

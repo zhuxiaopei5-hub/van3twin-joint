@@ -34,7 +34,10 @@ def build(
     queue_limits=False,
     recovery=False,
     urgent=False,
+    coverage=False,
 ):
+    if coverage:
+        urgent = True
     if urgent:
         recovery = True
     if recovery:
@@ -92,6 +95,8 @@ def build(
         root = ROOT / "recovery"
     if urgent:
         root = ROOT / "urgent"
+    if coverage:
+        root = ROOT / "coverage_guard"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -255,6 +260,10 @@ def build(
                 from urgent.build import extend as add_urgent
 
                 src = add_urgent(src, replace)
+            if coverage:
+                from coverage_guard.build import extend as add_coverage
+
+                src, link, deadline = add_coverage(src, link, deadline, replace)
             if bounded:
                 from continuous.build_stream import add_bound
 

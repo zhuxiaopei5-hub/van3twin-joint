@@ -92,7 +92,12 @@ def check(row, bends, *, directory=None, source=None):
     bins = load(d, "service.csv")
     totals = [sum(int(b[key]) for b in bins) for key in ["source", "repair", "extra"]]
     assert sum(totals) * 2208 == int(row["sent_bytes"]) and totals[1] == int(row["repair_tx"])
-    assert totals[0] == int(row["issued"]) and totals[2] == 10 * len(issued)
+    extra = 10 * len(issued)
+    if int(row.get("mode", 0)) & (1 << 25):
+        from coverage_guard.coding import parity
+
+        extra += sum((parity(row["mode"], seq) - 8) * int(x["limit"]) for seq, x in limits.items())
+    assert totals[0] == int(row["issued"]) and totals[2] == extra
     assert int(bins[-1]["tick"]) == int(float(row["last_tx_s"]) * 10)
     # Keep outages in the population. Failure of the 1 s service check
     # is a performance result, separate from integrity of the stream.
