@@ -35,7 +35,7 @@ def matched(phase):
     return rows
 
 
-def evaluate(rows):
+def evaluate(rows, candidate="rate", baseline="age"):
     checks = []
     for p, floor, cap in [("150", 30, 9800), ("200", 58, 5100)]:
 
@@ -53,10 +53,10 @@ def evaluate(rows):
             "switches",
             "max_gap_s",
         ):
-            values[field] = score("rate", field) - score("age", field)
+            values[field] = score(candidate, field) - score(baseline, field)
         tests = {
-            "ontime": score("rate", "ontime_pct") >= floor,
-            "delay": score("rate", "p95_ms") <= cap,
+            "ontime": score(candidate, "ontime_pct") >= floor,
+            "delay": score(candidate, "p95_ms") <= cap,
             "paired_ontime": values["ontime_pct"] > 0
             if p == "150"
             else values["ontime_pct"] >= 0,
@@ -77,10 +77,10 @@ def evaluate(rows):
     return checks
 
 
-def validate_audit(phase, rows):
+def validate_audit(phase, rows, reader=None, candidate="rate", baseline="age"):
     ref = {(key(r), r["arm"]): r for r in rows}
-    base = {key(r): int(r["ontime"]) for r in rows if r["arm"] == "age"}
-    stats = read(phase + "_audit")
+    base = {key(r): int(r["ontime"]) for r in rows if r["arm"] == baseline}
+    stats = (reader or read)(phase + "_audit")
     for a in stats:
         r = ref.pop((key(a), a["arm"]))
         assert a["binary"] == r["binary"]
@@ -104,7 +104,7 @@ def validate_audit(phase, rows):
             int(a["fast"]) + int(a["slow"]) + int(a["normal"]) == int(r["grants"]) - 1
         )
         assert 0 <= int(a["shortened"]) <= int(a["fast"])
-        if r["arm"] not in ("instant", "rate"):
+        if r["arm"] not in ("instant", "rate", candidate):
             assert int(a["fast"]) == int(a["slow"]) == 0
         assert float(a["worst_ms"]) >= float(r["p95_ms"])
         assert float(a["issued_mbps"]) >= float(r["goodput_mbps"])
@@ -112,10 +112,12 @@ def validate_audit(phase, rows):
     assert any(
         int(a["shortened"])
         for a in stats
-        if a["arm"] == "rate" and a["period_ms"] == "150"
+        if a["arm"] == candidate and a["period_ms"] == "150"
     )
     assert any(
-        int(a["slow"]) for a in stats if a["arm"] == "rate" and a["period_ms"] == "150"
+        int(a["slow"])
+        for a in stats
+        if a["arm"] == candidate and a["period_ms"] == "150"
     )
 
 

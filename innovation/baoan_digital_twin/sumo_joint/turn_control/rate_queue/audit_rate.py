@@ -35,7 +35,7 @@ def pacing(r):
         word = int(report["bitmap"])
         q = (word >> 29) & 3
         assert q in (0, 1, 2)
-        if r["arm"] not in ("rate", "instant"):
+        if not int(r["mode"]) & (1 << 31):
             assert q == 0
         if q == 2:
             assert p == 150 and not (word >> 24) & 7

@@ -38,7 +38,10 @@ def build(
     due=False,
     age_slack=False,
     rate_queue=False,
+    confidence=False,
 ):
+    if confidence:
+        rate_queue = True
     if rate_queue:
         age_slack = True
     if age_slack:
@@ -112,6 +115,8 @@ def build(
         root = ROOT / "age_slack"
     if rate_queue:
         root = ROOT / "rate_queue"
+    if confidence:
+        root = ROOT / "confidence"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -291,6 +296,10 @@ def build(
                 from rate_queue.build import extend as add_rate
 
                 src = add_rate(src, replace)
+            if confidence:
+                from confidence.build import extend as add_confidence
+
+                src = add_confidence(src, replace)
             if bounded:
                 from continuous.build_stream import add_bound
 

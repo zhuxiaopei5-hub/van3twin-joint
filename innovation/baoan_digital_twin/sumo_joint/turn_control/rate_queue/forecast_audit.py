@@ -10,10 +10,11 @@ from trace_audit import directory, table
 from verify_rate import export, matched
 
 
-def forecasts(tape, cues, tx, high, predict):
+def forecasts(tape, cues, tx, high, predict, robust=False):
     last = [0.0] * 7
     previous = [0.0] * 7
     slope = [0.0] * 7
+    older = [0.0] * 7
     seen = [0] * 7
     clear_time = [0.0] * 7
     old = 0
@@ -30,7 +31,8 @@ def forecasts(tape, cues, tx, high, predict):
             assert stamp <= now
             if stamp > last[n]:
                 adjacent = stamp - last[n] < 0.25
-                slope[n] = power - previous[n] if adjacent else 0.0
+                older[n] = slope[n] if adjacent else 0.0
+                slope[n] = max(-2.0, min(2.0, power - previous[n])) if adjacent else 0.0
                 seen[n] = seen[n] + 1 if adjacent else 1
                 last[n] = stamp
                 previous[n] = power
@@ -52,14 +54,31 @@ def forecasts(tape, cues, tx, high, predict):
         power = previous[n]
         forecast = power + 3 * min(0.3, max(-0.8, slope[n])) if predict else power
         fresh = now - last[n] <= 0.15 and seen[n] >= 2 and last[n] > clear_time[n]
+        if robust:
+            trend = forecast
+            forecast = power
+            if seen[n] >= 3 and now - last[n] <= 0.15 and slope[n] * older[n] > 0:
+                forecast += 1.5 * min(0.3, max(-0.8, (older[n] + slope[n]) / 2))
+            if (
+                high
+                and fresh
+                and forecast < -66
+                and slope[n] < -0.35
+                and older[n] < -0.2
+            ):
+                assert (int(x["bitmap"]) >> 18) & 7 <= 1
+                assert not (int(x["bitmap"]) >> 24) & 7
+        decision = (
+            min(forecast, trend) if robust and high else trend if robust else forecast
+        )
         clear = fresh and not blocked & bit and (not predict or horizon > 0.35)
         fast = (
             clear
-            and forecast >= -65.5
+            and decision >= -65.5
             and power >= -66
             and not (int(x["seq"]) >> 13) & 3
         )
-        slow = high and (not clear or forecast < -67)
+        slow = high and (not clear or decision < -67)
         assert q == (1 if fast else 2 if slow else 0), (i, n, q, power, forecast)
         yield i, n, q, power, forecast
 
@@ -80,7 +99,14 @@ def inspect(r):
         if x["event"] == "PC5_TX" and x["kind"] == "3"
     }
     predictions = list(
-        forecasts(tape, cues, tx, r["period_ms"] == "150", r["arm"] == "rate")
+        forecasts(
+            tape,
+            cues,
+            tx,
+            r["period_ms"] == "150",
+            r["arm"] in ("rate", "conf"),
+            r["arm"] == "conf",
+        )
     )
     # Never use these later observations to score an online decision.
     by_class = [Counter() for _ in range(3)]

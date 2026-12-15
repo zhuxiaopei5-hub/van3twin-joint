@@ -52,6 +52,8 @@ def order(r, d, grants, admissions, *, advance_limit=None):
             spare = p > 12 + 610 * 0.243734286969
             if flags & (1 << 30) and spare and (reports[g["seq"]] >> 24) & 7 == 7:
                 finish -= 150
+            if flags & (1 << 31) and flags & 1 and spare and (reports[g["seq"]] >> 24) & 7 == 3:
+                finish -= 20
             choice = pending[0]
             if scheduled:
                 choice = next((i for i in pending if 4160 + p * i >= finish), choice)
@@ -79,7 +81,9 @@ def order(r, d, grants, admissions, *, advance_limit=None):
                 quality = (reports[g["seq"]] >> 29) & 3
                 work = len(pending) * p
                 if quality == 1 and remaining > 9000 and work <= 6000:
-                    debt_ms = max(debt_ms, 2100)
+                    debt_ms = max(debt_ms, 1800 if flags & 1 and age > 6750 else 2100)
+                if flags & 1 and quality == 1 and work <= 4500 and age <= 4650:
+                    debt_ms = max(debt_ms, 2700)
                 if quality == 2 and work > 4500:
                     debt_ms = 0
             if int(r["mode"]) & 32768 and (len(src) - pending[0] + 1) * p > debt_ms:

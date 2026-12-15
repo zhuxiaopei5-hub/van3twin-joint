@@ -1,6 +1,8 @@
 # 深圳宝安六路线 · SUMO 与 VaN3Twin 联合仿真
 
-最新实验见 [覆盖预测、发送速率与队列联合控制](turn_control/rate_queue/README.md)。
+最新实验见 [覆盖预测置信度、短时回切与排队时延](turn_control/confidence/README.md)。
+
+前序实验见 [覆盖预测、发送速率与队列联合控制](turn_control/rate_queue/README.md)。
 
 前序实验见 [队首等待年龄、剩余交付时间与 R3 长时延](turn_control/age_slack/README.md)。
 

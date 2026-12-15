@@ -1,0 +1,19 @@
+development,period_ms,ontime_pct,p95_ms,goodput_mbps,repair_tx,switches,max_gap_s,failed,passed
+first,150,-0.236694,-205.1655,0.327793,27.3,0.0,-0.003367,paired_ontime repair,0
+first,200,-0.801629,51.0875,-0.063379,242.8,0.0,-0.001941,paired_ontime paired_delay goodput repair,0
+gate,150,0.300325,-122.3283,0.327793,130.4,0.0,-0.018995,repair,0
+gate,200,-0.62163,8.3955,0.172357,-138.2,0.0,0.027417,paired_ontime paired_delay gap,0
+burst,150,0.368875,51.2729,0.039122,-11.6,0.0,-0.000254,paired_delay,0
+burst,200,-0.699588,61.3743,-0.063379,254.1,0.0,-0.001941,paired_ontime paired_delay goodput repair,0
+safe,150,0.293009,-45.9873,0.163932,-78.3,0.3,-0.004881,switches,0
+safe,200,-0.953741,61.3292,0.097248,-85.7,0.0,-0.011645,paired_ontime paired_delay,0
+pad,150,0.368875,13.5398,0.081375,37.8,0.0,-0.00971,paired_delay repair,0
+pad,200,-0.168955,-24.8462,0.151231,-216.8,0.0,0.044456,paired_ontime gap,0
+edge,200,0.041152,28.519,0.151231,63.6,0.0,-0.053709,paired_delay repair,0
+rise,200,-0.107562,11.9862,0.021126,-198.8,0.0,0.007398,paired_ontime paired_delay gap,0
+weak,200,-0.255569,50.1,-0.021126,-104.3,0.0,0.013555,paired_ontime paired_delay goodput gap,0
+recover,200,-0.189867,-20.0096,-0.021126,-210.7,0.0,0.009902,paired_ontime goodput gap,0
+dwell,200,0.100324,12.338,0.099189,-22.4,0.0,0.000438,paired_delay gap,0
+fade,200,0.0,1.8755,-0.021126,0.6,0.0,-0.001492,paired_delay goodput repair,0
+opening,200,0.041152,34.7947,0.021126,10.0,0.0,-0.003768,paired_delay repair,0
+arrival,200,-0.003842,-16.005,0.026021,-205.0,0.0,-0.002144,paired_ontime,0
