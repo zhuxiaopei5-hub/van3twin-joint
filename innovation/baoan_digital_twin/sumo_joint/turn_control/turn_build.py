@@ -42,7 +42,10 @@ def build(
     loss=False,
     loss_radio=False,
     rolling=False,
+    ceilings=False,
 ):
+    if ceilings:
+        rolling = True
     if rolling:
         loss = True
     if loss_radio:
@@ -130,6 +133,8 @@ def build(
         root = ROOT / ("loss_radio" if loss_radio else "loss")
     if rolling:
         root = ROOT / "rolling"
+    if ceilings:
+        root = ROOT / "ceilings"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -340,6 +345,10 @@ def build(
    e.evidenceLog<<"\\n";
    e.turnLog.open(""",
         )
+    if ceilings:
+        from ceilings.instrument import instrument
+
+        src = instrument(src, replace)
     (root / "turn.cc").write_text(src)
     (root / "deadline.inc").write_text(deadline)
     libs = paths.NS / "build/lib"
