@@ -32,6 +32,9 @@ def order(r, d, grants, admissions, *, advance_limit=None):
     generation = 0
     exits = {x["seq"]: int(x["prefix"]) for x in load(d, "exit.csv")}
     flags = int(r["mode"])
+    joint = int(r.get("revision", 0)) in (3, 4, 5) and flags & 8 and flags & 65536
+    if joint:
+        flags &= ~(262144 | 1)
     if flags & (1 << 30):
         reports = {
             x["seq"]: int(x["bitmap"])
@@ -123,7 +126,12 @@ def order(r, d, grants, admissions, *, advance_limit=None):
                 grant_history.append(t)
                 if flags & 8:
                     if horizon is None:
-                        horizon = Horizon(p, int(r.get("revision", 1)))
+                        if joint and int(r["mode"]) & 1:
+                            from yield_control.yield_policy import AgeQueue
+
+                            horizon = AgeQueue(p, int(r["revision"]))
+                        else:
+                            horizon = Horizon(p, 2 if joint else int(r.get("revision", 1)))
                     choice = horizon.choose(t, nominal[-1], word, j, pending)
                 else:
                     choice = select(

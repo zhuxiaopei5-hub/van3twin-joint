@@ -7,6 +7,7 @@ from collections import Counter
 from itertools import pairwise
 
 from coverage_guard.coding import ADAPT, parity
+from horizon.accounting import no_end
 from trace_audit import directory, table
 from verify_coverage import export, validated
 
@@ -45,8 +46,8 @@ def audit(r, phase):
     for seq in severe:
         a, f = reports[seq]
         assert float(f["rssi"]) <= -68.199
-        if r["arm"] in ("horizon","blind"):
-            assert int(r.get("revision",1))==2
+        if no_end(r):
+            assert int(r.get("revision", 1)) in (2, 3, 4, 5)
             now=float(f["t"])
             prior=max((float(e["time_s"]) for e in packets if e["event"]=="DECODE_DONE" and float(e["time_s"])<now),default=3.16)
             assert now-prior>=.45-1e-7
@@ -70,7 +71,7 @@ def audit(r, phase):
     for k in (8, 32, 64):
         assert tier.count(k) == int(r["tier" + str(k)])
     bins = table(d / "service.csv")
-    radio = r["arm"] in ("horizon", "blind") and "cut_extra" in r
+    radio = no_end(r) and "cut_extra" in r
     cut_source = int(r["cut_source"]) if radio else 0
     cut_extra = int(r["cut_extra"]) if radio else 0
     assert sum(int(x["extra"]) for x in bins) + cut_extra == sum(tier) + 2 * len(tier)

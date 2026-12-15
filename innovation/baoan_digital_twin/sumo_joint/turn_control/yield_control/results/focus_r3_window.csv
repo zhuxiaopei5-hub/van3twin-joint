@@ -1,0 +1,9 @@
+run,arm,batches,multiple_blocks,full_batches,ordered
+705,horizon,5,0,0,829
+706,horizon,4,0,0,559
+705,queue,5,0,0,829
+706,queue,4,0,0,559
+705,repair,11,8,9,3419
+706,repair,7,3,3,1398
+705,joint_yield,11,8,9,3419
+706,joint_yield,7,3,3,1398

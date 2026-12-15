@@ -1,0 +1,9 @@
+case,arm,metric,capacity,candidate,passed
+R4,horizon,ontime_pct,26.555556,29.777777,1
+R4,repair,ontime_pct,26.555556,29.444444,1
+R4,queue,ontime_pct,26.555556,25.888889,0
+R4,joint_yield,ontime_pct,26.555556,26.888889,1
+R6,horizon,p95_ms,9139.4575,9199.696,0
+R6,repair,p95_ms,9139.4575,9114.2425,1
+R6,queue,p95_ms,9139.4575,8801.401,1
+R6,joint_yield,p95_ms,9139.4575,8804.143,1

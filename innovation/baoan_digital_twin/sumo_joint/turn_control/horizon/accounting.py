@@ -3,6 +3,13 @@
 from coverage_guard.coding import parity
 
 
+def no_end(row):
+    return row["arm"] in ("blind", "horizon") or (
+        int(row.get("revision", 0)) in (3, 4, 5)
+        and row["arm"] in ("repair", "queue", "joint_yield")
+    )
+
+
 def reconcile(row, totals, extra, issued, limits, end):
     source = int(row["issued"]) - totals[0]
     overhead = extra - totals[2]

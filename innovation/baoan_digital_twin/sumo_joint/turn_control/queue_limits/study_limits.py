@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from statistics import mean
 
 from continuous.stream_audit import load
+from horizon.accounting import no_end
 from run_net import run
 from run_study import inputs, order
 from summary import save
@@ -44,7 +45,7 @@ def replay(r, d, grants, admissions):
     # Horizon uses bit 16 of the mode word for the radio intervention.
     # Other families use it for LimitAdvance. The 3 s arrears check below
     # is shared by both families.
-    horizon_radio = r["arm"] in ("blind", "horizon") and int(r["mode"]) & 16
+    horizon_radio = no_end(r) and int(r["mode"]) & 16
     bounded = bool(int(r["mode"]) & 65536) and not horizon_radio
     src = order(r, d, grants, admissions, advance_limit=cap if bounded else None)
     eligible = (round(float(r["deadline_s"]) * 1000) - 4160) // p + 1

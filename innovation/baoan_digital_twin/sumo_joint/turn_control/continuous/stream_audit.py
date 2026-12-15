@@ -5,6 +5,7 @@ from collections import Counter
 from math import ceil
 from statistics import median
 
+from horizon.accounting import no_end
 from turn_build import ROOT
 
 
@@ -97,7 +98,7 @@ def check(row, bends, *, directory=None, source=None):
         from coverage_guard.coding import parity
 
         extra += sum((parity(row["mode"], seq) - 8) * int(x["limit"]) for seq, x in limits.items())
-    if "cut_source" in row and row["arm"] in ("horizon", "blind"):
+    if "cut_source" in row and no_end(row):
         from horizon.accounting import reconcile
 
         reconcile(row, totals, extra, issued, limits, end)

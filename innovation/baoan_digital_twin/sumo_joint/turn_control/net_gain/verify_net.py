@@ -4,6 +4,8 @@ import csv
 from pathlib import Path
 from statistics import mean
 
+from horizon.accounting import no_end
+
 OUT = Path(__file__).resolve().parent / "results"
 ROADS = [f"R{i}" for i in range(1, 7)]
 METHOD = {
@@ -81,7 +83,7 @@ def check(data, scenes, seeds, arms, methods=METHOD, *, periods=(150, 200)):
         extra = int(row["extra_fec"]) if int(row["mode"]) & (1 << 25) else 0
         assert extra >= 0
         truncated = 0
-        if a in ("horizon", "blind") and "cut_source" in row:
+        if no_end(row) and "cut_source" in row:
             from horizon.accounting import validate
 
             truncated = validate(row)

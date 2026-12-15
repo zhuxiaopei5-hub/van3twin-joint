@@ -141,7 +141,9 @@ def build(
         root = ROOT / "ceilings"
     if capacity:
         root = ROOT / "capacity"
-    if horizon:
+    if horizon in (3, 4, 5):
+        root = ROOT / ("yield_control" if horizon == 3 else f"yield_v{horizon-2}")
+    elif horizon:
         root = ROOT / ("horizon2" if horizon == 2 else "horizon")
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
@@ -349,7 +351,11 @@ def build(
             if horizon:
                 from horizon.build import extend as add_horizon
 
-                src, deadline, link = add_horizon(src, deadline, link, replace, horizon)
+                src, deadline, link = add_horizon(src, deadline, link, replace, min(2, horizon))
+                if horizon in (3, 4, 5):
+                    from yield_control.build import extend as add_yield
+
+                    src, deadline = add_yield(src, deadline, replace, horizon - 2)
             (root / "stream.inc").write_text((HERE / "continuous/stream.inc").read_text())
         (root / "intent.inc").write_text(intent + link)
         src = replace(
