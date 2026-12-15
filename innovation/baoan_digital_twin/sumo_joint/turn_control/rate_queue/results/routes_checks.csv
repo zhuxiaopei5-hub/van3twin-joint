@@ -1,0 +1,3 @@
+period_ms,ontime_pct,p95_ms,goodput_mbps,repair_tx,switches,max_gap_s,failed,passed
+150,4.132762,-136.6948,0.883914,-245.733333,0.133333,-0.03492,switches,0
+200,0.346511,11.109233,0.004771,22.766667,0.0,-0.014882,paired_delay repair,0

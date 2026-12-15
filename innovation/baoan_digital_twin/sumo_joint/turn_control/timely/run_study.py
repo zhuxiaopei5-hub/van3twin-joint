@@ -75,6 +75,13 @@ def order(r, d, grants, admissions, *, advance_limit=None):
                 else:
                     allowance = 10500 if remaining > 24000 else 8500
                     debt_ms = max(0, min(1500, (allowance - len(pending) * p) // 3))
+            if flags & (1 << 31) and not spare:
+                quality = (reports[g["seq"]] >> 29) & 3
+                work = len(pending) * p
+                if quality == 1 and remaining > 9000 and work <= 6000:
+                    debt_ms = max(debt_ms, 2100)
+                if quality == 2 and work > 4500:
+                    debt_ms = 0
             if int(r["mode"]) & 32768 and (len(src) - pending[0] + 1) * p > debt_ms:
                 choice = pending[0]
             x = admissions[len(src)]
