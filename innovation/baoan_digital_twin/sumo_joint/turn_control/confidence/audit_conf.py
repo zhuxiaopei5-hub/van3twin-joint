@@ -10,15 +10,20 @@ from verify_due import key
 
 
 def run(phase):
+    audit_phase(phase, matched, export, fifo_ids=True)
+
+
+def audit_phase(phase, load_rows, save, *, fifo_ids=False):
     out = []
     baseline = {}
     fifo = []
-    for r in sorted(matched(phase), key=lambda x: x["arm"] != "rate"):
+    for r in sorted(load_rows(phase), key=lambda x: x["arm"] != "rate"):
         states, worst = count(r, phase)
         if r["arm"] == "rate":
             baseline[key(r)] = states
         if (
-            phase == "routes"
+            fifo_ids
+            and phase == "routes"
             and r["period_ms"] == "150"
             and r["arm"] in ("control", "rssi", "dist")
         ):
@@ -51,11 +56,16 @@ def run(phase):
             }
         )
     if fifo:
-        export(phase + "_fifo", fifo, True)
-    export(phase + "_audit", out, True)
-    export(
+        save(phase + "_fifo", fifo, True)
+    save(phase + "_audit", out, True)
+    save(
         phase + "_forecast",
-        [a for r in matched(phase) if r["arm"] in ("rate", "conf") for a in inspect(r)],
+        [
+            a
+            for r in load_rows(phase)
+            if r["arm"] in ("rate", "conf")
+            for a in inspect(r)
+        ],
         True,
     )
     print(phase, len(out), "traces reconciled")

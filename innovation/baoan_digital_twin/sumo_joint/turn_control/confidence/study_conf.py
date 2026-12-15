@@ -20,7 +20,13 @@ def batch(phase):
 
         if gate() != sha(EXE):
             raise ValueError("Revalidate this executable first")
-    scenes, seeds, arms = STAGES[phase]
+    run_batch(phase, STAGES, ARMS, OUT, EXE)
+
+
+def run_batch(phase, stages, methods, out, exe):
+    if not __debug__:
+        raise RuntimeError("Enable assertions for trace verification")
+    scenes, seeds, arms = stages[phase]
     jobs = [
         (scene, p, s) for scene in inputs(scenes) for p in (150, 200) for s in seeds
     ]
@@ -35,9 +41,9 @@ def batch(phase):
             [(i, p, s, "control") for i, p, s in jobs],
             [(i, p, s, a) for i, p, s in jobs for a in arms[1:]],
         ):
-            rows.extend(pool.map(partial(trial, binary=EXE, methods=ARMS), tasks))
-    OUT.mkdir(exist_ok=True)
-    save(OUT / (phase + ".csv"), rows)
+            rows.extend(pool.map(partial(trial, binary=exe, methods=methods), tasks))
+    out.mkdir(exist_ok=True)
+    save(out / (phase + ".csv"), rows)
 
 
 if __name__ == "__main__":

@@ -39,7 +39,13 @@ def build(
     age_slack=False,
     rate_queue=False,
     confidence=False,
+    loss=False,
+    loss_radio=False,
 ):
+    if loss_radio:
+        loss = True
+    if loss:
+        confidence = True
     if confidence:
         rate_queue = True
     if rate_queue:
@@ -117,6 +123,8 @@ def build(
         root = ROOT / "rate_queue"
     if confidence:
         root = ROOT / "confidence"
+    if loss:
+        root = ROOT / ("loss_radio" if loss_radio else "loss")
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -300,6 +308,14 @@ def build(
                 from confidence.build import extend as add_confidence
 
                 src = add_confidence(src, replace)
+            if loss:
+                from loss.build import extend as add_loss
+
+                src = add_loss(src, replace)
+            if loss_radio:
+                from loss.radio_build import extend as add_radio
+
+                src, deadline = add_radio(src, deadline, replace)
             if bounded:
                 from continuous.build_stream import add_bound
 

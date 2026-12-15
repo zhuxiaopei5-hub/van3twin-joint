@@ -118,6 +118,10 @@ def job(item, *, period_ms=0, service=None):
             exe = ROOT / "rate_queue/controller"
         if service.get("confidence"):
             exe = ROOT / "confidence/controller"
+        if service.get("loss"):
+            exe = ROOT / "loss/controller"
+        if service.get("loss_radio"):
+            exe = ROOT / "loss_radio/controller"
         d = ROOT / sha(exe)[:16] / str(period_ms) / str(seed) / label / service["arm"] / method
     args = [
         f"--run={seed}",

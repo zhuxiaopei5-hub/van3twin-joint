@@ -104,7 +104,7 @@ def validate_audit(phase, rows, reader=None, candidate="rate", baseline="age"):
             int(a["fast"]) + int(a["slow"]) + int(a["normal"]) == int(r["grants"]) - 1
         )
         assert 0 <= int(a["shortened"]) <= int(a["fast"])
-        if r["arm"] not in ("instant", "rate", candidate):
+        if not int(r["mode"]) & (1 << 31):
             assert int(a["fast"]) == int(a["slow"]) == 0
         assert float(a["worst_ms"]) >= float(r["p95_ms"])
         assert float(a["issued_mbps"]) >= float(r["goodput_mbps"])

@@ -53,6 +53,8 @@ def run(
         "age_slack": binary == ROOT / "age_slack/controller",
         "rate_queue": binary == ROOT / "rate_queue/controller",
         "confidence": binary == ROOT / "confidence/controller",
+        "loss": binary == ROOT / "loss/controller",
+        "loss_radio": binary == ROOT / "loss_radio/controller",
         "cue": cue,
         "tape": poll_reference if a == "control" else control / "common.txt",
         "net_gain": True,
