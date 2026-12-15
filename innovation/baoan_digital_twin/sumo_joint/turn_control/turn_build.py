@@ -43,10 +43,11 @@ def build(
     loss_radio=False,
     rolling=False,
     ceilings=False,
+    capacity=False,
 ):
     if ceilings:
         rolling = True
-    if rolling:
+    if rolling or capacity:
         loss = True
     if loss_radio:
         loss = True
@@ -135,6 +136,8 @@ def build(
         root = ROOT / "rolling"
     if ceilings:
         root = ROOT / "ceilings"
+    if capacity:
+        root = ROOT / "capacity"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -322,6 +325,10 @@ def build(
                 from loss.build import extend as add_loss
 
                 src = add_loss(src, replace)
+            if capacity:
+                from capacity.build import extend as add_capacity
+
+                src = add_capacity(src, replace)
             if rolling:
                 from rolling.build import extend as add_rolling
 

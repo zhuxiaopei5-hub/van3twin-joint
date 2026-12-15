@@ -56,6 +56,7 @@ def run(
         "loss": binary == ROOT / "loss/controller",
         "loss_radio": binary == ROOT / "loss_radio/controller",
         "rolling": binary == ROOT / "rolling/controller",
+        "capacity": binary == ROOT / "capacity/controller",
         "cue": cue,
         "tape": poll_reference if a == "control" else control / "common.txt",
         "net_gain": True,

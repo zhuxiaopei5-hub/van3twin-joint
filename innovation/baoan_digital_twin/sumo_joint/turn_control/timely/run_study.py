@@ -26,6 +26,7 @@ def order(r, d, grants, admissions, *, advance_limit=None):
     reserve = 169.949926 if int(r["mode"]) & 16384 else 0
     src = []
     nominal = []
+    grant_history = []
     pending = []
     generation = 0
     exits = {x["seq"]: int(x["prefix"]) for x in load(d, "exit.csv")}
@@ -111,6 +112,16 @@ def order(r, d, grants, admissions, *, advance_limit=None):
                     choice = pending[0]
             if int(r["mode"]) & 32768 and (len(src) - pending[0] + 1) * p > debt_ms:
                 choice = pending[0]
+            if loss_aware and flags & 16 and not flags & 262144:
+                from capacity.capacity_model import predict, select
+
+                if not j:
+                    slow = len(src) >= 10 and t - grant_history[-10] > 2100
+                    service_rate = predict(p, word, slow)
+                grant_history.append(t)
+                choice = select(
+                    p, t, nominal[-1], word, j, len(src), pending, service_rate, stop
+                )
             x = admissions[len(src)]
             assert int(x["transport"]) == len(src) and int(x["released"]) == released
             assert (
