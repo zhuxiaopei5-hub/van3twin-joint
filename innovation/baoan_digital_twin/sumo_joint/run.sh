@@ -39,6 +39,38 @@ case "${1:-check}" in
     joint) joint ;;
     audit) audit ;;
     all) mobility; "$py" scripts/channels.py; radar; joint ;;
+    due-check|due-focus|due-routes|due-study|due-report|due-prior)
+        dir=turn_control/due
+        export PYTHONPATH="$here/turn_control/coverage_guard:$here/turn_control/urgent:$here/turn_control/recovery:$here/turn_control/queue_limits:$here/turn_control/timely:$here/turn_control/net_gain:$here/turn_control:$here/turn_control/service:$here/turn_control/continuous/blockage:$PYTHONPATH"
+        if [[ "$1" == due-check ]]; then
+            "$py" "$dir/test_due.py"
+            "$py" "$dir/verify_due.py"
+            "$py" "$dir/verify_evidence.py"
+            exit 0
+        fi
+        if [[ "$1" == due-prior ]]; then
+            "$py" "$dir/prior_bound.py"
+            "$py" "$dir/audit_due.py" prior
+            "$py" "$dir/replay_due.py" prior
+            exit 0
+        fi
+        if [[ "$1" == due-focus || "$1" == due-study ]]; then
+            "$py" -c 'from turn_build import build; build(due=True)'
+            "$py" "$dir/study_due.py" focus
+            "$py" "$dir/audit_due.py" focus
+            "$py" "$dir/replay_due.py" focus
+            "$py" "$dir/verify_due.py" --gate
+            if [[ "$1" == due-focus ]]; then exit 0; fi
+        fi
+        if [[ "$1" != due-report ]]; then
+            "$py" "$dir/study_due.py" routes
+            "$py" "$dir/audit_due.py" routes
+            "$py" "$dir/replay_due.py" routes
+        fi
+        "$py" "$dir/verify_due.py" --write
+        "$py" "$dir/verify_evidence.py" --write
+        "$py" "$dir/plot_due.py"
+        ;;
     coverage-check|coverage-focus|coverage-routes|coverage-study|coverage-report)
         dir=turn_control/coverage_guard
         export PYTHONPATH="$here/turn_control/urgent:$here/turn_control/recovery:$here/turn_control/queue_limits:$here/turn_control/timely:$here/turn_control/net_gain:$here/turn_control:$here/turn_control/service:$here/turn_control/continuous/blockage:$PYTHONPATH"
@@ -344,5 +376,5 @@ case "${1:-check}" in
     turn-check) "$py" turn_control/analyze.py ;;
     gui) [[ "${2:-6}" =~ ^[1-6]$ ]] || exit 2
          exec sumo-gui -c "network/R${2:-6}.sumocfg" --start ;;
-    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|proactive-inputs|proactive-focus|proactive-study|proactive-check|proactive-report|coverage-check|coverage-focus|coverage-routes|coverage-study|coverage-report|urgent-check|urgent-focus|urgent-routes|urgent-study|urgent-report|recovery-check|recovery-focus|recovery-routes|recovery-study|recovery-report|limits-check|limits-focus|limits-routes|limits-report|limits-study|timely-inputs|timely-focus|timely-routes|timely-study|timely-check|timely-replay|timely-report|refill-check|refill-diagnose|refill-focus|refill-routes|refill-study|refill-report|net-diagnose|net-check|net-focus|net-trace|net-routes|net-study|net-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
+    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|proactive-inputs|proactive-focus|proactive-study|proactive-check|proactive-report|due-check|due-focus|due-routes|due-study|due-report|due-prior|coverage-check|coverage-focus|coverage-routes|coverage-study|coverage-report|urgent-check|urgent-focus|urgent-routes|urgent-study|urgent-report|recovery-check|recovery-focus|recovery-routes|recovery-study|recovery-report|limits-check|limits-focus|limits-routes|limits-report|limits-study|timely-inputs|timely-focus|timely-routes|timely-study|timely-check|timely-replay|timely-report|refill-check|refill-diagnose|refill-focus|refill-routes|refill-study|refill-report|net-diagnose|net-check|net-focus|net-trace|net-routes|net-study|net-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
 esac

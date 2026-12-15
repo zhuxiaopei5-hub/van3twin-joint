@@ -49,6 +49,7 @@ def run(
         "recovery": binary == ROOT / "recovery/controller",
         "urgent": binary == ROOT / "urgent/controller",
         "coverage": binary == ROOT / "coverage_guard/controller",
+        "due": binary == ROOT / "due/controller",
         "cue": cue,
         "tape": poll_reference if a == "control" else control / "common.txt",
         "net_gain": True,

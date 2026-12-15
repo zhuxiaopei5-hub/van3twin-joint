@@ -49,7 +49,13 @@ def order(r, d, grants, admissions, *, advance_limit=None):
                 cap = advance_limit(g, len(src), generation)
                 if (choice - len(src)) * p > cap:
                     choice = pending[0]
-            if int(r["mode"]) & 32768 and (len(src) - pending[0] + 1) * p > 1000:
+            debt_ms = 1000
+            if int(r["mode"]) & (1 << 26):
+                debt_ms = 1500
+                if int(r["mode"]) & (1 << 27):
+                    backlog_ms = len(pending) * p
+                    debt_ms = min(1500, max(p, (9000 - backlog_ms) // 3))
+            if int(r["mode"]) & 32768 and (len(src) - pending[0] + 1) * p > debt_ms:
                 choice = pending[0]
             x = admissions[len(src)]
             assert int(x["transport"]) == len(src) and int(x["released"]) == released

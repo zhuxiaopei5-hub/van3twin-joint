@@ -44,12 +44,15 @@ def export(name, rows, write):
 
 def validated(phase):
     scenes, seeds, arms = STAGES[phase]
-    rows = read(phase)
+    return validate_runs(read(phase), scenes, seeds, arms, MODES)
+
+
+def validate_runs(rows, scenes, seeds, arms, methods):
     assert len({r["binary"] for r in rows}) == 1
     primary = [r for r in rows if r["case"] in scenes]
     prev = [r for r in rows if r["case"].endswith("_old")]
     assert len(primary) + len(prev) == len(rows)
-    check(primary, scenes, seeds, arms, methods=MODES)
+    check(primary, scenes, seeds, arms, methods=methods)
     check(prev, [s + "_old" for s in scenes], seeds, ["control"], methods=OLD)
     common = {}
     for r in rows:
@@ -77,7 +80,7 @@ def validated(phase):
         a, b, c = [int(r["tier" + str(v)]) for v in [8, 32, 64]]
         assert min(a, b, c) >= 0 and 600 * (a + b + c) == int(r["issued"])
         assert int(r["extra_fec"]) == 24 * b + 56 * c
-        if r["arm"] not in ("joint", "coded"):
+        if not int(r["mode"]) & (1 << 25):
             assert b + c == 0
         total = int(r["repair_tx"]) + 8 * a + 32 * b + 64 * c
         assert total == int(r["total_fec_repairs"])
@@ -102,7 +105,7 @@ def audit_rows(phase, primary):
             <= int(x["urgent_frames"])
             <= min(int(x["repair"]), 320 * int(x["urgent_batches"]))
         )
-        if r["arm"] not in ("joint", "coded"):
+        if not int(r["mode"]) & (1 << 25):
             assert int(x["urgent_batches"]) == 0
         assert x["phase"] == phase and 600 * int(x["issued"]) == int(r["issued"])
         assert int(x["repair"]) == int(r["repair_tx"])

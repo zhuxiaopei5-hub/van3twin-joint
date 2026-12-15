@@ -15,8 +15,8 @@ from turn_build import ROOT
 EXE = ROOT / "coverage_guard/controller"
 
 
-def trial(job):
-    r = simulate(job, binary=EXE, methods=MODES)
+def trial(job, *, binary=EXE, methods=MODES):
+    r = simulate(job, binary=binary, methods=methods)
     d = (
         ROOT
         / r["binary"][:16]
