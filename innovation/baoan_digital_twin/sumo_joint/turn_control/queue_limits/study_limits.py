@@ -30,7 +30,7 @@ def replay(r, d, grants, admissions):
         limit = 1000
         quality = (word >> 24) & 7
         if (
-            r["arm"] == "adaptive"
+            int(r["mode"]) & 131072
             and not (word >> 22) & 3
             and 1000 < (total - serial) * p <= 4000
         ):
@@ -41,7 +41,7 @@ def replay(r, d, grants, admissions):
         windows.append(limit)
         return limit
 
-    bounded = r["arm"] in ("symmetric", "adaptive")
+    bounded = bool(int(r["mode"]) & 65536)
     src = order(r, d, grants, admissions, advance_limit=cap if bounded else None)
     eligible = (round(float(r["deadline_s"]) * 1000) - 4160) // p + 1
     drift = [(i - j) * p for j, i in enumerate(src)]

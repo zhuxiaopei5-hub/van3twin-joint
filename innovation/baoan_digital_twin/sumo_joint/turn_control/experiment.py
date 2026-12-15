@@ -104,6 +104,8 @@ def job(item, *, period_ms=0, service=None):
             exe = ROOT / "timely/controller"
         if service.get("queue_limits"):
             exe = ROOT / "queue_limits/controller"
+        if service.get("recovery"):
+            exe = ROOT / "recovery/controller"
         d = ROOT / sha(exe)[:16] / str(period_ms) / str(seed) / label / service["arm"] / method
     args = [
         f"--run={seed}",

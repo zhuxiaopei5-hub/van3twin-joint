@@ -30,7 +30,9 @@ ARMS = {
 BINARY = ROOT / "net_gain/controller"
 
 
-def run(args, *, binary=BINARY, arms=ARMS, refill=False, ordering=None):
+def run(
+    args, *, binary=BINARY, arms=ARMS, refill=False, ordering=None, poll_reference=None
+):
     (case, inp, path), p, s, a = args
     m, mode = arms[a]
     folder = ROOT / sha(binary)[:16] / str(p) / str(s) / case["label"]
@@ -43,9 +45,10 @@ def run(args, *, binary=BINARY, arms=ARMS, refill=False, ordering=None):
         "wide": 0,
         "wait": 0,
         "mode": mode,
-        "live": 0,
+        "live": int(poll_reference is not None and a == "control"),
+        "recovery": binary == ROOT / "recovery/controller",
         "cue": cue,
-        "tape": None if a == "control" else control / "common.txt",
+        "tape": poll_reference if a == "control" else control / "common.txt",
         "net_gain": True,
         "refill": refill,
         "timely": ordering is not None,

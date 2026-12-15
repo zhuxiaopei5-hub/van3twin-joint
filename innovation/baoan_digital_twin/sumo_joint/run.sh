@@ -39,6 +39,29 @@ case "${1:-check}" in
     joint) joint ;;
     audit) audit ;;
     all) mobility; "$py" scripts/channels.py; radar; joint ;;
+    recovery-check|recovery-focus|recovery-routes|recovery-report|recovery-study)
+        dir=turn_control/recovery
+        export PYTHONPATH="$here/turn_control/queue_limits:$here/turn_control/timely:$here/turn_control/net_gain:$here/turn_control:$here/turn_control/service:$here/turn_control/continuous/blockage:$PYTHONPATH"
+        if [[ "$1" == recovery-check ]]; then
+            "$py" "$dir/test_recovery.py"
+            "$py" "$dir/verify_recovery.py"
+            exit 0
+        fi
+        if [[ "$1" == recovery-focus || "$1" == recovery-study ]]; then
+            "$py" -c 'from turn_build import build; build(recovery=True)'
+            "$py" "$dir/study_recovery.py" pilot
+            "$py" "$dir/study_recovery.py" validation
+            "$py" "$dir/verify_recovery.py" --gate
+            if [[ "$1" == recovery-focus ]]; then exit 0; fi
+        fi
+        if [[ "$1" != recovery-report ]]; then
+            "$py" "$dir/study_recovery.py" ablation
+            "$py" "$dir/study_recovery.py" routes
+            "$py" "$dir/diagnose.py"
+        fi
+        "$py" "$dir/verify_recovery.py" --write
+        "$py" "$dir/plot_recovery.py"
+        ;;
     limits-check|limits-focus|limits-routes|limits-report|limits-study)
         dir=turn_control/queue_limits
         export PYTHONPATH="$here/turn_control/timely:$here/turn_control/net_gain:$here/turn_control:$here/turn_control/service:$here/turn_control/continuous/blockage:$PYTHONPATH"
@@ -272,5 +295,5 @@ case "${1:-check}" in
     turn-check) "$py" turn_control/analyze.py ;;
     gui) [[ "${2:-6}" =~ ^[1-6]$ ]] || exit 2
          exec sumo-gui -c "network/R${2:-6}.sumocfg" --start ;;
-    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|proactive-inputs|proactive-focus|proactive-study|proactive-check|proactive-report|limits-check|limits-focus|limits-routes|limits-report|limits-study|timely-inputs|timely-focus|timely-routes|timely-study|timely-check|timely-replay|timely-report|refill-check|refill-diagnose|refill-focus|refill-routes|refill-study|refill-report|net-diagnose|net-check|net-focus|net-trace|net-routes|net-study|net-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
+    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|proactive-inputs|proactive-focus|proactive-study|proactive-check|proactive-report|recovery-check|recovery-focus|recovery-routes|recovery-study|recovery-report|limits-check|limits-focus|limits-routes|limits-report|limits-study|timely-inputs|timely-focus|timely-routes|timely-study|timely-check|timely-replay|timely-report|refill-check|refill-diagnose|refill-focus|refill-routes|refill-study|refill-report|net-diagnose|net-check|net-focus|net-trace|net-routes|net-study|net-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
 esac

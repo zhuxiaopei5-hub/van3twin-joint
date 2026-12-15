@@ -32,7 +32,10 @@ def build(
     refill=False,
     timely=False,
     queue_limits=False,
+    recovery=False,
 ):
+    if recovery:
+        queue_limits = True
     if queue_limits:
         timely = True
     if timely:
@@ -82,6 +85,8 @@ def build(
         root = ROOT / "timely"
     if queue_limits:
         root = ROOT / "queue_limits"
+    if recovery:
+        root = ROOT / "recovery"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -237,6 +242,10 @@ def build(
                 from queue_limits.build import extend as limit_queue
 
                 src = limit_queue(src, replace)
+            if recovery:
+                from recovery.build import extend as add_recovery
+
+                src = add_recovery(src, replace)
             if bounded:
                 from continuous.build_stream import add_bound
 
