@@ -36,7 +36,10 @@ def build(
     urgent=False,
     coverage=False,
     due=False,
+    age_slack=False,
 ):
+    if age_slack:
+        due = True
     if due:
         coverage = True
     if coverage:
@@ -102,6 +105,8 @@ def build(
         root = ROOT / "coverage_guard"
     if due:
         root = ROOT / "due"
+    if age_slack:
+        root = ROOT / "age_slack"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -273,6 +278,10 @@ def build(
                 from due.build import extend as add_due
 
                 src = add_due(src, replace)
+            if age_slack:
+                from age_slack.build import extend as add_age
+
+                src = add_age(src, replace)
             if bounded:
                 from continuous.build_stream import add_bound
 

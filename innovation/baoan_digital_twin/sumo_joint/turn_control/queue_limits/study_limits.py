@@ -53,7 +53,10 @@ def replay(r, d, grants, admissions):
         over_one=sum(x > 1000 for x in drift),
         unissued_eligible=eligible - sum(i < eligible for i in src),
     )
-    assert -min(drift) <= (1500 if int(r["mode"]) & (1 << 26) else 1000)
+    behind = 1500 if int(r["mode"]) & (1 << 26) else 1000
+    if int(r["mode"]) & (1 << 29):
+        behind = 3000
+    assert -min(drift) <= behind
     if bounded:
         assert len(windows) == len(src) and all(x <= y for x, y in zip(drift, windows))
     return src

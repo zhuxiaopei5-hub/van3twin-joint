@@ -28,6 +28,13 @@ def order(r, d, grants, admissions, *, advance_limit=None):
     pending = []
     generation = 0
     exits = {x["seq"]: int(x["prefix"]) for x in load(d, "exit.csv")}
+    flags = int(r["mode"])
+    if flags & (1 << 30):
+        reports = {
+            x["seq"]: int(x["bitmap"])
+            for x in load(d, "packets.csv")
+            if x["event"] == "PC5_RX" and x["kind"] == "3"
+        }
     for g in grants:
         t = float(g["time_s"]) * 1000
         released = 1 + (round(t, 5) - 3160) // p
@@ -42,6 +49,9 @@ def order(r, d, grants, admissions, *, advance_limit=None):
             finish = (
                 t + 12 + (exits[g["seq"]] + (j + 1) * frames_per_block) * 0.243734286969 + reserve
             )
+            spare = p > 12 + 610 * 0.243734286969
+            if flags & (1 << 30) and spare and (reports[g["seq"]] >> 24) & 7 == 7:
+                finish -= 150
             choice = pending[0]
             if scheduled:
                 choice = next((i for i in pending if 4160 + p * i >= finish), choice)
@@ -55,6 +65,16 @@ def order(r, d, grants, admissions, *, advance_limit=None):
                 if int(r["mode"]) & (1 << 27):
                     backlog_ms = len(pending) * p
                     debt_ms = min(1500, max(p, (9000 - backlog_ms) // 3))
+            if flags & (1 << 28):
+                remaining = float(r["deadline_s"]) * 1000 - t
+                age = finish - 3160 - pending[0] * p
+                if age <= 4500:
+                    debt_ms = 3000 if flags & (1 << 29) else 1500
+                elif spare or remaining <= 9000:
+                    debt_ms = 0
+                else:
+                    allowance = 10500 if remaining > 24000 else 8500
+                    debt_ms = max(0, min(1500, (allowance - len(pending) * p) // 3))
             if int(r["mode"]) & 32768 and (len(src) - pending[0] + 1) * p > debt_ms:
                 choice = pending[0]
             x = admissions[len(src)]

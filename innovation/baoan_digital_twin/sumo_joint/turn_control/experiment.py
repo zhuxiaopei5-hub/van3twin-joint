@@ -112,6 +112,8 @@ def job(item, *, period_ms=0, service=None):
             exe = ROOT / "coverage_guard/controller"
         if service.get("due"):
             exe = ROOT / "due/controller"
+        if service.get("age_slack"):
+            exe = ROOT / "age_slack/controller"
         d = ROOT / sha(exe)[:16] / str(period_ms) / str(seed) / label / service["arm"] / method
     args = [
         f"--run={seed}",

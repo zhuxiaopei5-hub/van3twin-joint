@@ -1,6 +1,8 @@
 # 深圳宝安六路线 · SUMO 与 VaN3Twin 联合仿真
 
-最新实验见 [1 秒业务时限调度与宝安六路线配对实验](turn_control/due/README.md)。
+最新实验见 [队首等待年龄、剩余交付时间与 R3 长时延](turn_control/age_slack/README.md)。
+
+前序实验见 [1 秒业务时限调度与宝安六路线配对实验](turn_control/due/README.md)。
 
 前序实验见 [覆盖边缘的提前发送、自适应冗余与六路线验证](turn_control/coverage_guard/README.md)。
 
