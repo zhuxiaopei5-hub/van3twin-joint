@@ -44,9 +44,14 @@ def audit(r, phase):
     severe = {x["seq"] for x in tx if mode & ADAPT and int(x["bitmap"]) & (1 << 27)}
     for seq in severe:
         a, f = reports[seq]
-        assert (
-            float(r["deadline_s"]) - float(f["t"]) <= 6 and float(f["rssi"]) <= -68.199
-        )
+        assert float(f["rssi"]) <= -68.199
+        if r["arm"] in ("horizon","blind"):
+            assert int(r.get("revision",1))==2
+            now=float(f["t"])
+            prior=max((float(e["time_s"]) for e in packets if e["event"]=="DECODE_DONE" and float(e["time_s"])<now),default=3.16)
+            assert now-prior>=.45-1e-7
+        else:
+            assert float(r["deadline_s"]) - float(f["t"]) <= 6
         assert float(f["t"]) - float(f["probe_time"]) <= 0.3001
     for x in packets:
         if x["event"] == "PROBE_TX":
@@ -65,9 +70,15 @@ def audit(r, phase):
     for k in (8, 32, 64):
         assert tier.count(k) == int(r["tier" + str(k)])
     bins = table(d / "service.csv")
-    assert sum(int(x["extra"]) for x in bins) == sum(tier) + 2 * len(tier)
-    assert sum(int(x["repair"]) for x in bins) == count == int(r["repair_tx"])
-    assert sum(int(x["source"]) for x in bins) == 600 * len(tier) == int(r["issued"])
+    radio = r["arm"] in ("horizon", "blind") and "cut_extra" in r
+    cut_source = int(r["cut_source"]) if radio else 0
+    cut_extra = int(r["cut_extra"]) if radio else 0
+    assert sum(int(x["extra"]) for x in bins) + cut_extra == sum(tier) + 2 * len(tier)
+    assert sum(int(x["repair"]) for x in bins) == int(r["repair_tx"])
+    assert int(r["repair_tx"]) <= count == int(r["repair_frames"])
+    if not radio:
+        assert int(r["repair_tx"]) == count
+    assert sum(int(x["source"]) for x in bins) + cut_source == 600 * len(tier) == int(r["issued"])
     p = int(r["period_ms"])
     admissions = table(d / "admission.csv")
     assert len(admissions) == len(tier) == len({x["source"] for x in admissions})

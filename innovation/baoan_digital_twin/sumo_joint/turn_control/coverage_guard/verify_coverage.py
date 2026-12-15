@@ -84,7 +84,8 @@ def validate_runs(rows, scenes, seeds, arms, methods):
             assert b + c == 0
         total = int(r["repair_tx"]) + 8 * a + 32 * b + 64 * c
         assert total == int(r["total_fec_repairs"])
-        assert int(r["non_payload"]) == total + 2 * (a + b + c)
+        cut = int(r["cut_extra"]) if r["arm"] in ("horizon", "blind") and "cut_extra" in r else 0
+        assert int(r["non_payload"]) + cut == total + 2 * (a + b + c)
         assert 0 < float(r["critical_gap_s"]) <= float(r["max_gap_s"])
         assert (
             0

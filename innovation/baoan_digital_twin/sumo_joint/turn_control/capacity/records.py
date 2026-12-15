@@ -11,13 +11,12 @@ def digest(s):
     return hashlib.sha256(s.encode()).hexdigest()
 
 
-def extract(phase):
-    import window_loss
+def clocks_for(rows, arm):
     from replay_loss import inputs
 
     clocks = []
-    for r in matched(phase):
-        if r["arm"] != "loss":
+    for r in rows:
+        if r["arm"] != arm:
             continue
         root = directory(r)
         assert (
@@ -48,7 +47,13 @@ def extract(phase):
         }
         assert unpack(row, r) == (g, d)
         clocks.append(row)
-    export(phase + "_clocks", clocks, True)
+    return clocks
+
+
+def extract(phase):
+    import window_loss
+
+    export(phase + "_clocks", clocks_for(matched(phase), "loss"), True)
     window_loss.generate(phase, matched, export, "loss", "capacity")
 
 

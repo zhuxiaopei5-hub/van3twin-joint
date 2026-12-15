@@ -27,6 +27,7 @@ def order(r, d, grants, admissions, *, advance_limit=None):
     src = []
     nominal = []
     grant_history = []
+    horizon = None
     pending = []
     generation = 0
     exits = {x["seq"]: int(x["prefix"]) for x in load(d, "exit.csv")}
@@ -114,14 +115,21 @@ def order(r, d, grants, admissions, *, advance_limit=None):
                 choice = pending[0]
             if loss_aware and flags & 16 and not flags & 262144:
                 from capacity.capacity_model import predict, select
+                from horizon.policy import Horizon
 
                 if not j:
                     slow = len(src) >= 10 and t - grant_history[-10] > 2100
                     service_rate = predict(p, word, slow)
                 grant_history.append(t)
-                choice = select(
-                    p, t, nominal[-1], word, j, len(src), pending, service_rate, stop
-                )
+                if flags & 8:
+                    if horizon is None:
+                        horizon = Horizon(p, int(r.get("revision", 1)))
+                    choice = horizon.choose(t, nominal[-1], word, j, pending)
+                else:
+                    choice = select(
+                        p, t, nominal[-1], word, j, len(src), pending, service_rate,
+                        t + 120000 if flags & 65536 else stop,
+                    )
             x = admissions[len(src)]
             assert int(x["transport"]) == len(src) and int(x["released"]) == released
             assert (

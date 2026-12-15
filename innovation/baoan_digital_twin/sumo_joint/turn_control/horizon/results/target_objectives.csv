@@ -1,0 +1,5 @@
+case,arm,metric,capacity,candidate,passed
+R4,matched,ontime_pct,27.333334,28.444444,1
+R6,matched,p95_ms,9384.156,8909.109,1
+R4,horizon,ontime_pct,27.333334,28.444444,1
+R6,horizon,p95_ms,9384.156,8909.109,1

@@ -41,7 +41,8 @@ def trial(job, *, binary=EXE, methods=MODES):
         non_payload=r["repair_tx"] + sum(first) + 2 * len(first),
         total_fec_repairs=r["repair_tx"] + sum(first),
     )
-    assert 2208 * (r["non_payload"] + r["issued"]) == r["sent_bytes"]
+    r["non_payload"] -= r.get("cut_extra", 0)
+    assert 2208 * (r["non_payload"] + r["issued"] - r.get("cut_source", 0)) == r["sent_bytes"]
     events = load(d, "packets.csv")
     dec = (
         [3.16]

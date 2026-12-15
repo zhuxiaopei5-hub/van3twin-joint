@@ -126,6 +126,8 @@ def job(item, *, period_ms=0, service=None):
             exe = ROOT / "rolling/controller"
         if service.get("capacity"):
             exe = ROOT / "capacity/controller"
+        if service.get("horizon"):
+            exe = ROOT / ("horizon2/controller" if service["horizon"] == 2 else "horizon/controller")
         d = ROOT / sha(exe)[:16] / str(period_ms) / str(seed) / label / service["arm"] / method
     args = [
         f"--run={seed}",

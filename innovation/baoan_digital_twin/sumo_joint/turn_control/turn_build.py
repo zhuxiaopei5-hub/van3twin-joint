@@ -44,7 +44,10 @@ def build(
     rolling=False,
     ceilings=False,
     capacity=False,
+    horizon=False,
 ):
+    if horizon:
+        capacity = True
     if ceilings:
         rolling = True
     if rolling or capacity:
@@ -138,6 +141,8 @@ def build(
         root = ROOT / "ceilings"
     if capacity:
         root = ROOT / "capacity"
+    if horizon:
+        root = ROOT / ("horizon2" if horizon == 2 else "horizon")
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -341,6 +346,10 @@ def build(
                 from continuous.build_stream import add_bound
 
                 link = add_bound(link, replace)
+            if horizon:
+                from horizon.build import extend as add_horizon
+
+                src, deadline, link = add_horizon(src, deadline, link, replace, horizon)
             (root / "stream.inc").write_text((HERE / "continuous/stream.inc").read_text())
         (root / "intent.inc").write_text(intent + link)
         src = replace(

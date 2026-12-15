@@ -97,7 +97,12 @@ def check(row, bends, *, directory=None, source=None):
         from coverage_guard.coding import parity
 
         extra += sum((parity(row["mode"], seq) - 8) * int(x["limit"]) for seq, x in limits.items())
-    assert totals[0] == int(row["issued"]) and totals[2] == extra
+    if "cut_source" in row and row["arm"] in ("horizon", "blind"):
+        from horizon.accounting import reconcile
+
+        reconcile(row, totals, extra, issued, limits, end)
+    else:
+        assert totals[0] == int(row["issued"]) and totals[2] == extra
     assert int(bins[-1]["tick"]) == int(float(row["last_tx_s"]) * 10)
     # Keep outages in the population. Failure of the 1 s service check
     # is a performance result, separate from integrity of the stream.

@@ -1,6 +1,8 @@
 # 深圳宝安六路线 · SUMO 与 VaN3Twin 联合仿真
 
-最新实验见 [一秒服务量预测与截止时间调度](turn_control/capacity/README.md)。
+最新试验见 [未知服务终点下的滚动调度与弱链路恢复](turn_control/horizon/README.md)。
+
+当前主方案见 [一秒服务量预测与截止时间调度](turn_control/capacity/README.md)。
 
 前序实验见 [六路线性能上限与瓶颈诊断](turn_control/ceilings/README.md)。
 

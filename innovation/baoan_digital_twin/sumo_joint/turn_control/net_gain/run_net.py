@@ -57,6 +57,7 @@ def run(
         "loss_radio": binary == ROOT / "loss_radio/controller",
         "rolling": binary == ROOT / "rolling/controller",
         "capacity": binary == ROOT / "capacity/controller",
+        "horizon": 2 if binary == ROOT / "horizon2/controller" else int(binary == ROOT / "horizon/controller"),
         "cue": cue,
         "tape": poll_reference if a == "control" else control / "common.txt",
         "net_gain": True,
@@ -76,6 +77,8 @@ def run(
         actions=sha(d / "action.csv"),
         wait_ms=0,
     )
+    if opts["horizon"]:
+        r.update(cut_source=0, cut_extra=0, revision=opts['horizon'])
     r, _ = audit(r, d, [], ordering=ordering)
     dec = load(d, "decisions.csv")
     signals = load(d, "action.csv")
