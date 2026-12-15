@@ -1,0 +1,19 @@
+baseline,candidate,period_ms,ontime_pct,p95_ms,goodput_mbps,repair_tx,switches,max_gap_s,failed,passed
+capacity,planner,150,2.979533,662.4836,0.336909,-192.7,2.3,-0.012809,paired_delay switches,0
+capacity,planner,200,0.061763,336.1788,-0.044483,223.7,3.1,0.001184,paired_delay goodput repair switches gap,0
+horizon,planner,150,4.750291,756.8881,0.35969,-368.3,2.3,-0.049715,paired_delay switches,0
+horizon,planner,200,0.593628,192.7749,0.054706,294.5,3.1,-0.01027,paired_delay repair switches,0
+joint_yield,planner,150,3.027643,532.3636,0.248705,-111.9,2.2,0.007473,paired_delay switches gap,0
+joint_yield,planner,200,0.452638,329.0927,0.050926,-111.9,3.1,0.081598,paired_delay switches gap,0
+joint_yield,batch,150,0.072004,370.6755,-0.161196,46.6,0.6,0.003209,paired_delay goodput repair switches gap,0
+joint_yield,batch,200,-0.813845,61.5562,-0.015261,-345.3,0.0,0.055876,paired_ontime paired_delay goodput gap,0
+horizon,slots,150,3.888818,929.1738,0.0,0.0,0.0,0.0,paired_delay,0
+horizon,slots,200,-0.240906,183.5151,0.0,0.0,0.0,0.0,paired_ontime paired_delay,0
+slots,planner,150,0.861472,-172.2857,0.35969,-368.3,2.3,-0.049715,switches,0
+slots,planner,200,0.834534,9.2598,0.054706,294.5,3.1,-0.01027,paired_delay repair switches,0
+batch,fixed_site,150,2.323008,460.9716,0.0,105.1,0.0,-0.009661,paired_delay repair,0
+batch,fixed_site,200,0.80062,225.6588,0.036388,29.5,0.0,0.006532,paired_delay repair gap,0
+fixed_site,planner,150,0.632631,-299.2835,0.409901,-263.6,1.6,0.013926,switches gap,0
+fixed_site,planner,200,0.465862,41.8777,0.0298,203.9,3.1,0.01919,paired_delay repair switches gap,0
+fixed_rate,planner,150,2.12823,309.3812,0.052042,-5.3,0.0,1e-06,paired_delay gap,0
+fixed_rate,planner,200,0.382159,120.2406,0.021126,-71.1,0.0,0.000359,paired_delay gap,0

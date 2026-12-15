@@ -47,7 +47,7 @@ def audit(r, phase):
         a, f = reports[seq]
         assert float(f["rssi"]) <= -68.199
         if no_end(r):
-            assert int(r.get("revision", 1)) in (2, 3, 4, 5)
+            assert int(r.get("revision", 1)) in (2, 3, 4, 5, 6)
             now=float(f["t"])
             prior=max((float(e["time_s"]) for e in packets if e["event"]=="DECODE_DONE" and float(e["time_s"])<now),default=3.16)
             assert now-prior>=.45-1e-7

@@ -1,6 +1,8 @@
 # 深圳宝安六路线 · SUMO 与 VaN3Twin 联合仿真
 
-最新试验见 [按截止时间与缺帧变化控制补发和队列](turn_control/yield_control/README.md)。
+最新试验见 [有限反馈下的滚动选站、补发停止与队列调度](turn_control/opportunity/README.md)。
+
+前序试验见 [按截止时间与缺帧变化控制补发和队列](turn_control/yield_control/README.md)。
 
 前序试验见 [未知服务终点下的滚动调度与弱链路恢复](turn_control/horizon/README.md)。
 

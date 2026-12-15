@@ -63,6 +63,7 @@ def run(
             ROOT / "yield_control/controller": 3,
             ROOT / "yield_v2/controller": 4,
             ROOT / "yield_v3/controller": 5,
+            ROOT / "decision/controller": 6,
         }.get(binary, 0),
         "cue": cue,
         "tape": poll_reference if a == "control" else control / "common.txt",
@@ -71,7 +72,13 @@ def run(
         "timely": ordering is not None,
         "queue_limits": binary == ROOT / "queue_limits/controller",
     }
+    if opts["horizon"] == 6:
+        from opportunity.design_mpc import FLAGS
+
+        opts["plan"] = FLAGS.get(a, 0)
     r = job((case, s, m, path, True), period_ms=p, service=opts)
+    if opts["horizon"] == 6:
+        r["plan"] = opts["plan"]
     r.update(
         arm=a,
         mode=mode,

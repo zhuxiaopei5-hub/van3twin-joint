@@ -4,6 +4,8 @@ from coverage_guard.coding import parity
 
 
 def no_end(row):
+    if int(row.get("revision", 0)) == 6:
+        return (int(row["mode"]) & (65536 | 16)) == (65536 | 16)
     return row["arm"] in ("blind", "horizon") or (
         int(row.get("revision", 0)) in (3, 4, 5)
         and row["arm"] in ("repair", "queue", "joint_yield")

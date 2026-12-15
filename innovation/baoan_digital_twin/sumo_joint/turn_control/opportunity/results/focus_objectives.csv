@@ -1,0 +1,15 @@
+case,arm,metric,capacity,candidate,passed
+R4,horizon,ontime_pct,27.333334,29.555556,1
+R4,joint_yield,ontime_pct,27.333334,30.444444,1
+R4,slots,ontime_pct,27.333334,30.888889,1
+R4,batch,ontime_pct,27.333334,30.333334,1
+R4,fixed_site,ontime_pct,27.333334,30.888889,1
+R4,fixed_rate,ontime_pct,27.333334,29.0,1
+R4,planner,ontime_pct,27.333334,32.111111,1
+R6,horizon,p95_ms,8903.6375,9197.5555,0
+R6,joint_yield,p95_ms,8903.6375,9365.632,0
+R6,slots,p95_ms,8903.6375,9605.456,0
+R6,batch,p95_ms,8903.6375,9301.8335,0
+R6,fixed_site,p95_ms,8903.6375,9711.3455,0
+R6,fixed_rate,p95_ms,8903.6375,8959.133,0
+R6,planner,p95_ms,8903.6375,9563.317,0

@@ -39,6 +39,37 @@ case "${1:-check}" in
     joint) joint ;;
     audit) audit ;;
     all) mobility; "$py" scripts/channels.py; radar; joint ;;
+    mpc-check|mpc-pilot|mpc-report|mpc-routes)
+        dir=turn_control/opportunity
+        export PYTHONPATH="$here/$dir:$here/turn_control/yield_control:$here/turn_control/horizon:$here/turn_control/capacity:$here/turn_control/ceilings:$here/turn_control/rolling:$here/turn_control/loss:$here/turn_control/confidence:$here/turn_control/rate_queue:$here/turn_control/age_slack:$here/turn_control/due:$here/turn_control/coverage_guard:$here/turn_control/urgent:$here/turn_control/recovery:$here/turn_control/queue_limits:$here/turn_control/timely:$here/turn_control/net_gain:$here/turn_control:$here/turn_control/service:$here/turn_control/continuous/blockage:$PYTHONPATH"
+        phases=(target focus)
+        flags=()
+        if [[ "$1" == mpc-pilot ]]; then
+            "$py" -c 'from turn_build import build; build(decision=True)'
+        elif [[ "$1" == mpc-routes ]]; then
+            "$py" -c 'from verify_mpc import gate; gate()'
+            phases=(routes)
+        fi
+        if [[ "$1" != mpc-check ]]; then flags+=(--write); fi
+        "$py" "$dir/test_mpc.py"
+        for phase in "${phases[@]}"; do
+            if [[ "$1" == mpc-pilot || "$1" == mpc-routes ]]; then
+                "$py" "$dir/study_mpc.py" "$phase"
+                "$py" "$dir/verify_mpc.py" "$phase" --audit --write
+                "$py" "$dir/replay_mpc.py" "$phase" --traces --write
+            else
+                "$py" "$dir/verify_mpc.py" "$phase" "${flags[@]}"
+                "$py" "$dir/replay_mpc.py" "$phase" "${flags[@]}"
+            fi
+        done
+        "$py" -c 'from verify_mpc import subsets; subsets()'
+        if [[ "$1" == mpc-pilot || "$1" == mpc-report ]]; then
+            "$py" "$dir/room_mpc.py" --solve --write
+        else
+            "$py" "$dir/room_mpc.py"
+        fi
+        if [[ "$1" != mpc-check ]]; then "$py" "$dir/plot_mpc.py"; fi
+        ;;
     yield-check|yield-pilot|yield-report|yield-routes)
         dir=turn_control/yield_control
         export PYTHONPATH="$here/$dir:$here/turn_control/horizon:$here/turn_control/capacity:$here/turn_control/ceilings:$here/turn_control/rolling:$here/turn_control/loss:$here/turn_control/confidence:$here/turn_control/rate_queue:$here/turn_control/age_slack:$here/turn_control/due:$here/turn_control/coverage_guard:$here/turn_control/urgent:$here/turn_control/recovery:$here/turn_control/queue_limits:$here/turn_control/timely:$here/turn_control/net_gain:$here/turn_control:$here/turn_control/service:$here/turn_control/continuous/blockage:$PYTHONPATH"
@@ -661,5 +692,5 @@ case "${1:-check}" in
     turn-check) "$py" turn_control/analyze.py ;;
     gui) [[ "${2:-6}" =~ ^[1-6]$ ]] || exit 2
          exec sumo-gui -c "network/R${2:-6}.sumocfg" --start ;;
-    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|yield-check|yield-report|yield-pilot|yield-routes|horizon-check|horizon-pilot|horizon-report|horizon-routes|capacity-check|capacity-train|capacity-focus|capacity-routes|capacity-study|capacity-report|capacity-solve|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|proactive-inputs|proactive-focus|proactive-study|proactive-check|proactive-report|ceilings-check|ceilings-study|ceilings-solve|ceilings-report|rolling-check|rolling-focus|rolling-routes|rolling-study|rolling-report|rolling-weak|loss-check|loss-focus|loss-routes|loss-study|loss-report|loss-radio|confidence-check|confidence-focus|confidence-routes|confidence-study|confidence-report|confidence-regression|rate-check|rate-focus|rate-routes|rate-study|rate-report|age-check|age-prior|age-focus|age-routes|age-study|age-report|due-check|due-focus|due-routes|due-study|due-report|due-prior|coverage-check|coverage-focus|coverage-routes|coverage-study|coverage-report|urgent-check|urgent-focus|urgent-routes|urgent-study|urgent-report|recovery-check|recovery-focus|recovery-routes|recovery-study|recovery-report|limits-check|limits-focus|limits-routes|limits-report|limits-study|timely-inputs|timely-focus|timely-routes|timely-study|timely-check|timely-replay|timely-report|refill-check|refill-diagnose|refill-focus|refill-routes|refill-study|refill-report|net-diagnose|net-check|net-focus|net-trace|net-routes|net-study|net-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
+    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|mpc-check|mpc-pilot|mpc-report|mpc-routes|yield-check|yield-report|yield-pilot|yield-routes|horizon-check|horizon-pilot|horizon-report|horizon-routes|capacity-check|capacity-train|capacity-focus|capacity-routes|capacity-study|capacity-report|capacity-solve|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|proactive-inputs|proactive-focus|proactive-study|proactive-check|proactive-report|ceilings-check|ceilings-study|ceilings-solve|ceilings-report|rolling-check|rolling-focus|rolling-routes|rolling-study|rolling-report|rolling-weak|loss-check|loss-focus|loss-routes|loss-study|loss-report|loss-radio|confidence-check|confidence-focus|confidence-routes|confidence-study|confidence-report|confidence-regression|rate-check|rate-focus|rate-routes|rate-study|rate-report|age-check|age-prior|age-focus|age-routes|age-study|age-report|due-check|due-focus|due-routes|due-study|due-report|due-prior|coverage-check|coverage-focus|coverage-routes|coverage-study|coverage-report|urgent-check|urgent-focus|urgent-routes|urgent-study|urgent-report|recovery-check|recovery-focus|recovery-routes|recovery-study|recovery-report|limits-check|limits-focus|limits-routes|limits-report|limits-study|timely-inputs|timely-focus|timely-routes|timely-study|timely-check|timely-replay|timely-report|refill-check|refill-diagnose|refill-focus|refill-routes|refill-study|refill-report|net-diagnose|net-check|net-focus|net-trace|net-routes|net-study|net-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
 esac

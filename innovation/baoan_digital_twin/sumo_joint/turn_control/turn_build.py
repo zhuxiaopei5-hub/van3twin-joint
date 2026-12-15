@@ -45,7 +45,10 @@ def build(
     ceilings=False,
     capacity=False,
     horizon=False,
+    decision=False,
 ):
+    if decision:
+        horizon = 5
     if horizon:
         capacity = True
     if ceilings:
@@ -145,6 +148,8 @@ def build(
         root = ROOT / ("yield_control" if horizon == 3 else f"yield_v{horizon-2}")
     elif horizon:
         root = ROOT / ("horizon2" if horizon == 2 else "horizon")
+    if decision:
+        root = ROOT / "decision"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -356,6 +361,10 @@ def build(
                     from yield_control.build import extend as add_yield
 
                     src, deadline = add_yield(src, deadline, replace, horizon - 2)
+                    if decision:
+                        from opportunity.build import extend as add_plan
+
+                        src, deadline = add_plan(src, deadline, replace)
             (root / "stream.inc").write_text((HERE / "continuous/stream.inc").read_text())
         (root / "intent.inc").write_text(intent + link)
         src = replace(
