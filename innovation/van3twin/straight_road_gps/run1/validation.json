@@ -1,0 +1,74 @@
+{
+  "control": {
+    "GATE": 229,
+    "WIRE_RX": 1145,
+    "POS_TX": 114,
+    "POS_RX": 114
+  },
+  "activations_s_id_m": [
+    [
+      0.3,
+      1,
+      0.0
+    ],
+    [
+      7.5,
+      2,
+      10.308
+    ],
+    [
+      10.5,
+      3,
+      26.606
+    ],
+    [
+      13.5,
+      4,
+      42.448
+    ],
+    [
+      16.5,
+      5,
+      58.129
+    ]
+  ],
+  "submitted": 93047,
+  "phy_tx": 93047,
+  "delivered": 92439,
+  "missed": 608,
+  "max_power_error_db": 5.000089231543825e-11,
+  "by_wifi": [
+    {
+      "id": 1,
+      "tx": 29524,
+      "rx": 29330
+    },
+    {
+      "id": 2,
+      "tx": 12293,
+      "rx": 12292
+    },
+    {
+      "id": 3,
+      "tx": 12293,
+      "rx": 12292
+    },
+    {
+      "id": 4,
+      "tx": 12293,
+      "rx": 12292
+    },
+    {
+      "id": 5,
+      "tx": 26644,
+      "rx": 26233
+    }
+  ],
+  "logs": {
+    "control.csv": "09e4257bd48356e3ca376cc2eeddc1a79e084e4bb93d65a9c69eef1476ec67e3",
+    "vehicle_rx.csv": "bc045eafc12b2c2796a87d5d4743c9012ffa1baed1fa099e4e1def4194d7837f",
+    "channel-applied.csv": "c309af4fb3852c3603f8da893f4aa346c6c54137cd85bfd64d87ab60cfa963f5",
+    "vehicle.csv": "3bb628493db2825c2303d437a47710eaa53148db037a1ceae0f68fedbbcd1b1e",
+    "probes.csv": "4072eb331ae7e1ba205b6517de35c20f750981288cef8a73dbf88fd521afd985"
+  }
+}
