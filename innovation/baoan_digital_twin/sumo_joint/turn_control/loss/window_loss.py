@@ -15,11 +15,11 @@ def blocks(row):
     return {ids[j]: t for j, t in times.items()}
 
 
-def generate(phase):
-    refs = {key(x): x for x in matched(phase) if x["arm"] == "rate"}
+def generate(phase, matched=matched, export=export, baseline="rate", candidate="loss"):
+    refs = {key(x): x for x in matched(phase) if x["arm"] == baseline}
     out = []
     for row in matched(phase):
-        if row["arm"] != "loss":
+        if row["arm"] != candidate:
             continue
         p = int(row["period_ms"])
         eligible = int(row["eligible"])
@@ -52,10 +52,18 @@ def generate(phase):
     export(phase + "_windows", out, True)
 
 
-def summarize(phase, write=False):
-    pairs = {key(x): x for x in matched(phase) if x["arm"] == "loss"}
-    old = {key(x): x for x in matched(phase) if x["arm"] == "rate"}
-    audit = {key(x): x for x in read(phase + "_audit") if x["arm"] == "loss"}
+def summarize(
+    phase,
+    write=False,
+    matched=matched,
+    read=read,
+    export=export,
+    baseline="rate",
+    candidate="loss",
+):
+    pairs = {key(x): x for x in matched(phase) if x["arm"] == candidate}
+    old = {key(x): x for x in matched(phase) if x["arm"] == baseline}
+    audit = {key(x): x for x in read(phase + "_audit") if x["arm"] == candidate}
     rows = read(phase + "_windows")
     assert len(rows) == 2 * len(pairs)
     for k, r in pairs.items():

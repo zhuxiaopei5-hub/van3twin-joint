@@ -5,12 +5,12 @@ from plot_urgent import GRAY, GREEN, NAVY, RED, plt, setup
 from verify_loss import read
 
 
-def plot(phase="routes", dest=OUT):
+def plot(phase="routes", dest=OUT, read=read, baseline="rate"):
     setup()
     effects = {
         (x["scene"], x["period_ms"], x["metric"]): float(x["delta"])
         for x in read(phase + "_paired")
-        if x["baseline"] == "rate"
+        if x["baseline"] == baseline
     }
     data = read(phase + "_windows")
     scenes = [x for x in ROUTES if (x, "150", "ontime_pct") in effects] + ["all"]
@@ -29,7 +29,7 @@ def plot(phase="routes", dest=OUT):
     fig.text(
         0.04,
         0.868,
-        "与 rate 逐次配对。两行均为正值代表改善，负值代表退化。无线授权、补发、切换和解码时刻逐次相同。",
+        f"与 {baseline} 逐次配对。两行均为正值代表改善，负值代表退化。无线授权、补发、切换和解码时刻逐次相同。",
         color=GRAY,
         fontsize=11,
     )

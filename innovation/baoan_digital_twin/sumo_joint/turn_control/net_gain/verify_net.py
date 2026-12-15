@@ -39,9 +39,9 @@ def read(name):
         return list(csv.DictReader(f))
 
 
-def check(data, scenes, seeds, arms, methods=METHOD):
+def check(data, scenes, seeds, arms, methods=METHOD, *, periods=(150, 200)):
     todo = {
-        (s, p, r, a) for s in scenes for p in [150, 200] for r in seeds for a in arms
+        (s, p, r, a) for s in scenes for p in periods for r in seeds for a in arms
     }
     paired = {}
     assert len({r["binary"] for r in data}) == 1

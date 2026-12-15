@@ -13,13 +13,21 @@ def run(phase):
     audit_phase(phase, matched, export, fifo_ids=True)
 
 
-def audit_phase(phase, load_rows, save, *, fifo_ids=False):
+def audit_phase(
+    phase,
+    load_rows,
+    save,
+    *,
+    fifo_ids=False,
+    reference="rate",
+    forecasts=("rate", "conf"),
+):
     out = []
     baseline = {}
     fifo = []
-    for r in sorted(load_rows(phase), key=lambda x: x["arm"] != "rate"):
+    for r in sorted(load_rows(phase), key=lambda x: x["arm"] != reference):
         states, worst = count(r, phase)
-        if r["arm"] == "rate":
+        if r["arm"] == reference:
             baseline[key(r)] = states
         if (
             fifo_ids
@@ -60,12 +68,7 @@ def audit_phase(phase, load_rows, save, *, fifo_ids=False):
     save(phase + "_audit", out, True)
     save(
         phase + "_forecast",
-        [
-            a
-            for r in load_rows(phase)
-            if r["arm"] in ("rate", "conf")
-            for a in inspect(r)
-        ],
+        [a for r in load_rows(phase) if r["arm"] in forecasts for a in inspect(r)],
         True,
     )
     print(phase, len(out), "traces reconciled")

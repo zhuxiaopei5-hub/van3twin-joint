@@ -39,6 +39,38 @@ case "${1:-check}" in
     joint) joint ;;
     audit) audit ;;
     all) mobility; "$py" scripts/channels.py; radar; joint ;;
+    rolling-check|rolling-focus|rolling-routes|rolling-study|rolling-report|rolling-weak)
+        dir=turn_control/rolling
+        export PYTHONPATH="$here/turn_control/rolling:$here/turn_control/loss:$here/turn_control/confidence:$here/turn_control/rate_queue:$here/turn_control/age_slack:$here/turn_control/due:$here/turn_control/coverage_guard:$here/turn_control/urgent:$here/turn_control/recovery:$here/turn_control/queue_limits:$here/turn_control/timely:$here/turn_control/net_gain:$here/turn_control:$here/turn_control/service:$here/turn_control/continuous/blockage:$PYTHONPATH"
+        if [[ "$1" == rolling-check ]]; then
+            "$py" "$dir/test_rolling.py"
+            "$py" "$dir/verify_rolling.py"
+            "$py" "$dir/replay_rolling.py" focus routes
+            "$py" "$dir/examples.py"
+            "$py" "$dir/weak.py"
+            exit 0
+        fi
+        if [[ "$1" == rolling-weak ]]; then
+            "$py" "$dir/weak.py" --run
+            exit 0
+        fi
+        run_rolling_phase() {
+            "$py" "$dir/study_rolling.py" "$1"
+            "$py" "$dir/audit_rolling.py" "$1"
+            "$py" "$dir/replay_rolling.py" --traces --write "$1"
+            if [[ "$1" == routes ]]; then "$py" "$dir/examples.py" --traces; fi
+        }
+        if [[ "$1" == rolling-focus || "$1" == rolling-study ]]; then
+            "$py" -c 'from turn_build import build; build(rolling=True)'
+            run_rolling_phase focus
+            "$py" "$dir/verify_rolling.py" --gate --write
+            if [[ "$1" == rolling-focus ]]; then exit 0; fi
+        fi
+        if [[ "$1" != rolling-report ]]; then run_rolling_phase routes; fi
+        "$py" "$dir/verify_rolling.py" --write
+        "$py" "$dir/replay_rolling.py" --write focus routes
+        "$py" -c 'from plot_loss import plot; from verify_rolling import OUT, read; plot(dest=OUT,read=read,baseline="loss")'
+        ;;
     loss-check|loss-focus|loss-routes|loss-study|loss-report|loss-radio)
         dir=turn_control/loss
         export PYTHONPATH="$here/turn_control/confidence:$here/turn_control/rate_queue:$here/turn_control/age_slack:$here/turn_control/due:$here/turn_control/coverage_guard:$here/turn_control/urgent:$here/turn_control/recovery:$here/turn_control/queue_limits:$here/turn_control/timely:$here/turn_control/net_gain:$here/turn_control:$here/turn_control/service:$here/turn_control/continuous/blockage:$PYTHONPATH"
@@ -513,5 +545,5 @@ case "${1:-check}" in
     turn-check) "$py" turn_control/analyze.py ;;
     gui) [[ "${2:-6}" =~ ^[1-6]$ ]] || exit 2
          exec sumo-gui -c "network/R${2:-6}.sumocfg" --start ;;
-    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|proactive-inputs|proactive-focus|proactive-study|proactive-check|proactive-report|loss-check|loss-focus|loss-routes|loss-study|loss-report|loss-radio|confidence-check|confidence-focus|confidence-routes|confidence-study|confidence-report|confidence-regression|rate-check|rate-focus|rate-routes|rate-study|rate-report|age-check|age-prior|age-focus|age-routes|age-study|age-report|due-check|due-focus|due-routes|due-study|due-report|due-prior|coverage-check|coverage-focus|coverage-routes|coverage-study|coverage-report|urgent-check|urgent-focus|urgent-routes|urgent-study|urgent-report|recovery-check|recovery-focus|recovery-routes|recovery-study|recovery-report|limits-check|limits-focus|limits-routes|limits-report|limits-study|timely-inputs|timely-focus|timely-routes|timely-study|timely-check|timely-replay|timely-report|refill-check|refill-diagnose|refill-focus|refill-routes|refill-study|refill-report|net-diagnose|net-check|net-focus|net-trace|net-routes|net-study|net-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
+    *) echo "Usage: ./run.sh {check|mobility|rt|radar|joint|audit|all|turn|turn-focus|turn-check|link|link-focus|link-check|stable|stable-focus|stable-check|exit-check|exit-focus|exit-study|stream-check|stream-focus|stream-study|service-check|service-study|service-focus|service-follow|service-report|proactive-inputs|proactive-focus|proactive-study|proactive-check|proactive-report|rolling-check|rolling-focus|rolling-routes|rolling-study|rolling-report|rolling-weak|loss-check|loss-focus|loss-routes|loss-study|loss-report|loss-radio|confidence-check|confidence-focus|confidence-routes|confidence-study|confidence-report|confidence-regression|rate-check|rate-focus|rate-routes|rate-study|rate-report|age-check|age-prior|age-focus|age-routes|age-study|age-report|due-check|due-focus|due-routes|due-study|due-report|due-prior|coverage-check|coverage-focus|coverage-routes|coverage-study|coverage-report|urgent-check|urgent-focus|urgent-routes|urgent-study|urgent-report|recovery-check|recovery-focus|recovery-routes|recovery-study|recovery-report|limits-check|limits-focus|limits-routes|limits-report|limits-study|timely-inputs|timely-focus|timely-routes|timely-study|timely-check|timely-replay|timely-report|refill-check|refill-diagnose|refill-focus|refill-routes|refill-study|refill-report|net-diagnose|net-check|net-focus|net-trace|net-routes|net-study|net-report|stream-service|stream-bound|stream-bound-check|blockage|blockage-check|gui [1-6]}" >&2; exit 2 ;;
 esac

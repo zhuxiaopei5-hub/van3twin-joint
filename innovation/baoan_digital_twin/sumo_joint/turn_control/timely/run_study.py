@@ -25,6 +25,7 @@ def order(r, d, grants, admissions, *, advance_limit=None):
     scheduled = bool(int(r["mode"]) & 8192)
     reserve = 169.949926 if int(r["mode"]) & 16384 else 0
     src = []
+    nominal = []
     pending = []
     generation = 0
     exits = {x["seq"]: int(x["prefix"]) for x in load(d, "exit.csv")}
@@ -49,6 +50,7 @@ def order(r, d, grants, admissions, *, advance_limit=None):
             finish = (
                 t + 12 + (exits[g["seq"]] + (j + 1) * frames_per_block) * 0.243734286969 + reserve
             )
+            nominal.append(finish)
             spare = p > 12 + 610 * 0.243734286969
             if flags & (1 << 30) and spare and (reports[g["seq"]] >> 24) & 7 == 7:
                 finish -= 150
@@ -99,6 +101,12 @@ def order(r, d, grants, admissions, *, advance_limit=None):
                     debt_ms = 0
                 if not spare and remaining <= 2000 and finish <= due < next_slot:
                     debt_ms = max(debt_ms, 1200)
+                if flags & 8 and len(nominal) > 10:
+                    growth = finish - nominal[-11] - 10 * p
+                    if not spare and growth > 900 and age <= 8500 and finish <= due < next_slot:
+                        debt_ms = 3000
+                    if spare and j > 0 and growth > 600 and age > 4300:
+                        debt_ms = 0
                 if finish > stop:
                     choice = pending[0]
             if int(r["mode"]) & 32768 and (len(src) - pending[0] + 1) * p > debt_ms:

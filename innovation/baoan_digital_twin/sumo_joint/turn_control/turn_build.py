@@ -41,7 +41,10 @@ def build(
     confidence=False,
     loss=False,
     loss_radio=False,
+    rolling=False,
 ):
+    if rolling:
+        loss = True
     if loss_radio:
         loss = True
     if loss:
@@ -125,6 +128,8 @@ def build(
         root = ROOT / "confidence"
     if loss:
         root = ROOT / ("loss_radio" if loss_radio else "loss")
+    if rolling:
+        root = ROOT / "rolling"
     binary = root / "controller"
     root.mkdir(exist_ok=True, parents=True)
     src = (VAN / "rescue.cc").read_text()
@@ -312,6 +317,10 @@ def build(
                 from loss.build import extend as add_loss
 
                 src = add_loss(src, replace)
+            if rolling:
+                from rolling.build import extend as add_rolling
+
+                src, deadline = add_rolling(src, deadline, replace)
             if loss_radio:
                 from loss.radio_build import extend as add_radio
 

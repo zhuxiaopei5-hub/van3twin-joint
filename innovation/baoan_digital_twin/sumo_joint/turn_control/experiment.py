@@ -122,6 +122,8 @@ def job(item, *, period_ms=0, service=None):
             exe = ROOT / "loss/controller"
         if service.get("loss_radio"):
             exe = ROOT / "loss_radio/controller"
+        if service.get("rolling"):
+            exe = ROOT / "rolling/controller"
         d = ROOT / sha(exe)[:16] / str(period_ms) / str(seed) / label / service["arm"] / method
     args = [
         f"--run={seed}",

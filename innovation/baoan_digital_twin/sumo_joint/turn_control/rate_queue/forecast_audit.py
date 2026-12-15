@@ -104,7 +104,7 @@ def inspect(r):
             cues,
             tx,
             r["period_ms"] == "150",
-            r["arm"] in ("rate", "conf"),
+            bool(int(r["mode"]) & (1 << 17)),
             r["arm"] == "conf",
         )
     )

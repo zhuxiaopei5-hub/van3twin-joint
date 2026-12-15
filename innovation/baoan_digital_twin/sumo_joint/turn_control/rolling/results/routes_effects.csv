@@ -1,0 +1,5 @@
+period_ms,arm,n,improved,tied,worse,ontime_pp,p95_ms,net,body_net,gained,lost,overrides
+150,rolling,30,21,8,1,0.50301,6.438633,60,58,311,251,403
+150,blind_rolling,30,23,6,1,0.572728,0.816233,66,66,331,265,403
+200,rolling,30,2,21,7,-0.07777,-14.479533,-6,-6,83,89,76
+200,blind_rolling,30,2,21,7,-0.07777,-14.479533,-6,-6,83,89,76

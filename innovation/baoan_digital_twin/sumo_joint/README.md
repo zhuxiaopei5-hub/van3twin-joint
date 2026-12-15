@@ -1,6 +1,8 @@
 # 深圳宝安六路线 · SUMO 与 VaN3Twin 联合仿真
 
-最新实验见 [按下一次发送机会估计截止时间损失](turn_control/loss/README.md)。
+最新实验见 [十个发送位置内的积压变化、截止时间调度与 R4 补发](turn_control/rolling/README.md)。
+
+前序实验见 [按下一次发送机会估计截止时间损失](turn_control/loss/README.md)。
 
 前序实验见 [覆盖预测置信度、短时回切与排队时延](turn_control/confidence/README.md)。
 
