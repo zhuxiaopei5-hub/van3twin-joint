@@ -1,6 +1,8 @@
 # 深圳宝安六路线 · SUMO 与 VaN3Twin 联合仿真
 
-最新实验见 [R5 遮挡诊断、快速恢复与六路线同观测对照](turn_control/recovery/README.md)。
+最新实验见 [R2 剩余服务时间感知、紧急恢复与六路线对照](turn_control/urgent/README.md)。
+
+前序实验见 [R5 遮挡诊断、快速恢复与六路线同观测对照](turn_control/recovery/README.md)。
 
 前序实验见 [双向队列限制的在线验证](turn_control/queue_limits/README.md)，含回放一致性、动态调整、按时率上限与 P95 时延对照。
 

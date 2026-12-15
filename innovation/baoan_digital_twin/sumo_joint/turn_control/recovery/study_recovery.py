@@ -15,7 +15,6 @@ from summary import save
 from turn_build import ROOT
 
 EXE = ROOT / "recovery/controller"
-CACHE = ROOT / sha(EXE)[:16]
 
 
 def clear_input(inp):
@@ -42,16 +41,16 @@ def clear_input(inp):
     return dest
 
 
-def one(job):
+def one(job, *, binary=EXE, methods=None):
     (case, inp, _), p, s, a = job
     name = case["label"]
     shared = not name.endswith(("_old", "_clear"))
-    folder = CACHE / str(p) / str(s)
+    folder = ROOT / sha(binary)[:16] / str(p) / str(s)
     ref = folder / (name + "_old") / "control" / BASE / "common.txt" if shared else None
     r = run(
         job,
-        binary=EXE,
-        arms={**ARMS, **EXTRA} if shared else OLD,
+        binary=binary,
+        arms=(methods or {**ARMS, **EXTRA}) if shared else OLD,
         refill=True,
         ordering=replay,
         poll_reference=ref,
@@ -96,6 +95,8 @@ def one(job):
     )
     gaps = [y - x for x, y in itertools.pairwise(dec)]
     r.update(max_gap_s=round(max(gaps), 6), gaps_over_1s=sum(v > 1 for v in gaps))
+    if methods is not None:
+        return r
     print(
         name,
         p,

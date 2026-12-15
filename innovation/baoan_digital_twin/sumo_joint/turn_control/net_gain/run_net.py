@@ -47,6 +47,7 @@ def run(
         "mode": mode,
         "live": int(poll_reference is not None and a == "control"),
         "recovery": binary == ROOT / "recovery/controller",
+        "urgent": binary == ROOT / "urgent/controller",
         "cue": cue,
         "tape": poll_reference if a == "control" else control / "common.txt",
         "net_gain": True,
