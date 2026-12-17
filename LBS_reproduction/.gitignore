@@ -1,0 +1,5 @@
+/*/tmp/
+/*/logs/*
+!/alignment/logs/dev1.log
+!/prob_counter/logs/dev1.log
+*.part

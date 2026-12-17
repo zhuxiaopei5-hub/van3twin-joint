@@ -1,0 +1,169 @@
+metric,algorithm,K,value,sourceFile,method
+BER,A3_1dB,0,0.000323,bare_adv.tex/Table III,exact_table
+BER,A3_1dB,2,0.000331,bare_adv.tex/Table III,exact_table
+BER,A3_1dB,4,9.14e-05,bare_adv.tex/Table III,exact_table
+BER,A3_1dB,8,0.000221,bare_adv.tex/Table III,exact_table
+BER,A3_1dB,16,0.0015,bare_adv.tex/Table III,exact_table
+BER,A3_1dB,32,0.00212,bare_adv.tex/Table III,exact_table
+BER,A3_3dB,0,0.000217,bare_adv.tex/Table III,exact_table
+BER,A3_3dB,2,0.000395,bare_adv.tex/Table III,exact_table
+BER,A3_3dB,4,0.000574,bare_adv.tex/Table III,exact_table
+BER,A3_3dB,8,0.000991,bare_adv.tex/Table III,exact_table
+BER,A3_3dB,16,0.00193,bare_adv.tex/Table III,exact_table
+BER,A3_3dB,32,0.00211,bare_adv.tex/Table III,exact_table
+BER,DIST,0,0.00043,bare_adv.tex/Table III,exact_table
+BER,DIST,2,0.000403,bare_adv.tex/Table III,exact_table
+BER,DIST,4,0.000418,bare_adv.tex/Table III,exact_table
+BER,DIST,8,0.00042,bare_adv.tex/Table III,exact_table
+BER,DIST,16,0.000547,bare_adv.tex/Table III,exact_table
+BER,DIST,32,0.000432,bare_adv.tex/Table III,exact_table
+BER,PROB,0,0.000357,bare_adv.tex/Table III,exact_table
+BER,PROB,2,0.000345,bare_adv.tex/Table III,exact_table
+BER,PROB,4,0.000357,bare_adv.tex/Table III,exact_table
+BER,PROB,8,0.000361,bare_adv.tex/Table III,exact_table
+BER,PROB,16,0.000351,bare_adv.tex/Table III,exact_table
+BER,PROB,32,0.000762,bare_adv.tex/Table III,exact_table
+handoverRate,A3_1dB,0,0.3644405970845481,HO_rate1.pdf,approximate_vector_figure
+handoverRate,A3_1dB,2,0.2834912536443149,HO_rate1.pdf,approximate_vector_figure
+handoverRate,A3_1dB,4,0.23191508804664723,HO_rate1.pdf,approximate_vector_figure
+handoverRate,A3_1dB,8,0.22087281399416908,HO_rate1.pdf,approximate_vector_figure
+handoverRate,A3_1dB,16,0.2043048466472303,HO_rate1.pdf,approximate_vector_figure
+handoverRate,A3_1dB,32,0.11043640699708458,HO_rate1.pdf,approximate_vector_figure
+handoverRate,A3_3dB,0,0.22043093994169097,HO_rate1.pdf,approximate_vector_figure
+handoverRate,A3_3dB,2,0.19326257259475219,HO_rate1.pdf,approximate_vector_figure
+handoverRate,A3_3dB,4,0.19326257259475219,HO_rate1.pdf,approximate_vector_figure
+handoverRate,A3_3dB,8,0.1877414355685131,HO_rate1.pdf,approximate_vector_figure
+handoverRate,A3_3dB,16,0.1711780244897959,HO_rate1.pdf,approximate_vector_figure
+handoverRate,A3_3dB,32,0.1049152699708455,HO_rate1.pdf,approximate_vector_figure
+handoverRate,DIST,0,0.12699981807580177,HO_rate1.pdf,approximate_vector_figure
+handoverRate,DIST,2,0.11595754402332364,HO_rate1.pdf,approximate_vector_figure
+handoverRate,DIST,4,0.11595754402332364,HO_rate1.pdf,approximate_vector_figure
+handoverRate,DIST,8,0.11595754402332364,HO_rate1.pdf,approximate_vector_figure
+handoverRate,DIST,16,0.11595754402332364,HO_rate1.pdf,approximate_vector_figure
+handoverRate,DIST,32,0.11043640699708458,HO_rate1.pdf,approximate_vector_figure
+handoverRate,PROB,0,0.07730502857142857,HO_rate1.pdf,approximate_vector_figure
+handoverRate,PROB,2,0.07730502857142857,HO_rate1.pdf,approximate_vector_figure
+handoverRate,PROB,4,0.07730502857142857,HO_rate1.pdf,approximate_vector_figure
+handoverRate,PROB,8,0.07730502857142857,HO_rate1.pdf,approximate_vector_figure
+handoverRate,PROB,16,0.07730502857142857,HO_rate1.pdf,approximate_vector_figure
+handoverRate,PROB,32,0.07730502857142857,HO_rate1.pdf,approximate_vector_figure
+interruptionPercent,A3_1dB,0,1.6283174671788234,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,A3_1dB,2,1.2698501276843237,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,A3_1dB,4,1.043488765223401,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,A3_1dB,8,0.9896901873461263,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,A3_1dB,16,0.9032016782921009,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,A3_1dB,32,0.40682910125935695,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,A3_3dB,0,0.9848747259388045,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,A3_3dB,2,0.8656962857080283,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,A3_3dB,4,0.8695624652691272,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,A3_3dB,8,0.8412392491426642,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,A3_3dB,16,0.7567356101643613,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,A3_3dB,32,0.38649713689397547,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,DIST,0,0.25792940786187885,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,DIST,2,0.24883352895056365,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,DIST,4,0.2362684453769925,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,DIST,8,0.23530190048671776,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,DIST,16,0.23530190048671776,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,DIST,32,0.22410033670226412,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,PROB,0,0.15923826846351244,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,PROB,2,0.15654575497338097,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,PROB,4,0.15654575497338097,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,PROB,8,0.15654575497338097,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,PROB,16,0.15654575497338097,Interruption_percentage_cropped.pdf,approximate_vector_figure
+interruptionPercent,PROB,32,0.15654575497338097,Interruption_percentage_cropped.pdf,approximate_vector_figure
+throughputMbps,A3_1dB,0,250.67801479848868,Throughput.pdf,approximate_vector_figure
+throughputMbps,A3_1dB,2,251.22585406171285,Throughput.pdf,approximate_vector_figure
+throughputMbps,A3_1dB,4,251.4664721763224,Throughput.pdf,approximate_vector_figure
+throughputMbps,A3_1dB,8,251.1221957607053,Throughput.pdf,approximate_vector_figure
+throughputMbps,A3_1dB,16,250.19726070528966,Throughput.pdf,approximate_vector_figure
+throughputMbps,A3_1dB,32,250.08602605037782,Throughput.pdf,approximate_vector_figure
+throughputMbps,A3_3dB,0,251.78695194206549,Throughput.pdf,approximate_vector_figure
+throughputMbps,A3_3dB,2,251.88602999496223,Throughput.pdf,approximate_vector_figure
+throughputMbps,A3_3dB,4,251.8149844559194,Throughput.pdf,approximate_vector_figure
+throughputMbps,A3_3dB,8,251.3601621536524,Throughput.pdf,approximate_vector_figure
+throughputMbps,A3_3dB,16,250.77819485768262,Throughput.pdf,approximate_vector_figure
+throughputMbps,A3_3dB,32,250.24616262594458,Throughput.pdf,approximate_vector_figure
+throughputMbps,DIST,0,252.75259268513855,Throughput.pdf,approximate_vector_figure
+throughputMbps,DIST,2,252.80173567380353,Throughput.pdf,approximate_vector_figure
+throughputMbps,DIST,4,252.79784418513853,Throughput.pdf,approximate_vector_figure
+throughputMbps,DIST,8,252.85804176070528,Throughput.pdf,approximate_vector_figure
+throughputMbps,DIST,16,252.76523142317382,Throughput.pdf,approximate_vector_figure
+throughputMbps,DIST,32,252.81285914105794,Throughput.pdf,approximate_vector_figure
+throughputMbps,PROB,0,253.36765487027708,Throughput.pdf,approximate_vector_figure
+throughputMbps,PROB,2,253.4321916347607,Throughput.pdf,approximate_vector_figure
+throughputMbps,PROB,4,253.39589400755668,Throughput.pdf,approximate_vector_figure
+throughputMbps,PROB,8,253.44978944080606,Throughput.pdf,approximate_vector_figure
+throughputMbps,PROB,16,253.43081411586903,Throughput.pdf,approximate_vector_figure
+throughputMbps,PROB,32,253.41266530226702,Throughput.pdf,approximate_vector_figure
+outageLoSPercent,A3_1dB,0,0.03142121083131384,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,A3_1dB,2,0.14420691738627972,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,A3_1dB,4,0.4053339033750152,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,A3_1dB,8,0.9274224686952485,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,A3_1dB,16,2.404716486794323,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,A3_1dB,32,3.5157051214955986,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,A3_3dB,0,0.07441868619878256,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,A3_3dB,2,0.09475981012969557,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,A3_3dB,4,0.15793304510681053,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,A3_3dB,8,0.6993704637584096,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,A3_3dB,16,1.9960750853141154,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,A3_3dB,32,3.5157051214955986,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,DIST,0,0.0,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,DIST,2,0.0,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,DIST,4,0.0,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,DIST,8,0.0,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,DIST,16,0.0,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,DIST,32,0.0,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,PROB,0,0.0,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,PROB,2,0.0,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,PROB,4,0.0,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,PROB,8,0.0,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,PROB,16,0.0,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageLoSPercent,PROB,32,0.0,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,A3_1dB,0,3.3030329721639005,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,A3_1dB,2,3.592439077536004,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,A3_1dB,4,1.391299067364137,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,A3_1dB,8,1.910080134579178,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,A3_1dB,16,4.739644784737129,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,A3_1dB,32,6.17493359806828,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,A3_3dB,0,0.8066987666878268,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,A3_3dB,2,1.0881668766074777,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,A3_3dB,4,1.4123016909160881,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,A3_3dB,8,2.5859673829587297,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,A3_3dB,16,4.785122851931507,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,A3_3dB,32,5.914633476021847,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,DIST,0,8.734110225206985,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,DIST,2,8.470337283070071,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,DIST,4,8.55550532752673,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,DIST,8,8.846069067819645,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,DIST,16,8.862771922666859,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,DIST,32,9.008136432637974,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,PROB,0,2.8255956100957427,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,PROB,2,2.8255956100957427,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,PROB,4,2.8255956100957427,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,PROB,8,2.8255956100957427,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,PROB,16,2.8255956100957427,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e2Percent,PROB,32,3.7194470047752963,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,A3_1dB,0,5.977806710998961,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,A3_1dB,2,6.4167116883896735,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,A3_1dB,4,3.297575610874332,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,A3_1dB,8,4.310993030304518,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,A3_1dB,16,7.544899270901962,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,A3_1dB,32,6.427295682326282,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,A3_3dB,0,2.4263806099673118,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,A3_3dB,2,2.700241453077036,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,A3_3dB,4,3.104086950552733,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,A3_3dB,8,5.255449124825486,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,A3_3dB,16,10.316251954408568,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,A3_3dB,32,7.349922289352999,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,DIST,0,13.914313757555409,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,DIST,2,13.743150720027838,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,DIST,4,13.868504919382522,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,DIST,8,13.867512648782979,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,DIST,16,14.247544202237286,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,DIST,32,14.275327186320881,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,PROB,0,2.9714562977026078,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,PROB,2,2.9630221669503785,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,PROB,4,2.9881591525498217,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,PROB,8,2.9881591525498217,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,PROB,16,2.9714562977026078,Outage_probability1_cropped.pdf,approximate_vector_figure
+outageBER1e3Percent,PROB,32,4.38243498937662,Outage_probability1_cropped.pdf,approximate_vector_figure

@@ -1,0 +1,30 @@
+{
+  "paper": "Look Before Switch: Sensing-Assisted Handover in 5G NR V2I Networks",
+  "version": "arXiv:2511.05195v1",
+  "url": "https://arxiv.org/abs/2511.05195",
+  "sourceUrl": "https://arxiv.org/src/2511.05195v1",
+  "sources": [
+    {
+      "file": "HO_rate1.pdf",
+      "sha256": "49dbb65f8f514c8f186526c44f3319d281799fea635622228dc1949112a3f3a7"
+    },
+    {
+      "file": "Interruption_percentage_cropped.pdf",
+      "sha256": "8d41b9f8219eadc859b71f099e24fc980a193a5e48a7fb479447573644195ca2"
+    },
+    {
+      "file": "Throughput.pdf",
+      "sha256": "53de86b406fe508b018a7bb0f6dd4931c8d69ead48a7b96837b98c774a65449c"
+    },
+    {
+      "file": "Outage_probability1_cropped.pdf",
+      "sha256": "de5df333e34778f1b85f7f21a6c7441332339d0d2ca7edf3170bcab8b7f343ec"
+    },
+    {
+      "file": "bare_adv.tex",
+      "sha256": "d7d48cb567763d9590aa3888bc969af3f91d9793fe87a7dccc4124eafa20cbbd"
+    }
+  ],
+  "method": "Table III: TeX numeric literals. Figs 6-9: PDF vector coordinates and axis limits.",
+  "limits": "Figure values are digitized approximations, not author raw data. Zero LoS bars visually checked."
+}
