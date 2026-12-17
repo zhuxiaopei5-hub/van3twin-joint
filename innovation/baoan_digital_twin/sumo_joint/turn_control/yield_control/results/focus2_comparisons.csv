@@ -1,0 +1,13 @@
+baseline,candidate,period_ms,ontime_pct,p95_ms,goodput_mbps,repair_tx,switches,max_gap_s,failed,passed
+capacity,joint_yield,150,-3.074553,276.0967,0.115839,430.7,0.1,0.022999,paired_ontime paired_delay repair switches gap,0
+capacity,joint_yield,200,1.694454,-74.8007,0.116574,205.2,0.1,-0.080694,repair switches,0
+horizon,joint_yield,150,-1.75548,42.674,0.090123,251.0,0.1,-0.011912,paired_ontime paired_delay repair switches,0
+horizon,joint_yield,200,1.152032,-141.0701,0.209321,374.5,0.1,-0.091416,repair switches,0
+horizon,repair,150,0.002307,-229.0342,-0.058156,334.8,0.1,-0.022973,goodput repair switches,0
+horizon,repair,200,1.069728,-163.3738,0.209321,374.5,0.1,-0.091416,repair switches,0
+horizon,queue,150,-2.456521,73.7357,0.0,0.0,0.0,0.0,paired_ontime paired_delay,0
+horizon,queue,200,-0.921952,-58.6703,0.0,0.0,0.0,0.0,paired_ontime,0
+queue,joint_yield,150,0.70104,-31.0617,0.090123,251.0,0.1,-0.011912,repair switches,0
+queue,joint_yield,200,2.073984,-82.3998,0.209321,374.5,0.1,-0.091416,repair switches,0
+repair,joint_yield,150,-1.757787,271.7082,0.148279,-83.8,0.0,0.01106,paired_ontime paired_delay gap,0
+repair,joint_yield,200,0.082305,22.3037,0.0,0.0,0.0,0.0,paired_delay,0

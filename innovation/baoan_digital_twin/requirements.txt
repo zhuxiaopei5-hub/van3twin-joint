@@ -1,0 +1,7 @@
+# Linux x86-64, Python 3.12. Blender 4.5 LTS uses its own Python.
+shapely==2.2.0
+numpy==2.5.5
+matplotlib==3.11.2
+sionna-rt==2.2.1
+mitsuba==3.9.1
+drjit==1.5.0

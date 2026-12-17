@@ -2,6 +2,17 @@
 
 对应论文 [Look Before Switch: Sensing-Assisted Handover in 5G NR V2I Networks](https://arxiv.org/abs/2511.05195)。本目录收录独立重建的 MATLAB 实现、合成街谷和深圳宝安 OSM 地图、物理层标定表、射线缓存、配对所需的六维对照检查点及主要结果。
 
+## 最近四轮复现实验
+
+[实验结果、逐点对照和重跑指南](reports/experiments.md) · [离线复核脚本](verify_experiments.py)
+
+1. [alignment](alignment/) 修正 A3 滤波、中断抽样和 PROB 候选站映射。
+2. [prob_counter](prob_counter/) 对比正文连续计数、算法 2 分模型累计和有效累计。
+3. [link_validation](link_validation/) 核查 Fig.8 失效概率、波束和吞吐排序。
+4. [timing_analysis](timing_analysis/) 区分触发时机和目标站选择的影响。
+
+下文及 `lbs_handover/` 对应原冻结版本。四轮实验独立保存，在线联合决策位于 [innovation/link_timing](../innovation/link_timing/)。
+
 ## 怎样读代码
 
 | 研究内容 | 文件 |

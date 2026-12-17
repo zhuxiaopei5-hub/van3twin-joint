@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深圳宝安 · 车辆轨迹和传输回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#142b44;font:15px system-ui,"Noto Sans CJK SC",sans-serif}
+main{max-width:1200px;margin:24px auto;padding:0 2%}header,.line,.control{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:26px;margin:0}p,small{color:#496278}p{line-height:1.7;margin:8px 0 18px}b{font-weight:650}
+button,select{font:inherit;padding:8px 14px;background:white;border:1px solid #c2d1dd;border-radius:8px;color:inherit;cursor:pointer}
+button,.active{background:#13395a;color:white}button{min-width:88px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{border:1px solid #dce4e9;border-radius:14px;background:#fff;overflow:hidden;padding:18px}svg{width:100%;display:block}#map{background:#eff3ee;border-radius:9px}h2{margin:0 0 10px;font-size:17px}#meter{flex:1;accent-color:#087e79}#time{font-variant-numeric:tabular-nums;font-weight:650}
+.control{padding:16px 0}.row{display:grid;gap:12px;grid-template-columns:55px 1fr 74px 78px;align-items:center;margin:13px 0;font-size:14px;font-variant-numeric:tabular-nums}.bar{background:#edf1f5;height:10px;border-radius:6px;overflow:hidden}.bar div{height:100%}
+.metrics{display:flex;justify-content:space-between;margin:6px 0 12px}.metrics b{font-size:23px;display:block}
+#note{color:#8b4100;min-height:22px;margin-bottom:3px}a{color:#08756e}#legend{margin-top:10px;font-size:13px}
+@media(max-width:830px){.grid{grid-template-columns:1fr}section{padding:12px}.metrics b{font-size:20px}.row{gap:6px}h1{font-size:22px}}
+</style>
+<main><header><h1>深圳宝安 · 车辆轨迹与传输回放</h1><div class="line"><select id="route" aria-label="路线"></select><select id="mode" aria-label="实验窗口"></select></div></header>
+<p>SUMO 车辆运动　/　Sionna RT 静态传播　/　VaN3Twin 逐包仿真　·　单次运行 141</p>
+<div class="grid"><section><h2 id="title"></h2><svg id="map" viewBox="-87 -315 554 520"></svg>
+<div id="legend">圆点为 WiFi 站，方形为 PC5 路侧单元，编号沿用 LBS。橙色虚线为模拟支路。</div>
+</section><section>
+<div class="metrics"><div><small>速度 km/h</small><b id="speed"></b></div><div><small>纵向加速度 m/s²</small><b id="acc"></b></div><div><small>航向角 °</small><b id="dir"></b></div></div>
+<svg id="plot" viewBox="0 0 500 162"></svg><small>横轴为路线时间（秒），浅橙色为车辆实际转弯区间。</small>
+<div class="control"><button id="play">播放 ×2</button><input type="range" id="meter" min="0" step="1" aria-label="路线时刻"><span id="time"></span></div>
+<h2>已解码源帧比例与最近授权站</h2><div id="bars"></div>
+<small>比较各策略在同一业务窗口内的进度。最近授权站可能已经停发。切换窗口会重新启动一次业务。</small>
+<p id="note"></p></section></div>
+<p>路线 3 沿西南向车道结束。路线 4 包含假设支路。车辆按 IDM 模型自由行驶，未加入信号灯与背景车辆。底图来自 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>。</p>
+</main><script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),route=$('route'),mode=$('mode'),slider=$('meter');
+const names=['右转至金兰路','沿新湖路直行','左转至裕安一路西南向','右转后左转至模拟支路','右转后沿裕安一路直行','连续右转至创辉路'];
+const path=pts=>'M'+pts.map(p=>p[0]+','+(-p[1])).join(' L');
+const mapBase=data.roads.map(r=>'<path d="'+path(r)+'" fill="none" stroke="#fff" stroke-width="9"/>').join('')+
+data.buildings.map(r=>'<path d="'+r.map(p=>path(p)+'Z').join(' ')+'" fill="#d2dce3" fill-rule="evenodd" stroke="#becdd6"/>').join('');
+const sites=Object.entries(data.sites).map(([n,p])=>'<g transform="translate('+p[0]+' '+(-p[1])+')">'+(n==3?'<rect x="-10" y="-10" width="20" height="20" fill="#935875"/>':'<circle r="10" fill="#173953"/>')+'<text y="4.5" text-anchor="middle" fill="white" font-size="13">'+n+'</text></g>').join('');
+const colors=['#5e7890','#97603a','#397ac0','#067968'];
+let trace,c,lo,hi,timer;
+names.forEach((s,i)=>route.add(new Option('R'+(i+1)+' · '+s,i+1)));
+function choose(){
+ let n=route.value;trace=data.routes[n];mode.replaceChildren(new Option('全程','R'+n));
+ trace.turns.forEach((t,i)=>mode.add(new Option('第 '+(i+1)+' 次'+(t.direction=='R'?'右转':'左转'),'R'+n+'_turn'+(i+1))));
+ build();
+}
+function build(){
+ stop(); c=data.cases[mode.value];lo=Math.round(c.offset*10);hi=lo+Math.round(10*c.seconds);
+ slider.max=hi-lo;slider.value=c.bend?116:trace.turns.length?Math.round(5*(trace.turns[0].start+trace.turns[0].end)):Math.round((hi-lo)/2);
+ $('title').textContent='R'+route.value+'　'+names[route.value-1];
+ const q=trace.samples;
+ let routeLine='<path d="'+path(q)+'" stroke="#a2b5bc" fill="none" stroke-width="4"/>';
+ for(let spur of [0,1]){
+ let a=q.slice(lo,hi+1).filter(p=>p[5]==spur);
+ if(a.length)routeLine+='<path d="'+path(a)+'" fill="none" stroke-width="5" '+(spur?'stroke="#da7828" stroke-dasharray="7 4"':'stroke="#07867d"')+'/>';
+ }
+ $('map').innerHTML=mapBase+routeLine+sites+'<g font-size="14" fill="#526b76"><text x="-64" y="-280">↑ 北</text><text x="-64" y="174">100 m</text><path d="M-64 183h100" stroke="#526b76" stroke-width="3"/></g><g id="car"><circle r="15" fill="white" opacity=".85"/><path d="M0 -15L10 10 0 6 -10 10Z" fill="#bd2550" stroke="white" stroke-width="1.2"/></g>';
+ const x=k=>34+450*(k-lo)/(hi-lo);
+ let plot='';
+ for(let t of trace.turns){
+ let a=Math.max(t.start*10,lo),b=Math.min(t.end*10,hi);
+ if(b>a)plot+='<rect x="'+x(a)+'" y="13" width="'+(x(b)-x(a))+'" height="120" fill="#ffecd4"/>';
+ }
+ for(let v of [0,25,50])plot+='<path d="M34 '+(133-2.4*v)+'h450" stroke="#cbd7e0"/><text x="5" y="'+(137-2.4*v)+'">'+v+'</text>';
+ for(let j=0;j<=4;j++){let k=lo+(hi-lo)*j/4;plot+='<text x="'+x(k)+'" y="154" text-anchor="middle">'+(k/10).toFixed(1)+'</text>';}
+ $('plot').innerHTML='<g fill="#597080" font-size="12">'+plot+'</g><path fill="none" stroke="#067968" stroke-width="3" d="'+path(q.slice(lo,hi+1).map((p,i)=>[x(i+lo),2.4*p[2]-133]))+'"/><path id="cursor" d="M0 9v127" stroke="#bd2550" stroke-width="2"/>';
+ update();
+}
+function update(){
+ let t=+slider.value,p=trace.samples[t+lo],s=t/10;
+ $('speed').textContent=p[2].toFixed(1);$('acc').textContent=p[3].toFixed(2);$('dir').textContent=p[4].toFixed(1);
+ $('time').textContent=((lo+t)/10).toFixed(1)+' s';
+ $('car').setAttribute('transform','translate('+p[0]+' '+(-p[1])+') rotate('+p[4]+')');
+ $('cursor').setAttribute('transform','translate('+(34+450*t/(hi-lo))+' 0)');
+ $('bars').innerHTML=Object.entries(c.results).map(([key,[sites,blocks]],i)=>{
+ let percent=100*blocks.reduce((n,[at,num])=>n+(at<=s?num:0),0)/65536;
+ let latest=sites.filter(a=>a[0]<=s).at(-1);
+ return '<div class="row"><b>'+key+'</b><div class="bar"><div style="width:'+percent+'%;background:'+colors[i]+'"></div></div><span>'+percent.toFixed(2)+'%</span><span>'+(latest?'站 '+latest[1]:'未授权')+'</span></div>';
+ }).join('');
+ $('note').textContent=p[5]?'当前正在模拟支路上行驶。':c.bend?'转弯专项　业务窗口 19.34 秒，独立于全程实验。':'全程业务可能在入弯前结束。';
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放 ×2';}
+$('play').onclick=()=>{if(timer)return stop();if(+slider.value>=hi-lo)slider.value=0;$('play').textContent='暂停';timer=setInterval(()=>{slider.value=+slider.value+1;update();if(+slider.value>=hi-lo)stop();},50);};
+slider.oninput=update;route.onchange=choose;mode.onchange=build;route.value=6;choose();mode.selectedIndex=2;build();
+</script></html>

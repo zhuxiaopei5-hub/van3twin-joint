@@ -1,0 +1,9 @@
+baseline,method,period_ms,ontime_pct,p95_ms,goodput_mbps,repair_tx,switches,max_gap_s,failed,passed
+capacity,matched,150,-2.862227,-247.9955,0.0,0.0,0.0,0.0,ontime paired_ontime,0
+capacity,matched,200,-0.288774,-65.47225,0.0,0.0,0.0,0.0,paired_ontime,0
+blind,horizon,150,2.39852,-26.78275,0.0,0.0,0.0,0.0,ontime,0
+blind,horizon,200,-0.288774,-96.88325,0.0,0.0,0.0,0.0,paired_ontime,0
+capacity,horizon,150,-2.862227,-249.20075,-0.152613,-1614.0,0.0,0.524449,ontime paired_ontime goodput gap,0
+capacity,horizon,200,-0.288774,-84.95875,-0.114459,-1452.5,0.0,0.448512,paired_ontime goodput gap,0
+loss,horizon,150,0.08257,-120.5685,-0.152613,-1614.0,0.0,0.524449,ontime goodput gap,0
+loss,horizon,200,-0.503584,-175.687,-0.114459,-1452.5,0.0,0.448512,paired_ontime goodput gap,0

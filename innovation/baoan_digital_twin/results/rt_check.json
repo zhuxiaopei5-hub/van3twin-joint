@@ -1,0 +1,56 @@
+{
+  "sionna_rt": "2.2.1",
+  "mitsuba": "3.9.1",
+  "variant": "llvm_ad_mono_polarized",
+  "parameters": {
+    "max_depth": 3,
+    "los": true,
+    "specular_reflection": true,
+    "refraction": false,
+    "diffuse_reflection": false,
+    "diffraction": false,
+    "synthetic_array": true,
+    "samples_per_src": 10000,
+    "max_num_paths_per_src": 100000,
+    "seed": 42
+  },
+  "batch": 32,
+  "frequencies_hz": [
+    5290000000.0,
+    5890000000.0,
+    35000000000.0
+  ],
+  "sites": 9,
+  "rx_unique": 975,
+  "antenna": "1x1 iso V",
+  "input_sha256": {
+    "rt/scene.xml": "c7c07b2797d61f1b227b4bd5bb5f749e5e2b712a603ec9dbc6b5be5f56466ff3",
+    "rt/buildings.ply": "a8d9bec9da24db976fec2fb9ed3fdefa7bb349fdde89a3bb3f87fdb0baf58411",
+    "rt/ground.ply": "5d6c1c6c4a21099079432ed8589a4c6d0724f47874bd6db524c2ffb6a0e7f1b2",
+    "inputs/lbs.json": "c4270d89a7ed662e5cfcc6f48b6a0cd070f31a38225b418a405c7e2894891c2e"
+  },
+  "counts": {
+    "5290000000": {
+      "LOS": 12288,
+      "NLOS_multipath": 3808,
+      "unresolved": 2111,
+      "max_los_range_error_m": 6.174212444420846e-05
+    },
+    "5890000000": {
+      "LOS": 12288,
+      "NLOS_multipath": 3808,
+      "unresolved": 2111,
+      "max_los_range_error_m": 6.174212444420846e-05
+    },
+    "35000000000": {
+      "LOS": 12288,
+      "NLOS_multipath": 3808,
+      "unresolved": 2111,
+      "max_los_range_error_m": 6.174212444420846e-05
+    }
+  },
+  "los_checks": 26325,
+  "los_mismatches": [],
+  "total_rows": 54621,
+  "channels_sha256": "599649d6f9d4fc5e565c54c224b0b2f5b5cb9b25a515a656267cb44465c68b7f"
+}

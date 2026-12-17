@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<configuration>
+  <input>
+    <net-file value="baoan.net.xml" />
+    <route-files value="R1.rou.xml" />
+  </input>
+  <time>
+    <step-length value="0.1" />
+  </time>
+</configuration>

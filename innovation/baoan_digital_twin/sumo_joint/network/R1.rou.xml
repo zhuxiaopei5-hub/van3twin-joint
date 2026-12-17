@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<routes>
+  <vType id="passenger" vClass="passenger" length="4.8" width="1.85" minGap="2.5" carFollowModel="IDM" sigma="0" speedFactor="1" speedDev="0" accel="1.7" decel="2.2" emergencyDecel="4.5" tau="1.0" maxSpeed="13.89" />
+  <route id="R1" edges="xinhu_s right1 jinlan" />
+  <vehicle id="ego" type="passenger" route="R1" depart="0" departSpeed="0" departPos="2.4">
+    <stop lane="jinlan_0" endPos="-1" duration="1" />
+  </vehicle>
+</routes>

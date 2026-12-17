@@ -1,0 +1,5 @@
+case,period_ms,run,method,turn,start,end,source_tx,repair_tx,decoded,goodput_mbps,switches,changed,changed_after
+R4,150,251,EXIT55,1,26.5,31.6,17644,840,16800,57.344,2,0,9
+R4,150,251,EXIT55,2,49.9,55.1,19056,8,19800,66.284308,0,0,0
+R4,150,251,EXIT119,1,26.5,31.6,17644,840,16800,57.344,2,0,9
+R4,150,251,EXIT119,2,49.9,55.1,19056,8,19800,66.284308,0,0,0

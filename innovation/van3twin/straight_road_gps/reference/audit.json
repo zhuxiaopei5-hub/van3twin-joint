@@ -1,0 +1,66 @@
+{
+  "source": "trace_a2gps_road5_20260604_2022",
+  "sha256": {
+    "road_polyline_20260602_nodes.csv": "bd7a0b70f391004eedcc4c07d851368143422efe7c85e9ff9cdc708ce0c53a82",
+    "results/pulled_trace_a2gps_road5_20260604_2021/trace_a2gps_road5_20260604_2021_coord_gate_coord.csv": "6c4ef757aa6bee9bee2c4604e4e8849177cce5d5bb967d99691c316c07ba3fc6",
+    "results/pulled_trace_a2gps_road5_20260604_2023/trace_a2gps_road5_20260604_2023_coord_gate_coord.csv": "9336d34e055d7e59f3e0b443ae3a7e36856cf6f8af9f28cbc7d3d69f38f54546",
+    "results/pulled_trace_a2gps_road5_20260604_2022/trace_a2gps_road5_20260604_2022_coord_gate_coord.csv": "807d45394f0b7bf971b7c1a52bd2e4c44c070111fda6e76d830997a2ce3d7268",
+    "results/pulled_trace_a2gps_road5_20260604_2022/trace_a2gps_road5_20260604_2022_coord_meta.json": "5a293e2911f7796c16456e482bf23a4bdd30ffea5f28e0b72ecadf8f4f10fe63",
+    "results/pulled_trace_a2gps_road5_20260604_2022/trace_a2gps_road5_20260604_2022_node1_meta.json": "a62d676cabb6dcd0e12b6fdc752d7a74a163bf3c9acd0284ad7783275056b75b",
+    "results/pulled_trace_a2gps_road5_20260604_2022/trace_a2gps_road5_20260604_2022_node2_meta.json": "dc5258e47d43fa33f9c01157084bc4045c1e56e816bdc4d8eb8a28f179767ac7",
+    "results/pulled_trace_a2gps_road5_20260604_2022/trace_a2gps_road5_20260604_2022_node3_meta.json": "21e12d83d4876c77c070d9dd47adb6ac483e70313df47c2b8bac78e69db7c9e3",
+    "results/pulled_trace_a2gps_road5_20260604_2022/trace_a2gps_road5_20260604_2022_node4_meta.json": "6836dc5d9087973b140ac7b17d4c935a6b79a4e9158ba11f63b53b75282c5245",
+    "results/pulled_trace_a2gps_road5_20260604_2022/trace_a2gps_road5_20260604_2022_node5_meta.json": "7901574af58be5674e463d60b1e04675548f4544bd927d065a17824c5cc30017",
+    "results/pulled_trace_a2gps_road5_20260604_2022/trace_a2gps_road5_20260604_2022_vehicle1_pc5_tx.csv": "912bb6c9403f9526f532386952b4e11f7fa4e6897026cdf847e11c19a33e703c",
+    "results/pulled_trace_a2gps_road5_20260604_2022/trace_a2gps_road5_20260604_2022_vehicle1_gps.csv": "b09390f325c5e27c245cecc5d4649d13961266c21b2ba7b77365d70102da04da",
+    "results/pulled_trace_a2gps_road5_20260604_2022/trace_a2gps_road5_20260604_2022_vehicle1_wifi_rx.csv": "c53849a1865a559276d296511401ac9b5e8067f099649106d7bc879080a16ed7"
+  },
+  "road_m": [
+    0.0,
+    16.2752028368902,
+    32.58661577644845,
+    48.15695465554566,
+    63.902463950987155
+  ],
+  "inferred_boundaries_m": [
+    8.1376014184451,
+    24.430909306669324,
+    40.37178521599705,
+    56.02970930326641
+  ],
+  "hysteresis_m": 2,
+  "checks": {
+    "2021": {
+      "matched": 364,
+      "activation_m": [
+        0.0,
+        10.882,
+        27.717,
+        42.689,
+        58.348
+      ]
+    },
+    "2023": {
+      "matched": 300,
+      "activation_m": [
+        0.0,
+        10.381,
+        27.076,
+        42.69,
+        58.537
+      ]
+    },
+    "2022": {
+      "matched": 335,
+      "activation_m": [
+        0.0,
+        10.653,
+        27.462,
+        43.173,
+        58.374
+      ]
+    }
+  },
+  "rx_count": 65668,
+  "last_gps_ns": 33298519749
+}

@@ -1,0 +1,34 @@
+{
+  "meshes": {
+    "buildings": {
+      "vertices": 5848,
+      "triangles": 11130,
+      "sha256": "a8d9bec9da24db976fec2fb9ed3fdefa7bb349fdde89a3bb3f87fdb0baf58411"
+    },
+    "ground": {
+      "vertices": 528,
+      "triangles": 560,
+      "sha256": "5d6c1c6c4a21099079432ed8589a4c6d0724f47874bd6db524c2ffb6a0e7f1b2"
+    }
+  },
+  "blend_sha256": "72ff9aa0fbac7f50f14e6469297da97b019c607bbddee67408d50a8c3203a0ef",
+  "scene_sha256": "c7c07b2797d61f1b227b4bd5bb5f749e5e2b712a603ec9dbc6b5be5f56466ff3",
+  "height_bands_m": [
+    3.2,
+    6.4,
+    9.6,
+    12.8,
+    15.0,
+    28.8,
+    31.0,
+    55.0,
+    67.2,
+    80.0,
+    86.4,
+    89.6,
+    92.8,
+    99.2,
+    102.4
+  ],
+  "building_count": 42
+}

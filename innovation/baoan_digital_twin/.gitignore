@@ -1,0 +1,3 @@
+*.blend[0-9]*
+.venv/
+.ruff_cache/

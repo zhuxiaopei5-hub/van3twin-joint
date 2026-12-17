@@ -1,0 +1,7 @@
+seed,K,method,samples,triggers,peak
+972601,16,algorithm2,8000,3,134
+972601,16,consecutive,8000,3,16
+972601,16,valid_sum,8000,3,16
+972601,32,algorithm2,8000,3,134
+972601,32,consecutive,8000,2,32
+972601,32,valid_sum,8000,3,32

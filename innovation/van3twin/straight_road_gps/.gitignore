@@ -1,0 +1,7 @@
+/src/bin/
+/src/build/
+/src/build-report.json
+/environment/local-paths.json
+/third_party/
+/repeat*/
+/.venv/

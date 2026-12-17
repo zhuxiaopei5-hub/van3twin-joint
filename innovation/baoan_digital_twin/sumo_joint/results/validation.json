@@ -1,0 +1,172 @@
+{
+  "passed": 6,
+  "sumo": "Eclipse SUMO sumo Version 1.18.0",
+  "routes": [
+    {
+      "route": 1,
+      "seconds": 39.9,
+      "frames": 400,
+      "front_distance_m": 276.93596,
+      "vmax": 12.45453,
+      "amin": -2.2,
+      "amax": 1.7,
+      "lateral_peak": 1.83839,
+      "clearance_lower_m": 13.66549,
+      "endpoint_error_m": 3.49724,
+      "simulated_spur": false,
+      "turns": [
+        {
+          "direction": "R",
+          "start": 13.5,
+          "end": 18.7,
+          "degrees": 91.213,
+          "peak_speed": 4.698
+        }
+      ]
+    },
+    {
+      "route": 2,
+      "seconds": 43.3,
+      "frames": 434,
+      "front_distance_m": 440.59766,
+      "vmax": 13.70566,
+      "amin": -2.0433,
+      "amax": 1.7,
+      "lateral_peak": 0.0,
+      "clearance_lower_m": 49.63683,
+      "endpoint_error_m": 3.51284,
+      "simulated_spur": false,
+      "turns": []
+    },
+    {
+      "route": 3,
+      "seconds": 52.6,
+      "frames": 527,
+      "front_distance_m": 441.98741,
+      "vmax": 13.31731,
+      "amin": -2.2,
+      "amax": 1.7,
+      "lateral_peak": 1.83786,
+      "clearance_lower_m": 49.63683,
+      "endpoint_error_m": 18.97469,
+      "simulated_spur": false,
+      "turns": [
+        {
+          "direction": "L",
+          "start": 27.8,
+          "end": 32.9,
+          "degrees": -88.518,
+          "peak_speed": 4.697
+        }
+      ]
+    },
+    {
+      "route": 4,
+      "seconds": 71.6,
+      "frames": 717,
+      "front_distance_m": 544.64518,
+      "vmax": 13.23912,
+      "amin": -2.2,
+      "amax": 1.7,
+      "lateral_peak": 1.84105,
+      "clearance_lower_m": 7.95629,
+      "endpoint_error_m": 3.49577,
+      "simulated_spur": true,
+      "turns": [
+        {
+          "direction": "R",
+          "start": 26.5,
+          "end": 31.6,
+          "degrees": 90.819,
+          "peak_speed": 4.7
+        },
+        {
+          "direction": "L",
+          "start": 49.9,
+          "end": 55.1,
+          "degrees": -91.005,
+          "peak_speed": 4.691
+        }
+      ]
+    },
+    {
+      "route": 5,
+      "seconds": 65.9,
+      "frames": 660,
+      "front_distance_m": 620.39113,
+      "vmax": 13.56804,
+      "amin": -2.2,
+      "amax": 1.7,
+      "lateral_peak": 1.84105,
+      "clearance_lower_m": 33.78017,
+      "endpoint_error_m": 3.96352,
+      "simulated_spur": false,
+      "turns": [
+        {
+          "direction": "R",
+          "start": 26.5,
+          "end": 31.6,
+          "degrees": 90.819,
+          "peak_speed": 4.7
+        }
+      ]
+    },
+    {
+      "route": 6,
+      "seconds": 75.0,
+      "frames": 751,
+      "front_distance_m": 608.41839,
+      "vmax": 13.23912,
+      "amin": -2.2,
+      "amax": 1.7,
+      "lateral_peak": 1.84105,
+      "clearance_lower_m": 10.26323,
+      "endpoint_error_m": 3.49027,
+      "simulated_spur": false,
+      "turns": [
+        {
+          "direction": "R",
+          "start": 26.5,
+          "end": 31.6,
+          "degrees": 90.819,
+          "peak_speed": 4.7
+        },
+        {
+          "direction": "R",
+          "start": 50.0,
+          "end": 55.1,
+          "degrees": 89.466,
+          "peak_speed": 4.696
+        }
+      ]
+    }
+  ],
+  "sha256": {
+    "inputs/lbs.json": "c4270d89a7ed662e5cfcc6f48b6a0cd070f31a38225b418a405c7e2894891c2e",
+    "inputs/prisms.json": "e26a8a7cf9035b5968e970fe3757c85ab1c95e66ebaacd933f6b58daf649805c",
+    "rt/buildings.ply": "a8d9bec9da24db976fec2fb9ed3fdefa7bb349fdde89a3bb3f87fdb0baf58411",
+    "rt/ground.ply": "5d6c1c6c4a21099079432ed8589a4c6d0724f47874bd6db524c2ffb6a0e7f1b2",
+    "rt/scene.xml": "c7c07b2797d61f1b227b4bd5bb5f749e5e2b712a603ec9dbc6b5be5f56466ff3",
+    "sumo_joint/network/R1.rou.xml": "beb91169eb2b4a11c5965505a3b1c7038e268f09070ea972f22584854ce2bdef",
+    "sumo_joint/network/R1.sumocfg": "1b3c1ee66ac00d18d3aa9ffe724aa6eb9702ca0e3874eca6e5cf4bfe706ee6b3",
+    "sumo_joint/network/R2.rou.xml": "b381398f8d30260e6419ee675df9972fc41acd4c6993d990c159c046d43726a1",
+    "sumo_joint/network/R2.sumocfg": "ce5668146cf3b8d813279aa92cc3ab70fb6f8e77d2961b533a29456fac7ab264",
+    "sumo_joint/network/R3.rou.xml": "98f5f1324d487f2394e4e2b7813eea1aadf97813bffe89984f2c2f412868fe97",
+    "sumo_joint/network/R3.sumocfg": "040245463f6fd03bbe15b9e3ba45470ccfb54b965b370f37fe60519e9631a5d6",
+    "sumo_joint/network/R4.rou.xml": "90ff487e52062d3a8920a04b51fed0b7a54dc18d0148345aff99fc4ec6e60f7e",
+    "sumo_joint/network/R4.sumocfg": "5a93138df83e7475927bb86fd9a03a826c48001698347de9655d3c236376da09",
+    "sumo_joint/network/R5.rou.xml": "2a3736001454c6b799e062840880c6c095aa5e2fba21cdc31886116519c449f2",
+    "sumo_joint/network/R5.sumocfg": "89bc9bbb6da47ec00d7c2e37e578e916fd99eeb6d91a18f5466a68122b6e4c1f",
+    "sumo_joint/network/R6.rou.xml": "698410aae24d22da860b1fa53522b304260dee056b98e47967bab1c8e399ad81",
+    "sumo_joint/network/R6.sumocfg": "1e7c64777ca434c1e6b8ac19988f14d8c4fe228097fd07aaa2b08b9a80283f15",
+    "sumo_joint/network/baoan.edg.xml": "c3b74aa8666d9182d23ae05145f6387c5923d17275488103e25754517d6806e3",
+    "sumo_joint/network/baoan.net.xml": "1852ae8287522eeca4aca3403ffcff641d73484bb2d2dc4073e6e0dcecc1c5d8",
+    "sumo_joint/network/baoan.nod.xml": "ee8701da9cd7bac029c231964e7bc85a917947ef29c2a63b954d80c17ecd5036",
+    "sumo_joint/trajectories/R1.csv": "0ec38b0e87921dcacce170a74f45a6d3bd6a51132a8dcaf4dc4f48e88bed8e17",
+    "sumo_joint/trajectories/R2.csv": "2618bad54c093774cb869c58ae9e47e64f932bdf9a9e7009df2cbbd51eae53da",
+    "sumo_joint/trajectories/R3.csv": "41684a587ab79ac6183d7e5a63d8e81b7332a670778380eadb2e3e535cf2125a",
+    "sumo_joint/trajectories/R4.csv": "299a54fd70ff4e0bd56bdbf38fb8781705acfbedf7f08c14070eb5330fcd5a96",
+    "sumo_joint/trajectories/R5.csv": "06f4263e5f5126326ca7645fa956336c9a3796523e3a296640a1fbf6426fd6ad",
+    "sumo_joint/trajectories/R6.csv": "62998f5226f06a0e5cabc35291f257dffb200027c4b7f55f21605f9d9b2929c8"
+  }
+}
