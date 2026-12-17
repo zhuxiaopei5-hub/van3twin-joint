@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650">
+<title>六路线吞吐差及配对区间</title><rect width="1200" height="650" fill="white"/>
+<g font-family="Arial,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#193351">
+<text x="38" y="47" font-size="29" text-anchor="start" font-weight="700">在线联合方案的有效吞吐增量</text>
+<text x="38" y="81" font-size="17" text-anchor="start" font-weight="400">深圳宝安六条固定路线  /  各 20 个独立种子  /  横线为配对重抽样 95% 区间</text>
+<path d="M920.00,55.00 L948.00,55.00" fill="none" stroke="#007D73" stroke-width="3"/>
+<text x="959" y="61" font-size="18" text-anchor="start" font-weight="600">K = 16</text>
+<path d="M1050.00,55.00 L1078.00,55.00" fill="none" stroke="#BC4E26" stroke-width="3"/>
+<text x="1089" y="61" font-size="18" text-anchor="start" font-weight="600">K = 32</text>
+<text x="355" y="133" font-size="21" text-anchor="middle" font-weight="600">相对 PROB 的增量（Mbps）</text>
+<rect x="115" y="153" width="485" height="57" fill="#EFF4F9"/>
+<path d="M115.00,153.00 L115.00,559.00" fill="none" stroke="#D4DDE5" stroke-width="1"/>
+<text x="115.0" y="586" font-size="15" text-anchor="middle" font-weight="400">-0.2</text>
+<path d="M195.83,153.00 L195.83,559.00" fill="none" stroke="#758599" stroke-width="1.6"/>
+<text x="195.83333333333331" y="586" font-size="15" text-anchor="middle" font-weight="400">0.0</text>
+<path d="M276.67,153.00 L276.67,559.00" fill="none" stroke="#D4DDE5" stroke-width="1"/>
+<text x="276.66666666666663" y="586" font-size="15" text-anchor="middle" font-weight="400">0.2</text>
+<path d="M357.50,153.00 L357.50,559.00" fill="none" stroke="#D4DDE5" stroke-width="1"/>
+<text x="357.5" y="586" font-size="15" text-anchor="middle" font-weight="400">0.4</text>
+<path d="M438.33,153.00 L438.33,559.00" fill="none" stroke="#D4DDE5" stroke-width="1"/>
+<text x="438.3333333333333" y="586" font-size="15" text-anchor="middle" font-weight="400">0.6</text>
+<path d="M519.17,153.00 L519.17,559.00" fill="none" stroke="#D4DDE5" stroke-width="1"/>
+<text x="519.1666666666667" y="586" font-size="15" text-anchor="middle" font-weight="400">0.8</text>
+<path d="M600.00,153.00 L600.00,559.00" fill="none" stroke="#D4DDE5" stroke-width="1"/>
+<text x="600.0" y="586" font-size="15" text-anchor="middle" font-weight="400">1.0</text>
+<text x="86" y="188" font-size="18" text-anchor="end" font-weight="600">六路</text>
+<path d="M264.23,173.00 L302.80,173.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M264.23,169.00 L264.23,177.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M302.80,169.00 L302.80,177.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="283.38" cy="173" r="5" fill="#007D73"/>
+<path d="M260.29,191.00 L298.14,191.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M260.29,187.00 L260.29,195.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M298.14,187.00 L298.14,195.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="279.09" cy="191" r="5" fill="#BC4E26"/>
+<text x="86" y="246" font-size="18" text-anchor="end" font-weight="600">R1</text>
+<path d="M382.26,231.00 L534.74,231.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M382.26,227.00 L382.26,235.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M534.74,227.00 L534.74,235.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="457.28" cy="231" r="5" fill="#007D73"/>
+<path d="M382.26,249.00 L534.74,249.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M382.26,245.00 L382.26,253.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M534.74,245.00 L534.74,253.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="457.28" cy="249" r="5" fill="#BC4E26"/>
+<text x="86" y="304" font-size="18" text-anchor="end" font-weight="600">R2</text>
+<path d="M219.08,289.00 L261.93,289.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M219.08,285.00 L219.08,293.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M261.93,285.00 L261.93,293.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="238.90" cy="289" r="5" fill="#007D73"/>
+<path d="M209.97,307.00 L237.58,307.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M209.97,303.00 L209.97,311.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M237.58,303.00 L237.58,311.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="221.87" cy="307" r="5" fill="#BC4E26"/>
+<text x="86" y="362" font-size="18" text-anchor="end" font-weight="600">R3</text>
+<path d="M208.11,347.00 L226.55,347.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M208.11,343.00 L208.11,351.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M226.55,343.00 L226.55,351.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="216.37" cy="347" r="5" fill="#007D73"/>
+<path d="M208.26,365.00 L222.40,365.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M208.26,361.00 L208.26,369.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M222.40,361.00 L222.40,369.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="214.22" cy="365" r="5" fill="#BC4E26"/>
+<text x="86" y="420" font-size="18" text-anchor="end" font-weight="600">R4</text>
+<path d="M212.70,405.00 L288.30,405.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M212.70,401.00 L212.70,409.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M288.30,401.00 L288.30,409.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="249.49" cy="405" r="5" fill="#007D73"/>
+<path d="M211.91,423.00 L287.22,423.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M211.91,419.00 L211.91,427.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M287.22,419.00 L287.22,427.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="248.39" cy="423" r="5" fill="#BC4E26"/>
+<text x="86" y="478" font-size="18" text-anchor="end" font-weight="600">R5</text>
+<path d="M192.12,463.00 L292.56,463.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M192.12,459.00 L192.12,467.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M292.56,459.00 L292.56,467.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="240.72" cy="463" r="5" fill="#007D73"/>
+<path d="M187.37,481.00 L290.73,481.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M187.37,477.00 L187.37,485.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M290.73,477.00 L290.73,485.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="237.50" cy="481" r="5" fill="#BC4E26"/>
+<text x="86" y="536" font-size="18" text-anchor="end" font-weight="600">R6</text>
+<path d="M255.20,521.00 L349.97,521.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M255.20,517.00 L255.20,525.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M349.97,517.00 L349.97,525.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="297.53" cy="521" r="5" fill="#007D73"/>
+<path d="M253.59,539.00 L347.07,539.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M253.59,535.00 L253.59,543.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M347.07,535.00 L347.07,543.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="295.30" cy="539" r="5" fill="#BC4E26"/>
+<text x="907" y="133" font-size="21" text-anchor="middle" font-weight="600">相对 DIST 的增量（Mbps）</text>
+<rect x="667" y="153" width="485" height="57" fill="#EFF4F9"/>
+<path d="M667.00,153.00 L667.00,559.00" fill="none" stroke="#D4DDE5" stroke-width="1"/>
+<text x="667.0" y="586" font-size="15" text-anchor="middle" font-weight="400">-0.3</text>
+<path d="M747.83,153.00 L747.83,559.00" fill="none" stroke="#D4DDE5" stroke-width="1"/>
+<text x="747.8333333333334" y="586" font-size="15" text-anchor="middle" font-weight="400">-0.2</text>
+<path d="M828.67,153.00 L828.67,559.00" fill="none" stroke="#D4DDE5" stroke-width="1"/>
+<text x="828.6666666666666" y="586" font-size="15" text-anchor="middle" font-weight="400">-0.1</text>
+<path d="M909.50,153.00 L909.50,559.00" fill="none" stroke="#758599" stroke-width="1.6"/>
+<text x="909.5" y="586" font-size="15" text-anchor="middle" font-weight="400">0.0</text>
+<path d="M990.33,153.00 L990.33,559.00" fill="none" stroke="#D4DDE5" stroke-width="1"/>
+<text x="990.3333333333333" y="586" font-size="15" text-anchor="middle" font-weight="400">0.1</text>
+<path d="M1071.17,153.00 L1071.17,559.00" fill="none" stroke="#D4DDE5" stroke-width="1"/>
+<text x="1071.1666666666667" y="586" font-size="15" text-anchor="middle" font-weight="400">0.2</text>
+<path d="M1152.00,153.00 L1152.00,559.00" fill="none" stroke="#D4DDE5" stroke-width="1"/>
+<text x="1152.0" y="586" font-size="15" text-anchor="middle" font-weight="400">0.3</text>
+<path d="M917.50,173.00 L968.47,173.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M917.50,169.00 L917.50,177.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M968.47,169.00 L968.47,177.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="943.48" cy="173" r="5" fill="#007D73"/>
+<path d="M958.23,191.00 L1020.37,191.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M958.23,187.00 L958.23,195.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M1020.37,187.00 L1020.37,195.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="989.45" cy="191" r="5" fill="#BC4E26"/>
+<path d="M761.27,231.00 L930.44,231.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M761.27,227.00 L761.27,235.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M930.44,227.00 L930.44,235.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="856.06" cy="231" r="5" fill="#007D73"/>
+<path d="M740.53,249.00 L924.03,249.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M740.53,245.00 L740.53,253.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M924.03,245.00 L924.03,253.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="845.04" cy="249" r="5" fill="#BC4E26"/>
+<path d="M1049.59,289.00 L1137.01,289.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M1049.59,285.00 L1049.59,293.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M1137.01,285.00 L1137.01,293.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="1090.01" cy="289" r="5" fill="#007D73"/>
+<path d="M1036.09,307.00 L1105.30,307.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M1036.09,303.00 L1036.09,311.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M1105.30,303.00 L1105.30,311.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="1067.79" cy="307" r="5" fill="#BC4E26"/>
+<path d="M897.51,347.00 L948.77,347.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M897.51,343.00 L897.51,351.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M948.77,343.00 L948.77,351.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="923.45" cy="347" r="5" fill="#007D73"/>
+<path d="M923.06,365.00 L1000.72,365.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M923.06,361.00 L923.06,369.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M1000.72,361.00 L1000.72,369.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="961.58" cy="365" r="5" fill="#BC4E26"/>
+<path d="M864.59,405.00 L1011.25,405.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M864.59,401.00 L864.59,409.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M1011.25,401.00 L1011.25,409.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="933.28" cy="405" r="5" fill="#007D73"/>
+<path d="M913.78,423.00 L1103.07,423.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M913.78,419.00 L913.78,427.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M1103.07,419.00 L1103.07,427.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="1006.05" cy="423" r="5" fill="#BC4E26"/>
+<path d="M841.55,463.00 L961.22,463.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M841.55,459.00 L841.55,467.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M961.22,459.00 L961.22,467.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="901.37" cy="463" r="5" fill="#007D73"/>
+<path d="M948.79,481.00 L1127.52,481.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M948.79,477.00 L948.79,485.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M1127.52,477.00 L1127.52,485.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="1033.35" cy="481" r="5" fill="#BC4E26"/>
+<path d="M893.07,521.00 L1026.62,521.00" fill="none" stroke="#007D73" stroke-width="2.6"/>
+<path d="M893.07,517.00 L893.07,525.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<path d="M1026.62,517.00 L1026.62,525.00" fill="none" stroke="#007D73" stroke-width="1.7"/>
+<circle cx="956.68" cy="521" r="5" fill="#007D73"/>
+<path d="M941.82,539.00 L1106.57,539.00" fill="none" stroke="#BC4E26" stroke-width="2.6"/>
+<path d="M941.82,535.00 L941.82,543.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<path d="M1106.57,535.00 L1106.57,543.00" fill="none" stroke="#BC4E26" stroke-width="1.7"/>
+<circle cx="1022.89" cy="539" r="5" fill="#BC4E26"/>
+<text x="38" y="627" font-size="17" text-anchor="start" font-weight="400">零线右侧表示在线方案更快。两图横轴刻度不同，区间只反映给定路网内的随机变化。</text>
+</g></svg>

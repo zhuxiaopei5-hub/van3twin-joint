@@ -2,6 +2,7 @@
 
 | 子目录 | 研究问题 | 建议起点 |
 |---|---|---|
+| [link_timing](link_timing/) | PROB 确定目标后，何时换站，是否经过中间站 | [六路线配对结果](link_timing/results/REPORT.md) · [测量消融](link_timing/results/tables.md) |
 | [window_risk](window_risk/) | 固定探测成本和时延时，何时观测邻站、如何根据报告和 100 ms 服务窗口决定切换 | [v13 主算法](window_risk/v13/src/plan_information_handover.m) · [维护版](window_risk/v13_m1/) |
 | [van3twin](van3twin/) | 车辆接近多个 WiFi 发送站时，如何通过 PC5 控制和跨站修复提高限时交付 | [直路融合指南](van3twin/motion_readme.md) · [调度程序](van3twin/rescue.cc) |
 | [baoan_digital_twin](baoan_digital_twin/) | 宝安建筑遮挡如何改变六条路线的直达和反射路径 | [Blender 模型](baoan_digital_twin/blender/baoan.blend) · [Sionna RT](baoan_digital_twin/rt/scene.xml) |
